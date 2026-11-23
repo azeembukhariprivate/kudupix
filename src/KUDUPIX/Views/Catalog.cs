@@ -1,3 +1,5 @@
+// The library at work: scanning the chosen folders in the background, watching them for changes, and saving the
+// library, faces and people soon after changes.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,20 +17,34 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class Catalog : IDisposable
     {
+        /// <summary>The window's thread.</summary>
         private readonly Dispatcher _ui;
+        /// <summary>Saves soon after a change.</summary>
         private readonly DispatcherTimer _saveTimer;
+        /// <summary>Scans again soon after files change in a folder.</summary>
         private readonly DispatcherTimer _scanTimer;
+        /// <summary>Watch the chosen folders.</summary>
         private readonly List<FileSystemWatcher> _watchers = new List<FileSystemWatcher>();
+        /// <summary>Stops the scan going on.</summary>
         private CancellationTokenSource _scanCancel;
+        /// <summary>The library changed since it was last saved.</summary>
         private bool _libraryDirty;
+        /// <summary>People changed since they were last saved.</summary>
         private bool _peopleDirty;
+        /// <summary>The faces changed since they were last saved.</summary>
         private bool _facesDirty;
+        /// <summary>Scan again once this scan ends (something changed meanwhile).</summary>
         private bool _scanAgain;
 
+        /// <summary>Every photo and video.</summary>
         public Library Library { get; }
+        /// <summary>Stars, tags, albums and fixes.</summary>
         public UserData Data { get; }
+        /// <summary>The untouched photos kept before saving over them.</summary>
         public Originals Originals { get; }
+        /// <summary>The faces found.</summary>
         public FaceStore Faces { get; }
+        /// <summary>People.</summary>
         public PeopleData People { get; }
 
         /// <summary>The library changed (a scan found something, or a file was saved or removed).</summary>
@@ -43,10 +59,14 @@ namespace Kudupix.Views
         /// <summary>What the status bar says about looking through the folders.</summary>
         public event Action<string> Status;
 
+        /// <summary>True while scanning.</summary>
         public bool Scanning { get; private set; }
+        /// <summary>How many scans have finished (the self-test waits for them).</summary>
         public int ScansDone { get; private set; }
+        /// <summary>The last scan's result.</summary>
         public ScanResult LastScan { get; private set; }
 
+        /// <summary>Reads everything kept, then starts scanning and watching.</summary>
         public Catalog()
         {
             _ui = Dispatcher.CurrentDispatcher;
@@ -86,6 +106,7 @@ namespace Kudupix.Views
             }));
         }
 
+        /// <summary>The chosen folders (each once, none inside another).</summary>
         public List<string> Folders => Roots.Clean(Settings.Folders);
 
         // ------------------------------------------------------------------ looking through the folders
@@ -120,6 +141,7 @@ namespace Kudupix.Views
             });
         }
 
+        /// <summary>A scan finished: stars and tags follow moved files, and the window is told.</summary>
         private void Scanned(ScanResult result, CancellationTokenSource cancel)
         {
             Scanning = false;
@@ -145,6 +167,7 @@ namespace Kudupix.Views
             if (_scanAgain && !result.Cancelled) Scan();
         }
 
+        /// <summary>A line about the library for the status bar.</summary>
         public string StatusText()
         {
             var n = Folders.Count;
@@ -159,6 +182,7 @@ namespace Kudupix.Views
             Scan();
         }
 
+        /// <summary>Watches the chosen folders for files added, changed, renamed or removed.</summary>
         private void Watch()
         {
             var folders = Folders;
@@ -262,6 +286,7 @@ namespace Kudupix.Views
             _saveTimer.Start();
         }
 
+        /// <summary>Saves whatever changed now.</summary>
         public void SaveNow()
         {
             try
@@ -293,6 +318,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Stops watching and scanning, and saves.</summary>
         public void Dispose()
         {
             _scanCancel?.Cancel();

@@ -1,3 +1,4 @@
+// The KUDUPIX app tile, drawn in code.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -8,8 +9,10 @@ namespace Kudupix.Controls
     /// <summary>The app tile: a stack of photos, the front one with hills and a sun, in white on indigo (as docs/logo.svg).</summary>
     public static class LogoTile
     {
+        /// <summary>The tile's indigo.</summary>
         public static readonly Color Indigo = Color.FromRgb(0x4F, 0x46, 0xE5);
 
+        /// <summary>The tile, size pixels wide.</summary>
         public static Border Create(double size)
         {
             var white = Brushes.White;

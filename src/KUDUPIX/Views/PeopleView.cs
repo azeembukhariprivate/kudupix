@@ -1,3 +1,5 @@
+// The People page: everyone named, groups of faces not named yet, and each person's photos, with naming, merging,
+// hiding and forgetting.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -20,34 +22,47 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class PeopleView : Grid
     {
+        /// <summary>The parts of the page.</summary>
         private enum Page { Overview, Group, Person }
 
+        /// <summary>The main window.</summary>
         private readonly MainWindow _main;
+        /// <summary>The page's content.</summary>
         private readonly StackPanel _content = new StackPanel { Margin = new Thickness(24, 14, 24, 24) };
+        /// <summary>The part shown.</summary>
         private Page _page = Page.Overview;
+        /// <summary>The group of faces shown.</summary>
         private List<string> _group;
+        /// <summary>The person shown.</summary>
         private Person _person;
+        /// <summary>Show hidden people too.</summary>
         private bool _showHidden;
+        /// <summary>Faces left out of the group being named.</summary>
         private readonly HashSet<string> _leftOut = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Makes the page.</summary>
         public PeopleView(MainWindow main)
         {
             _main = main;
             Children.Add(new ScrollViewer { Content = _content, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false });
         }
 
+        /// <summary>The faces work.</summary>
         private PeopleWork Work => _main.People;
+        /// <summary>People.</summary>
         private PeopleData Data => _main.Catalog.People;
 
         /// <summary>What's shown (for the self-test).</summary>
         public string PageName => _page.ToString();
 
+        /// <summary>Shows everyone and the groups not named yet.</summary>
         public void ShowOverview()
         {
             _page = Page.Overview;
             Fill();
         }
 
+        /// <summary>Shows a group of faces to name.</summary>
         public void ShowGroup(List<string> faces)
         {
             _page = Page.Group;
@@ -56,6 +71,7 @@ namespace Kudupix.Views
             Fill();
         }
 
+        /// <summary>Shows a person's photos.</summary>
         public void ShowPerson(Person person)
         {
             _page = Page.Person;
@@ -76,6 +92,7 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ the overview
 
+        /// <summary>Fills the overview.</summary>
         private void FillOverview()
         {
             _content.Children.Add(Ui.Text("People", 18, bold: true));
@@ -145,6 +162,7 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ a group not named yet
 
+        /// <summary>Fills a group: its faces, each can be left out, and the name box.</summary>
         private void FillGroup()
         {
             var back = Ui.Link("‹ People", (s, e) => ShowOverview());
@@ -189,6 +207,7 @@ namespace Kudupix.Views
             return person;
         }
 
+        /// <summary>A box for typing or choosing a name.</summary>
         private ComboBox NameBox()
         {
             var box = new ComboBox { IsEditable = true, IsTextSearchEnabled = true, MinHeight = 36 };
@@ -200,6 +219,7 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ a named person
 
+        /// <summary>Fills a person's page: their photos and faces asked about.</summary>
         private void FillPerson()
         {
             var p = _person;
@@ -252,12 +272,14 @@ namespace Kudupix.Views
             _content.Children.Add(all);
         }
 
+        /// <summary>Opens the photo a face is in.</summary>
         private void OpenPhotoOf(string faceId)
         {
             var item = _main.Catalog.Library.Find(FaceStore.Split(faceId).Path);
             if (item != null) _main.OpenAlone(item);
         }
 
+        /// <summary>Renames a person.</summary>
         private void Rename(Person p)
         {
             var name = Dialogs.Ask(Window.GetWindow(this), "Rename", "A new name. If someone already has it, the two become one person.", p.Name);
@@ -266,6 +288,7 @@ namespace Kudupix.Views
             Fill();
         }
 
+        /// <summary>The menu for joining a person with another.</summary>
         private void MergeMenu(Person p, FrameworkElement at)
         {
             var menu = new ContextMenu { PlacementTarget = at, Placement = PlacementMode.Bottom };
@@ -285,6 +308,7 @@ namespace Kudupix.Views
             menu.IsOpen = true;
         }
 
+        /// <summary>Forgets a person (their faces go back to not named), after asking.</summary>
         private void Forget(Person p)
         {
             if (!Dialogs.Confirm(Window.GetWindow(this), $"Forget “{p.Name}”? Their photos stay; their faces go back to “Who is this?”.")) return;
@@ -292,6 +316,7 @@ namespace Kudupix.Views
             ShowOverview();
         }
 
+        /// <summary>A person's right-click menu.</summary>
         private ContextMenu PersonMenu(Person p)
         {
             var menu = new ContextMenu();
@@ -341,6 +366,7 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ face tiles
 
+        /// <summary>A tile: a face, a title and a note.</summary>
         private Border Tile(string faceId, string title, string note, Action click)
         {
             var panel = new StackPanel { Width = 112 };
@@ -368,6 +394,7 @@ namespace Kudupix.Views
             return b;
         }
 
+        /// <summary>A round face picture.</summary>
         private FrameworkElement Round(string faceId, double size)
         {
             var image = new Image { Stretch = Stretch.UniformToFill };

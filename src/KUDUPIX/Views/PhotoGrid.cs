@@ -1,3 +1,5 @@
+// The grid: a list of rows (a day's heading, or a row of tiles), laid out again when the width or the picture size
+// changes, with choosing, keys and opening.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +17,19 @@ namespace Kudupix.Views
     /// <summary>A row of the grid: a day's (or month's) heading, or a row of pictures.</summary>
     public sealed class GridRow
     {
+        /// <summary>The grid it's in.</summary>
         public PhotoGrid Owner { get; set; }
+        /// <summary>A heading's title.</summary>
         public string Title { get; set; }
+        /// <summary>A heading's note.</summary>
         public string Note { get; set; }
+        /// <summary>A row's items (null for a heading).</summary>
         public List<MediaItem> Items { get; set; }
+        /// <summary>How wide each tile is.</summary>
         public double TileWidth { get; set; }
+        /// <summary>How tall each tile is.</summary>
         public double TileHeight { get; set; }
+        /// <summary>True for a heading.</summary>
         public bool IsHeader => Items == null;
     }
 
@@ -31,32 +40,50 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class PhotoGrid : Grid
     {
+        /// <summary>The gap between tiles.</summary>
         public const double Gap = 6;
+        /// <summary>The list of rows.</summary>
         private readonly ListBox _list;
+        /// <summary>The rows.</summary>
         private readonly List<GridRow> _rows = new List<GridRow>();
+        /// <summary>The groups shown.</summary>
         private List<Timeline.Group> _groups = new List<Timeline.Group>();
+        /// <summary>Every item shown, in order.</summary>
         private List<MediaItem> _items = new List<MediaItem>();
+        /// <summary>Each item's row.</summary>
         private readonly Dictionary<MediaItem, int> _rowOf = new Dictionary<MediaItem, int>();
+        /// <summary>The picture size chosen.</summary>
         private double _tileSize = 160;
+        /// <summary>The width last laid out for.</summary>
         private double _laidOutWidth;
 
+        /// <summary>The items chosen.</summary>
         public HashSet<MediaItem> Selected { get; } = new HashSet<MediaItem>();
+        /// <summary>The item with the focus.</summary>
         public MediaItem Current { get; private set; }
+        /// <summary>Where a Shift+click range starts.</summary>
         private MediaItem _anchor;
 
         /// <summary>Stars, fixes: asked for each tile.</summary>
         public Func<MediaItem, int> StarsOf { get; set; } = i => 0;
+        /// <summary>Each item's fixes (so tiles show them).</summary>
         public Func<MediaItem, EditRecipe> EditOf { get; set; } = i => null;
 
+        /// <summary>The items chosen changed.</summary>
         public event Action SelectionChanged;
+        /// <summary>An item was opened.</summary>
         public event Action<MediaItem> Opened;
         /// <summary>A right-click on a tile: the menu for the selection.</summary>
         public Func<ContextMenu> MenuFor { get; set; }
 
+        /// <summary>Every item shown.</summary>
         public IReadOnlyList<MediaItem> Items => _items;
+        /// <summary>The rows (for the self-test).</summary>
         public IReadOnlyList<GridRow> Rows => _rows;
+        /// <summary>How many tiles fit across.</summary>
         public int Columns { get; private set; } = 1;
 
+        /// <summary>Makes the grid.</summary>
         public PhotoGrid()
         {
             _list = new ListBox { Focusable = true }.Styled("TableList");
@@ -89,6 +116,7 @@ namespace Kudupix.Views
             };
         }
 
+        /// <summary>A list item with no look of its own (the tiles draw everything).</summary>
         private static ControlTemplate PlainItem()
         {
             var t = new ControlTemplate(typeof(ListBoxItem));
@@ -120,6 +148,7 @@ namespace Kudupix.Views
             SelectionChanged?.Invoke();
         }
 
+        /// <summary>Lays the rows out for the width and picture size.</summary>
         private void Layout()
         {
             var width = _list.ActualWidth - _list.Padding.Left - _list.Padding.Right - SystemParameters.VerticalScrollBarWidth - 2;
@@ -150,6 +179,7 @@ namespace Kudupix.Views
             foreach (var v in FindRows(_list)) v.Build();
         }
 
+        /// <summary>The rows on screen.</summary>
         private static IEnumerable<RowView> FindRows(DependencyObject root)
         {
             var count = VisualTreeHelper.GetChildrenCount(root);
@@ -161,6 +191,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Scrolls so the item is on screen.</summary>
         public void ScrollTo(MediaItem item)
         {
             if (item == null || !_rowOf.TryGetValue(item, out var row)) return;
@@ -172,6 +203,7 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ selecting
 
+        /// <summary>Chooses an item (adding to the choice, or a range from the last).</summary>
         public void Select(MediaItem item, bool add = false, bool range = false)
         {
             if (range && _anchor != null)
@@ -200,6 +232,7 @@ namespace Kudupix.Views
             SelectionChanged?.Invoke();
         }
 
+        /// <summary>Chooses everything.</summary>
         public void SelectAll()
         {
             foreach (var i in _items) Selected.Add(i);
@@ -207,6 +240,7 @@ namespace Kudupix.Views
             SelectionChanged?.Invoke();
         }
 
+        /// <summary>Chooses nothing.</summary>
         public void SelectNone()
         {
             Selected.Clear();
@@ -217,6 +251,7 @@ namespace Kudupix.Views
         /// <summary>The selected items in the order shown.</summary>
         public List<MediaItem> SelectedInOrder => _items.Where(Selected.Contains).ToList();
 
+        /// <summary>A tile was clicked: chooses it (Ctrl adds, Shift a range), a double-click opens it.</summary>
         internal void TileClicked(MediaItem item, MouseButtonEventArgs e)
         {
             _list.Focus();
@@ -236,6 +271,7 @@ namespace Kudupix.Views
             Select(item, ctrl, shift);
         }
 
+        /// <summary>The keys: arrows, Home and End move, Enter opens, Ctrl+A chooses all.</summary>
         private void OnKey(object sender, KeyEventArgs e)
         {
             if (_items.Count == 0) return;
@@ -291,12 +327,14 @@ namespace Kudupix.Views
     /// <summary>One row of the grid, made when it comes on screen (and re-used for another row when scrolled away).</summary>
     public sealed class RowView : StackPanel
     {
+        /// <summary>Makes a row.</summary>
         public RowView()
         {
             Orientation = Orientation.Horizontal;
             DataContextChanged += (s, e) => Build();
         }
 
+        /// <summary>Draws the row's tiles (or its heading).</summary>
         public void Build()
         {
             Children.Clear();
@@ -323,8 +361,10 @@ namespace Kudupix.Views
     /// <summary>One small picture, with its marks: star, video length, fixed, selected.</summary>
     public sealed class Tile : Grid
     {
+        /// <summary>The item on the tile.</summary>
         public MediaItem Item { get; }
 
+        /// <summary>A tile: the item's picture (with its fixes), its stars and a mark for videos.</summary>
         public Tile(PhotoGrid owner, MediaItem item, double width, double height)
         {
             Item = item;

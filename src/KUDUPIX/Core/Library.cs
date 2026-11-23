@@ -1,3 +1,5 @@
+// The library: every photo and video in the chosen folders with the details read from inside each file, the scan that
+// reads only new or changed files and follows moved ones, and library.bin.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,17 +10,21 @@ using System.Threading;
 
 namespace Kudupix.Core
 {
+    /// <summary>A photo or a video.</summary>
     public enum MediaKind { Photo, Video }
 
     /// <summary>The kinds of file KUDUPIX shows.</summary>
     public static class MediaTypes
     {
+        /// <summary>The endings of photos.</summary>
         public static readonly string[] Photos = { ".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".webp", ".jxr", ".wdp", ".ico" };
+        /// <summary>The endings of videos.</summary>
         public static readonly string[] Videos = { ".mp4", ".m4v", ".mov", ".3gp", ".3g2", ".avi", ".wmv", ".mkv", ".webm", ".mts", ".m2ts", ".mpg", ".mpeg" };
 
         /// <summary>Photo files Windows can also write back (for "Save over the original").</summary>
         public static readonly string[] Writable = { ".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".bmp", ".tif", ".tiff", ".gif" };
 
+        /// <summary>Whether a file is a photo or a video, or null for neither.</summary>
         public static MediaKind? KindOf(string path)
         {
             var ext = Path.GetExtension(path ?? string.Empty).ToLowerInvariant();
@@ -27,6 +33,7 @@ namespace Kudupix.Core
             return null;
         }
 
+        /// <summary>True when fixes can be saved over the file itself (JPEG, PNG, BMP, TIFF, GIF).</summary>
         public static bool CanWrite(string path) => Array.IndexOf(Writable, Path.GetExtension(path ?? string.Empty).ToLowerInvariant()) >= 0;
 
         /// <summary>Videos whose details KUDUPIX reads itself (the others still show, with the file's date).</summary>
@@ -40,28 +47,42 @@ namespace Kudupix.Core
     /// <summary>One photo or video in the library.</summary>
     public sealed class MediaItem
     {
+        /// <summary>Its path.</summary>
         public string Path { get; set; } = string.Empty;
+        /// <summary>A photo or a video.</summary>
         public MediaKind Kind { get; set; }
+        /// <summary>Its size in bytes.</summary>
         public long Size { get; set; }
         /// <summary>The file's last change, in UTC ticks: a different value means the file changed.</summary>
         public long Modified { get; set; }
         /// <summary>When it was taken or filmed (from inside the file), in the time it was taken.</summary>
         public DateTime? Taken { get; set; }
+        /// <summary>Its width as stored.</summary>
         public int Width { get; set; }
+        /// <summary>Its height as stored.</summary>
         public int Height { get; set; }
+        /// <summary>How it should be turned to show (EXIF orientation, 1 to 8).</summary>
         public int Orientation { get; set; } = 1;
+        /// <summary>A video's length in seconds.</summary>
         public double Seconds { get; set; }
+        /// <summary>The camera.</summary>
         public string Camera { get; set; } = string.Empty;
+        /// <summary>The exposure, like "1/250 s f/2.8 ISO 100".</summary>
         public string Exposure { get; set; } = string.Empty;
+        /// <summary>Where it was taken (latitude), when known.</summary>
         public double? Latitude { get; set; }
+        /// <summary>Where it was taken (longitude).</summary>
         public double? Longitude { get; set; }
         /// <summary>The picture's fingerprint for finding look-alikes (0 until it's worked out).</summary>
         public ulong Look { get; set; }
         /// <summary>The SHA-256 of the contents (empty until it's needed to find exact copies).</summary>
         public string Hash { get; set; } = string.Empty;
 
+        /// <summary>Its name.</summary>
         public string Name => System.IO.Path.GetFileName(Path);
+        /// <summary>Its folder.</summary>
         public string Folder => System.IO.Path.GetDirectoryName(Path) ?? string.Empty;
+        /// <summary>True for a video.</summary>
         public bool IsVideo => Kind == MediaKind.Video;
 
         /// <summary>When it's sorted and grouped by: when it was taken, else the file's date.</summary>
@@ -69,23 +90,32 @@ namespace Kudupix.Core
 
         /// <summary>The picture's size as shown (a photo taken upright is taller than wide).</summary>
         public int ShownWidth => Orientation >= 5 && Orientation <= 8 ? Height : Width;
+        /// <summary>Its height as shown (turned photos swap width and height).</summary>
         public int ShownHeight => Orientation >= 5 && Orientation <= 8 ? Width : Height;
 
+        /// <summary>True when it knows where it was taken.</summary>
         public bool HasPlace => Latitude.HasValue && Longitude.HasValue;
 
+        /// <summary>Its path.</summary>
         public override string ToString() => Path;
     }
 
     /// <summary>What a scan found.</summary>
     public sealed class ScanResult
     {
+        /// <summary>How many were added.</summary>
         public int Added { get; set; }
+        /// <summary>How many changed.</summary>
         public int Changed { get; set; }
+        /// <summary>How many are gone.</summary>
         public int Removed { get; set; }
+        /// <summary>How many stayed the same.</summary>
         public int Unchanged { get; set; }
         /// <summary>Files that moved or were renamed (the same file found under a new path), so stars and tags can follow.</summary>
         public List<(string From, string To)> Moved { get; } = new List<(string, string)>();
+        /// <summary>True when the scan was stopped.</summary>
         public bool Cancelled { get; set; }
+        /// <summary>True when anything changed.</summary>
         public bool AnyChange => Added + Changed + Removed + Moved.Count > 0;
     }
 
@@ -96,12 +126,17 @@ namespace Kudupix.Core
     /// </summary>
     public sealed class Library
     {
+        /// <summary>The first bytes of library.bin, to know it's one.</summary>
         private const string Magic = "KUDUPIX-LIBRARY-1";
+        /// <summary>Guards the items (looked at from more than one thread).</summary>
         private readonly object _sync = new object();
+        /// <summary>Every item, by path.</summary>
         private Dictionary<string, MediaItem> _items = new Dictionary<string, MediaItem>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Where library.bin is.</summary>
         public string FilePath { get; }
 
+        /// <summary>The library kept in this file.</summary>
         public Library(string filePath)
         {
             FilePath = filePath;
@@ -118,11 +153,13 @@ namespace Kudupix.Core
             lock (_sync) return _items.Values.ToList();
         }
 
+        /// <summary>The item with this path, or null.</summary>
         public MediaItem Find(string path)
         {
             lock (_sync) return path != null && _items.TryGetValue(path, out var i) ? i : null;
         }
 
+        /// <summary>Takes an item out.</summary>
         public void Remove(string path)
         {
             lock (_sync) _items.Remove(path);
@@ -191,6 +228,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>True when the path is inside the folder.</summary>
         public static bool Inside(string path, string folder)
         {
             if (string.IsNullOrEmpty(folder)) return false;
@@ -314,6 +352,7 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ the file on disk
 
+        /// <summary>Writes library.bin (to a new file first, then put in place).</summary>
         public void Save()
         {
             List<MediaItem> items;

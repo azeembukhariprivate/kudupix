@@ -1,3 +1,5 @@
+// The Duplicates page: groups of exact copies and look-alike photos, the copy to keep in each, and moving the rest to
+// the Recycle Bin (asking first).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -18,8 +20,11 @@ namespace Kudupix.Views
     /// <summary>A group as the duplicates list shows it: which copies are kept.</summary>
     public sealed class DuplicateRow
     {
+        /// <summary>The page it's on.</summary>
         public DuplicatesView Owner { get; set; }
+        /// <summary>The group of copies.</summary>
         public DuplicateGroup Group { get; set; }
+        /// <summary>The copies to keep.</summary>
         public HashSet<MediaItem> Keep { get; } = new HashSet<MediaItem>();
     }
 
@@ -29,23 +34,39 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class DuplicatesView : Grid
     {
+        /// <summary>The main window.</summary>
         private readonly MainWindow _main;
+        /// <summary>A line about what was found.</summary>
         private readonly TextBlock _summary = Ui.Subtle(string.Empty, 13, false);
+        /// <summary>The list of groups.</summary>
         private readonly ListBox _list;
+        /// <summary>Moves the copies not kept to the Recycle Bin.</summary>
         private readonly Button _remove;
+        /// <summary>Keeps the best copy in every group.</summary>
         private readonly Button _keepBest;
+        /// <summary>Shown while looking.</summary>
         private readonly StackPanel _busy = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>What it's doing.</summary>
         private readonly TextBlock _busyText = Ui.Text(string.Empty, 14);
+        /// <summary>How far it is.</summary>
         private readonly ProgressBar _progress = new ProgressBar { Width = 320, Height = 6, Margin = new Thickness(0, 12, 0, 0) };
+        /// <summary>Every group's row.</summary>
         private List<DuplicateRow> _rows = new List<DuplicateRow>();
+        /// <summary>Groups marked "not copies" (left out next time).</summary>
         private readonly HashSet<string> _notCopies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Stops looking.</summary>
         private CancellationTokenSource _cancel;
+        /// <summary>How many items the library had when last looked (to look again when it changes).</summary>
         private int _libraryCount = -1;
 
+        /// <summary>True while looking.</summary>
         public bool Working { get; private set; }
+        /// <summary>How many groups were found.</summary>
         public int GroupCount => _rows.Count;
+        /// <summary>The groups' rows (for the self-test).</summary>
         public IReadOnlyList<DuplicateRow> Rows => _rows;
 
+        /// <summary>Makes the page.</summary>
         public DuplicatesView(MainWindow main)
         {
             _main = main;
@@ -152,8 +173,10 @@ namespace Kudupix.Views
             _main.FillSide();
         }
 
+        /// <summary>A group's key: its copies' paths.</summary>
         private static string Key(DuplicateGroup g) => string.Join("|", g.Items.Select(i => i.Path).OrderBy(p => p, StringComparer.OrdinalIgnoreCase));
 
+        /// <summary>Fills the list of groups.</summary>
         private void Fill()
         {
             _list.ItemsSource = null;
@@ -178,6 +201,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Keeps or stops keeping a copy.</summary>
         internal void Toggle(DuplicateRow row, MediaItem item)
         {
             if (!row.Keep.Remove(item)) row.Keep.Add(item);
@@ -185,6 +209,7 @@ namespace Kudupix.Views
             Fill();
         }
 
+        /// <summary>Marks a group as "not copies".</summary>
         internal void NotCopies(DuplicateRow row)
         {
             _notCopies.Add(Key(row.Group));
@@ -193,6 +218,7 @@ namespace Kudupix.Views
             _main.FillSide();
         }
 
+        /// <summary>Keeps the best copy in every group (the biggest, the original name...).</summary>
         public void KeepBest()
         {
             foreach (var r in _rows)
@@ -227,6 +253,7 @@ namespace Kudupix.Views
     /// <summary>One group of copies, side by side.</summary>
     public sealed class DuplicateRowView : Border
     {
+        /// <summary>Makes a group's row.</summary>
         public DuplicateRowView()
         {
             BorderThickness = new Thickness(0, 0, 0, 1);
@@ -235,6 +262,7 @@ namespace Kudupix.Views
             DataContextChanged += (s, e) => Build();
         }
 
+        /// <summary>Draws the row: each copy's picture, path and size, with "keep" marked.</summary>
         private void Build()
         {
             if (!(DataContext is DuplicateRow row)) { Child = null; return; }
@@ -283,6 +311,7 @@ namespace Kudupix.Views
             Child = panel;
         }
 
+        /// <summary>A shorter path for the row.</summary>
         private static string ShortPath(string path)
         {
             var parts = path.Split('\\');

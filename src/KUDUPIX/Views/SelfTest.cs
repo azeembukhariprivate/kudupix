@@ -1,3 +1,5 @@
+// KUDUPIX.exe --self-test: makes its own library of the sample photos and a video, and drives every page, the viewer,
+// fixes, people, duplicates, export and the slideshow, keeping screenshots (run by the build on Windows).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,13 +22,19 @@ namespace Kudupix.Views
     /// </summary>
     public static class SelfTest
     {
+        /// <summary>True while the self-test runs (errors are kept instead of shown).</summary>
         public static bool Running { get; private set; }
+        /// <summary>Errors that weren't expected.</summary>
         public static List<string> Errors { get; } = new List<string>();
 
+        /// <summary>The self-test's log.</summary>
         private static StringBuilder _log;
+        /// <summary>The folder for the test's files.</summary>
         private static string _temp;
+        /// <summary>The folder of sample photos.</summary>
         private static string _samples;
 
+        /// <summary>A sample file's path.</summary>
         private static string Sample(string name)
         {
             var path = Path.Combine(_samples ?? string.Empty, name);
@@ -34,6 +42,7 @@ namespace Kudupix.Views
             return path;
         }
 
+        /// <summary>Runs every step and returns 0 when all passed.</summary>
         public static async Task<int> Run(string samples)
         {
             Running = true;
@@ -476,6 +485,7 @@ namespace Kudupix.Views
             return Errors.Count == 0 ? 0 : 1;
         }
 
+        /// <summary>A picture flipped left to right.</summary>
         private static Pixels Mirror(Pixels p)
         {
             var o = new Pixels(p.Width, p.Height);
@@ -485,6 +495,7 @@ namespace Kudupix.Views
             return o;
         }
 
+        /// <summary>Types in the search box.</summary>
         private static void SetSearch(MainWindow main, string text)
         {
             var box = FindChild<System.Windows.Controls.TextBox>(main, t => System.Windows.Automation.AutomationProperties.GetName(t) == "Search");
@@ -492,6 +503,7 @@ namespace Kudupix.Views
             box.RaiseEvent(new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice, PresentationSource.FromVisual(box), 0, System.Windows.Input.Key.Enter) { RoutedEvent = UIElement.KeyDownEvent });
         }
 
+        /// <summary>The first control of this kind that matches, inside another.</summary>
         private static T FindChild<T>(DependencyObject root, Func<T, bool> match) where T : DependencyObject
         {
             for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
@@ -525,6 +537,7 @@ namespace Kudupix.Views
 
         // ================================================================== helpers
 
+        /// <summary>Runs one step, writing to the log whether it passed.</summary>
         private static async Task Step(string name, Func<Task> action)
         {
             var before = Errors.Count;
@@ -544,13 +557,16 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Adds a note to the log under the step.</summary>
         private static void Note(string text) => _log.AppendLine("      " + text);
 
+        /// <summary>Fails the step when the condition isn't true.</summary>
         private static void Expect(bool condition, string what)
         {
             if (!condition) throw new Exception("expected " + what);
         }
 
+        /// <summary>Waits until the condition is true (failing after some seconds, saying why).</summary>
         private static async Task Wait(Func<bool> condition, int seconds, Func<string> what)
         {
             var until = DateTime.UtcNow.AddSeconds(seconds);
@@ -561,6 +577,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Waits until the condition is true (failing after some seconds).</summary>
         private static async Task Wait(Func<bool> condition, int seconds, string what)
         {
             var until = DateTime.UtcNow.AddSeconds(seconds);
@@ -571,12 +588,14 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Lets the windows handle what's waiting.</summary>
         private static void Pump()
         {
             foreach (Window w in Application.Current.Windows) w.UpdateLayout();
             Application.Current.Dispatcher.Invoke(() => { }, DispatcherPriority.ContextIdle);
         }
 
+        /// <summary>Puts a window where it can't be seen.</summary>
         private static void OffScreen(Window w)
         {
             w.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -587,6 +606,7 @@ namespace Kudupix.Views
             w.ShowInTaskbar = false;
         }
 
+        /// <summary>Shows a window, takes its screenshot and closes it.</summary>
         private static void ShowAndClose(Window w)
         {
             OffScreen(w);

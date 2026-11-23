@@ -1,3 +1,4 @@
+// The tests for photo fixes, duplicates, kept originals and small-picture keys.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -30,6 +31,7 @@ namespace Kudupix.Tests
             return p;
         }
 
+        /// <summary>A colour channel's average.</summary>
         private static double Mean(Pixels p, int channel)
         {
             double sum = 0;
@@ -37,10 +39,12 @@ namespace Kudupix.Tests
             return sum / (p.Width * p.Height);
         }
 
+        /// <summary>True when two pictures are the same.</summary>
         private static bool Same(Pixels a, Pixels b) => a.Width == b.Width && a.Height == b.Height && a.Bgra.SequenceEqual(b.Bgra);
 
         // ================================================================== turning, cropping, straightening
 
+        /// <summary>Turning right and left.</summary>
         private static void TestTurning()
         {
             var p = Scene(6, 4);
@@ -54,6 +58,7 @@ namespace Kudupix.Tests
             Check(ReferenceEquals(p, ImageOps.Turn(p, 0)), "no turn: the same picture");
         }
 
+        /// <summary>Cropping and straightening.</summary>
         private static void TestCropAndStraighten()
         {
             var p = Scene(100, 50);
@@ -77,6 +82,7 @@ namespace Kudupix.Tests
             Near(25, cy, 1e-9, "the middle stays in the middle (y)");
         }
 
+        /// <summary>Fixes are kept, copied and read back.</summary>
         private static void TestRecipe()
         {
             var p = Scene(60, 40);
@@ -115,6 +121,7 @@ namespace Kudupix.Tests
 
         // ================================================================== colours
 
+        /// <summary>Brightness, contrast, warmth and colour.</summary>
         private static void TestColours()
         {
             var p = Scene(40, 30);
@@ -146,8 +153,10 @@ namespace Kudupix.Tests
             Check(Mean(With2(night, new EditRecipe { AutoFix = true }), 1) < 140, "a night photo stays dark");
         }
 
+        /// <summary>A picture with the fixes applied.</summary>
         private static Pixels With2(Pixels p, EditRecipe e) => e.Apply(p);
 
+        /// <summary>Red-eye is fixed only in the spot.</summary>
         private static void TestRedEye()
         {
             var p = new Pixels(40, 40);
@@ -166,6 +175,7 @@ namespace Kudupix.Tests
             Check(new EditRecipe { RedEye = new List<Spot> { new Spot { X = 0.5, Y = 0.5, R = 0.5 } } }.Apply(skin).At(5, 5).R == 220, "skin isn't touched");
         }
 
+        /// <summary>Shrinking pictures.</summary>
         private static void TestShrink()
         {
             var p = Scene(400, 300);
@@ -178,6 +188,7 @@ namespace Kudupix.Tests
 
         // ================================================================== duplicates
 
+        /// <summary>Look-alike photos are found, different ones aren't.</summary>
         private static void TestLookAlikes()
         {
             var photo = Scene(800, 600, 3);
@@ -192,6 +203,7 @@ namespace Kudupix.Tests
             Check(ImageOps.Look(new Pixels(10, 10)) != 0, "a flat picture still gets a fingerprint (0 means not known)");
         }
 
+        /// <summary>Exact copies and look-alikes are grouped, and the best copy kept.</summary>
         private static void TestFindDuplicates()
         {
             var dir = Folder("dups");
@@ -237,6 +249,7 @@ namespace Kudupix.Tests
 
         // ================================================================== names, originals
 
+        /// <summary>Copies' names are told from originals'.</summary>
         private static void TestNames()
         {
             var dir = Folder("names");
@@ -252,6 +265,7 @@ namespace Kudupix.Tests
             Equal("photo", Names.Safe("..."), "an empty name");
         }
 
+        /// <summary>Untouched photos are kept before saving over them.</summary>
         private static void TestKeptOriginals()
         {
             var dir = Folder("originals");
@@ -271,6 +285,7 @@ namespace Kudupix.Tests
             Equal(0, store.For(photo).Count, "and no longer kept");
         }
 
+        /// <summary>A small picture's key changes when its fixes do.</summary>
         private static void TestThumbKeys()
         {
             var item = new MediaItem { Path = @"C:\Pictures\a.jpg", Size = 10, Modified = 5 };

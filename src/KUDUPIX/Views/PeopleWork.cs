@@ -1,3 +1,5 @@
+// Looking for faces in the background (photos only, slower while the PC is being used), grouping them again after
+// changes, and making face pictures for the People page.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,13 +19,21 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class PeopleWork : IDisposable
     {
+        /// <summary>The library at work.</summary>
         private readonly Catalog _catalog;
+        /// <summary>The window's thread.</summary>
         private readonly Dispatcher _ui;
+        /// <summary>Finds faces (null when the models aren't there).</summary>
         private readonly FaceFinder _finder;
+        /// <summary>Wakes the work when there's something to do.</summary>
         private readonly AutoResetEvent _wake = new AutoResetEvent(true);
+        /// <summary>Groups again soon after a change.</summary>
         private readonly DispatcherTimer _regroup = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
+        /// <summary>The background thread.</summary>
         private readonly Thread _thread;
+        /// <summary>Set when closing.</summary>
         private volatile bool _stop;
+        /// <summary>Counts regroupings, so an older one that finishes late is ignored.</summary>
         private int _regroupGeneration;
 
         /// <summary>Who each face is, worked out again soon after any change.</summary>
@@ -31,15 +41,21 @@ namespace Kudupix.Views
 
         /// <summary>Why People can't work (no face models), or null.</summary>
         public string Problem { get; }
+        /// <summary>True while looking.</summary>
         public bool Busy { get; private set; }
+        /// <summary>How many photos are looked at.</summary>
         public int Done { get; private set; }
+        /// <summary>How many there are.</summary>
         public int Total { get; private set; }
+        /// <summary>How many times faces were grouped (the self-test waits for it).</summary>
         public int GroupsMade { get; private set; }
 
         /// <summary>The groups changed (or faces were found).</summary>
         public event Action Changed;
+        /// <summary>A line about the work.</summary>
         public event Action<string> Status;
 
+        /// <summary>Starts the work (when the models are there).</summary>
         public PeopleWork(Catalog catalog)
         {
             _catalog = catalog;
@@ -76,6 +92,7 @@ namespace Kudupix.Views
             _regroup.Start();
         }
 
+        /// <summary>Groups the faces again in the background.</summary>
         private void Regroup()
         {
             var generation = ++_regroupGeneration;
@@ -93,6 +110,9 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ looking for faces
 
+        /// <summary>
+        /// The background work: looks for faces in each photo not looked at yet, a little slower while the PC is used.
+        /// </summary>
         private void Work()
         {
             var sinceSave = 0;
@@ -147,6 +167,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Notes how far it is and tells the window.</summary>
         private void SetBusy(bool busy, int done, int total)
         {
             Busy = busy;
@@ -161,10 +182,13 @@ namespace Kudupix.Views
         [StructLayout(LayoutKind.Sequential)]
         private struct LASTINPUTINFO
         {
+            /// <summary>The size of this structure.</summary>
             public uint cbSize;
+            /// <summary>When the PC was last used.</summary>
             public uint dwTime;
         }
 
+        /// <summary>When the keyboard or mouse was last used.</summary>
         [DllImport("user32.dll")]
         private static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
 
@@ -199,11 +223,14 @@ namespace Kudupix.Views
         public HashSet<string> PhotosOf(Person person) =>
             new HashSet<string>(Groups.PersonOf.Where(x => x.Value == person).Select(x => FaceStore.Split(x.Key).Path), StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>How many photos a person is in.</summary>
         public int PhotoCount(Person person) => PhotosOf(person).Count;
 
         // ------------------------------------------------------------------ small face pictures
 
+        /// <summary>Face pictures made so far, by face id.</summary>
         private readonly Dictionary<string, BitmapSource> _crops = new Dictionary<string, BitmapSource>();
+        /// <summary>At most two face pictures made at a time.</summary>
         private readonly SemaphoreSlim _cropping = new SemaphoreSlim(2);
 
         /// <summary>A small square picture of a face (right away when made already, else later through <paramref name="done"/>).</summary>
@@ -246,6 +273,7 @@ namespace Kudupix.Views
             return null;
         }
 
+        /// <summary>Stops the work.</summary>
         public void Dispose()
         {
             _stop = true;

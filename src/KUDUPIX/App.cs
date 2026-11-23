@@ -1,3 +1,4 @@
+// Where KUDUPIX starts: the main window, or the self-test with its sample photos.
 using System;
 using System.Linq;
 using System.Threading;
@@ -39,6 +40,7 @@ namespace Kudupix
 
     public sealed class App : Application
     {
+        /// <summary>Starts the app.</summary>
         public int Start()
         {
             Startup += (s, e) =>
@@ -61,6 +63,9 @@ namespace Kudupix
             return Run();
         }
 
+        /// <summary>
+        /// Runs the self-test with the sample photos in this folder, and returns its result as the exit code.
+        /// </summary>
         public int RunSelfTest(string samples)
         {
             var code = 1;
@@ -75,6 +80,7 @@ namespace Kudupix
             return code;
         }
 
+        /// <summary>What both ways of starting need: the theme, the language and the error handler.</summary>
         private void Init()
         {
             ShutdownMode = ShutdownMode.OnMainWindowClose;
@@ -85,6 +91,9 @@ namespace Kudupix
             ThemeManager.WatchSystem();
         }
 
+        /// <summary>
+        /// Shows an error that wasn't expected instead of closing the app (the self-test keeps it as a failure).
+        /// </summary>
         private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             if (SelfTest.Running)

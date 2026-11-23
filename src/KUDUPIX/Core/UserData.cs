@@ -1,3 +1,5 @@
+// What the person adds (userdata.json, with a spare .bak): stars, tags, albums and fixes; finding by words; and
+// grouping by day or month.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -20,6 +22,7 @@ namespace Kudupix.Core
         /// <summary>Fixes kept in KUDUPIX (the file itself is unchanged until a copy is saved).</summary>
         [DataMember] public EditRecipe Edit { get; set; }
 
+        /// <summary>True when it has nothing (no stars, tags or fixes).</summary>
         public bool IsEmpty => Stars == 0 && (Tags == null || Tags.Count == 0) && (Edit == null || Edit.IsEmpty);
     }
 
@@ -31,6 +34,7 @@ namespace Kudupix.Core
         [DataMember] public List<string> Paths { get; set; } = new List<string>();
         [DataMember] public DateTime Created { get; set; } = DateTime.Now;
 
+        /// <summary>The album's name.</summary>
         public override string ToString() => Name;
     }
 
@@ -48,20 +52,26 @@ namespace Kudupix.Core
     /// </summary>
     public sealed class UserData
     {
+        /// <summary>Guards the data (looked at from more than one thread).</summary>
         private readonly object _sync = new object();
+        /// <summary>Each item's stars, tags and fixes, by path.</summary>
         private readonly Dictionary<string, ItemData> _items = new Dictionary<string, ItemData>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The albums.</summary>
         private readonly List<Album> _albums = new List<Album>();
 
+        /// <summary>Where userdata.json is.</summary>
         public string FilePath { get; }
 
         /// <summary>Something was changed (stars, tags, albums or a fix).</summary>
         public event Action Changed;
 
+        /// <summary>The data kept in this file.</summary>
         public UserData(string filePath)
         {
             FilePath = filePath;
         }
 
+        /// <summary>An item's data (made when create is true).</summary>
         private ItemData Get(string path, bool create)
         {
             if (path == null) return null;
@@ -72,20 +82,24 @@ namespace Kudupix.Core
             return d;
         }
 
+        /// <summary>Forgets an item's data when it has nothing left.</summary>
         private void Tidy(string path)
         {
             if (_items.TryGetValue(path, out var d) && d.IsEmpty) _items.Remove(path);
         }
 
+        /// <summary>Tells that something changed.</summary>
         private void Raise() => Changed?.Invoke();
 
         // ------------------------------------------------------------------ stars
 
+        /// <summary>An item's stars (0 to 5).</summary>
         public int Stars(string path)
         {
             lock (_sync) return Get(path, false)?.Stars ?? 0;
         }
 
+        /// <summary>Gives items stars.</summary>
         public void SetStars(IEnumerable<string> paths, int stars)
         {
             stars = Math.Max(0, Math.Min(5, stars));
@@ -103,11 +117,13 @@ namespace Kudupix.Core
         /// <summary>Tags are kept as typed, but "Beach" and "beach" count as the same tag.</summary>
         public static string CleanTag(string tag) => string.Join(" ", (tag ?? string.Empty).Split((char[])null, StringSplitOptions.RemoveEmptyEntries)).Trim(',', ';', '#');
 
+        /// <summary>An item's tags.</summary>
         public List<string> Tags(string path)
         {
             lock (_sync) return Get(path, false)?.Tags?.ToList() ?? new List<string>();
         }
 
+        /// <summary>Adds a tag to items.</summary>
         public void AddTag(IEnumerable<string> paths, string tag)
         {
             tag = CleanTag(tag);
@@ -126,6 +142,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Takes a tag off items.</summary>
         public void RemoveTag(IEnumerable<string> paths, string tag)
         {
             lock (_sync)
@@ -150,6 +167,7 @@ namespace Kudupix.Core
                     .ToList();
         }
 
+        /// <summary>The items with this tag.</summary>
         public HashSet<string> PathsWithTag(string tag)
         {
             lock (_sync)
@@ -159,11 +177,13 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ fixes
 
+        /// <summary>An item's fixes, or null.</summary>
         public EditRecipe Edit(string path)
         {
             lock (_sync) return Get(path, false)?.Edit?.Clone();
         }
 
+        /// <summary>Keeps an item's fixes (null takes them off).</summary>
         public void SetEdit(string path, EditRecipe edit)
         {
             lock (_sync)
@@ -176,16 +196,19 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ albums
 
+        /// <summary>Every album.</summary>
         public List<Album> Albums()
         {
             lock (_sync) return _albums.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
+        /// <summary>The album with this id, or null.</summary>
         public Album FindAlbum(string id)
         {
             lock (_sync) return _albums.FirstOrDefault(a => a.Id == id);
         }
 
+        /// <summary>Makes an album.</summary>
         public Album AddAlbum(string name)
         {
             var album = new Album { Name = UniqueAlbumName(CleanTag(name)) };
@@ -194,6 +217,7 @@ namespace Kudupix.Core
             return album;
         }
 
+        /// <summary>A name not used by another album yet (a number added when needed).</summary>
         private string UniqueAlbumName(string name)
         {
             if (name.Length == 0) name = "New album";
@@ -205,6 +229,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>Renames an album.</summary>
         public void RenameAlbum(Album album, string name)
         {
             name = CleanTag(name);
@@ -221,6 +246,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Adds items to an album.</summary>
         public void AddToAlbum(Album album, IEnumerable<string> paths)
         {
             lock (_sync)
@@ -229,6 +255,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Takes items out of an album.</summary>
         public void RemoveFromAlbum(Album album, IEnumerable<string> paths)
         {
             var set = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
@@ -236,6 +263,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>The albums an item is in.</summary>
         public List<Album> AlbumsOf(string path)
         {
             lock (_sync) return _albums.Where(a => a.Paths.Contains(path, StringComparer.OrdinalIgnoreCase)).OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -275,6 +303,7 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ the file on disk
 
+        /// <summary>Writes userdata.json (the old one kept as .bak).</summary>
         public void Save()
         {
             var data = new UserDataFile();
@@ -295,6 +324,7 @@ namespace Kudupix.Core
             else File.Move(temp, FilePath);
         }
 
+        /// <summary>Reads userdata.json (the .bak when it can't be read); false when neither can.</summary>
         public bool Load()
         {
             foreach (var path in new[] { FilePath, FilePath + ".bak" })
@@ -335,6 +365,7 @@ namespace Kudupix.Core
     /// <summary>Finding photos by words: the name, folder, tags, albums, camera, year and month.</summary>
     public static class Search
     {
+        /// <summary>The words typed, in lower case.</summary>
         public static List<string> Words(string text) =>
             (text ?? string.Empty).ToLowerInvariant().Split(new[] { ' ', ',', ';', '\t' }, StringSplitOptions.RemoveEmptyEntries).ToList();
 
@@ -359,6 +390,7 @@ namespace Kudupix.Core
             return words.All(w => name.Contains(w) || parts.Any(p => p.StartsWith(w, StringComparison.Ordinal)));
         }
 
+        /// <summary>A text cut into words (for matching the start of words).</summary>
         private static IEnumerable<string> Split(string text)
         {
             var sb = new StringBuilder();
@@ -376,16 +408,23 @@ namespace Kudupix.Core
     {
         public sealed class Group
         {
+            /// <summary>The group's day or month.</summary>
             public DateTime Start { get; set; }
+            /// <summary>Its heading.</summary>
             public string Title { get; set; } = string.Empty;
+            /// <summary>A line under it (how many photos and videos).</summary>
             public string Note { get; set; } = string.Empty;
+            /// <summary>Its items.</summary>
             public List<MediaItem> Items { get; set; } = new List<MediaItem>();
         }
 
+        /// <summary>Items grouped by day.</summary>
         public static List<Group> ByDay(IEnumerable<MediaItem> items, bool newestFirst = true) => Make(items, newestFirst, false);
 
+        /// <summary>Items grouped by month.</summary>
         public static List<Group> ByMonth(IEnumerable<MediaItem> items, bool newestFirst = true) => Make(items, newestFirst, true);
 
+        /// <summary>Items grouped by day or month.</summary>
         private static List<Group> Make(IEnumerable<MediaItem> items, bool newestFirst, bool month)
         {
             var sorted = newestFirst ? items.OrderByDescending(i => i.When).ThenBy(i => i.Path, StringComparer.OrdinalIgnoreCase)
@@ -410,6 +449,7 @@ namespace Kudupix.Core
             return groups;
         }
 
+        /// <summary>A day's heading: "Today", "Yesterday" or the date.</summary>
         public static string DayTitle(DateTime day)
         {
             var today = DateTime.Today;

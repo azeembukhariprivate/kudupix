@@ -1,3 +1,5 @@
+// The tests for faces: finding them in real photos, telling the same person, lining faces up, keeping them, people and
+// grouping.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +11,9 @@ namespace Kudupix.Tests
 {
     public static partial class Program
     {
+        /// <summary>The face finder, once made.</summary>
         private static FaceFinder _finder;
+        /// <summary>The face finder (with the models downloaded for the tests).</summary>
         private static FaceFinder Finder => _finder ?? (_finder = new FaceFinder(Samples.Models));
 
         /// <summary>A picture file as pixels (the app opens them with Windows' codecs; the tests with StbImageSharp).</summary>
@@ -30,6 +34,7 @@ namespace Kudupix.Tests
             }
         }
 
+        /// <summary>A picture flipped left to right.</summary>
         private static Pixels Mirror(Pixels p)
         {
             var o = new Pixels(p.Width, p.Height);
@@ -39,6 +44,7 @@ namespace Kudupix.Tests
             return o;
         }
 
+        /// <summary>The only face found in a picture.</summary>
         private static Face Only(Pixels p, string what)
         {
             var faces = Finder.Find(p);
@@ -48,6 +54,7 @@ namespace Kudupix.Tests
 
         // ================================================================== finding faces
 
+        /// <summary>Faces are found in real photos, and none in a picture without one.</summary>
         private static void TestFindingFaces()
         {
             var lena = Only(Open(Samples.Lena), "Lena");
@@ -66,6 +73,7 @@ namespace Kudupix.Tests
             Check(Finder.Find(new Pixels(320, 240)).Count == 0, "no faces in an empty picture");
         }
 
+        /// <summary>The same person is more alike than two different people.</summary>
         private static void TestSamePerson()
         {
             var lena = Open(Samples.Lena);
@@ -92,6 +100,7 @@ namespace Kudupix.Tests
             Check(group.Any(f => !f.Clear), "small faces are found (to name by hand)");
         }
 
+        /// <summary>Faces are lined up by their eyes.</summary>
         private static void TestLiningUpFaces()
         {
             // Points turned 30°, made twice as big and moved: the best fit finds exactly that.
@@ -117,6 +126,7 @@ namespace Kudupix.Tests
 
         // ================================================================== keeping faces and people
 
+        /// <summary>Faces are kept and read back, and follow moved photos.</summary>
         private static void TestFaceStore()
         {
             var file = Path.Combine(Folder("faces"), "faces.bin");
@@ -141,6 +151,7 @@ namespace Kudupix.Tests
             Equal((@"C:\Pictures\x|y.jpg", 3), FaceStore.Split(FaceStore.Id(@"C:\Pictures\x|y.jpg", 3)), "ids split back");
         }
 
+        /// <summary>People, their faces and "not a face" are kept and read back.</summary>
         private static void TestPeopleData()
         {
             var file = Path.Combine(Folder("people"), "people.json");
@@ -177,6 +188,7 @@ namespace Kudupix.Tests
             Check(!l2.Faces.Contains("d.jpg|1"), "a photo gone: its faces go");
         }
 
+        /// <summary>Faces are grouped and given to people right.</summary>
         private static void TestGroupingFaces()
         {
             var lena = Open(Samples.Lena);

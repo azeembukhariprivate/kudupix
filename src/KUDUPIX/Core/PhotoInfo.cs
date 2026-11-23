@@ -1,3 +1,5 @@
+// Reads a photo's details from inside the file (EXIF in JPEG and TIFF, and the size of PNG, GIF, BMP and WebP): when it
+// was taken, its size, the camera, exposure and place.
 using System;
 using System.Globalization;
 using System.IO;
@@ -8,14 +10,21 @@ namespace Kudupix.Core
     /// <summary>What a photo file says about itself: when it was taken, its size, the camera, where, and which way up.</summary>
     public sealed class PhotoDetails
     {
+        /// <summary>When it was taken, when known.</summary>
         public DateTime? Taken { get; set; }
+        /// <summary>Its width.</summary>
         public int Width { get; set; }
+        /// <summary>Its height.</summary>
         public int Height { get; set; }
         /// <summary>1 = as stored; 3 = upside down; 6 = turned right; 8 = turned left (2, 4, 5, 7 are mirrored).</summary>
         public int Orientation { get; set; } = 1;
+        /// <summary>The camera.</summary>
         public string Camera { get; set; } = string.Empty;
+        /// <summary>The exposure.</summary>
         public string Exposure { get; set; } = string.Empty;
+        /// <summary>Where it was taken (latitude).</summary>
         public double? Latitude { get; set; }
+        /// <summary>Where it was taken (longitude).</summary>
         public double? Longitude { get; set; }
 
         /// <summary>The size as shown, with the orientation applied (a phone photo taken upright is taller than wide).</summary>
@@ -28,12 +37,14 @@ namespace Kudupix.Core
     /// </summary>
     public static class PhotoInfo
     {
+        /// <summary>A photo's details from its file.</summary>
         public static PhotoDetails Read(string path)
         {
             using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 65536))
                 return Read(fs);
         }
 
+        /// <summary>A photo's details from a stream (by what its first bytes say it is).</summary>
         public static PhotoDetails Read(Stream s)
         {
             var d = new PhotoDetails();
@@ -71,6 +82,7 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ JPEG
 
+        /// <summary>Reads a JPEG's size and its EXIF.</summary>
         private static void Jpeg(Stream s, PhotoDetails d)
         {
             s.Position = 2;
@@ -214,6 +226,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>How many bytes a value of an EXIF type takes.</summary>
         private static long TypeSize(int type)
         {
             switch (type)
@@ -239,6 +252,7 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ WebP
 
+        /// <summary>Reads a WebP's size.</summary>
         private static void WebP(byte[] h, int n, PhotoDetails d)
         {
             var chunk = Ascii(h, 12, 4);
@@ -262,10 +276,13 @@ namespace Kudupix.Core
 
         // ------------------------------------------------------------------ helpers
 
+        /// <summary>A 4-byte number, largest byte first.</summary>
         private static int BigEndian(byte[] b, int at) => b[at] << 24 | b[at + 1] << 16 | b[at + 2] << 8 | b[at + 3];
 
+        /// <summary>Bytes as plain text.</summary>
         private static string Ascii(byte[] b, int at, int count) => at + count > b.Length ? string.Empty : Encoding.ASCII.GetString(b, at, count);
 
+        /// <summary>Reads until count bytes are read or the stream ends; returns how many.</summary>
         private static int ReadAll(Stream s, byte[] buffer, int offset, int count)
         {
             var total = 0;
@@ -278,6 +295,7 @@ namespace Kudupix.Core
             return total;
         }
 
+        /// <summary>Up to max bytes from the stream.</summary>
         private static byte[] ReadUpTo(Stream s, int max)
         {
             var length = (int)Math.Min(max, s.Length);

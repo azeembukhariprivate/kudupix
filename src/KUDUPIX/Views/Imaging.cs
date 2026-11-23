@@ -1,3 +1,5 @@
+// Reading and writing pictures: photos and videos' first frames as pixels (turned the right way, shrunk when asked),
+// and saving fixed photos keeping their details.
 using System;
 using System.IO;
 using System.Runtime.Serialization.Json;
@@ -62,6 +64,7 @@ namespace Kudupix.Views
             return new TransformedBitmap(b, t);
         }
 
+        /// <summary>A picture's pixels.</summary>
         public static Pixels ToPixels(BitmapSource b)
         {
             var converted = b.Format == PixelFormats.Bgra32 ? b : new FormatConvertedBitmap(b, PixelFormats.Bgra32, null, 0);
@@ -70,6 +73,7 @@ namespace Kudupix.Views
             return p;
         }
 
+        /// <summary>Pixels as a picture.</summary>
         public static BitmapSource ToBitmap(Pixels p)
         {
             var b = BitmapSource.Create(p.Width, p.Height, 96, 96, PixelFormats.Bgra32, null, p.Bgra, p.Stride);
@@ -140,6 +144,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>The writer for a file ending (JPEG at this quality).</summary>
         private static BitmapEncoder Encoder(string ext, int quality)
         {
             switch (ext)

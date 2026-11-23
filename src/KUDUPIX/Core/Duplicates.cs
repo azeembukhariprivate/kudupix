@@ -1,3 +1,5 @@
+// Duplicates: exact copies (by SHA-256) and look-alike photos (by a fingerprint), which copy to keep, and the Originals
+// folder where untouched photos are kept before saving over them.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,7 +13,9 @@ namespace Kudupix.Core
     /// <summary>Copies of the same photo or video, with the one to keep.</summary>
     public sealed class DuplicateGroup
     {
+        /// <summary>The copies.</summary>
         public List<MediaItem> Items { get; set; } = new List<MediaItem>();
+        /// <summary>The copy to keep.</summary>
         public MediaItem Keep { get; set; }
         /// <summary>Every copy is the very same file contents (not just the same picture).</summary>
         public bool Exact { get; set; }
@@ -29,6 +33,7 @@ namespace Kudupix.Core
         /// <summary>How many of the 64 fingerprint bits may differ for two photos to count as the same picture.</summary>
         public const int MaxDistance = 4;
 
+        /// <summary>A file's SHA-256, as hex.</summary>
         public static string FileHash(string path, CancellationToken cancel = default)
         {
             using (var sha = SHA256.Create())
@@ -150,6 +155,9 @@ namespace Kudupix.Core
             (hashes.TryGetValue(a, out var ha) && hashes.TryGetValue(b, out var hb) && ha == hb) ||
             (a.Kind == MediaKind.Photo && b.Kind == MediaKind.Photo && a.Look != 0 && b.Look != 0 && LookAlike(a, b));
 
+        /// <summary>
+        /// True when two photos are probably the same picture: close fingerprints, a similar shape, and dates that fit.
+        /// </summary>
         public static bool LookAlike(MediaItem a, MediaItem b)
         {
             if (ImageOps.Distance(a.Look, b.Look) > MaxDistance) return false;
@@ -165,6 +173,7 @@ namespace Kudupix.Core
             return true;
         }
 
+        /// <summary>Names that look like a copy's: "(2)", "copy", "kopie", "-1", "~1", "WhatsApp", "edited".</summary>
         private static readonly Regex CopyName = new Regex(@"(\(\d+\)|\bcopy\b|\bkopie\b|-\d+$|~\d+$|\bwhatsapp\b|\bedited\b)", RegexOptions.IgnoreCase);
 
         /// <summary>
@@ -243,8 +252,10 @@ namespace Kudupix.Core
     /// </summary>
     public sealed class Originals
     {
+        /// <summary>Where untouched photos are kept.</summary>
         public string Folder { get; }
 
+        /// <summary>The Originals folder.</summary>
         public Originals(string folder)
         {
             Folder = folder;
@@ -303,6 +314,7 @@ namespace Kudupix.Core
             Directory.Delete(System.IO.Path.GetDirectoryName(kept.Copy) ?? kept.Copy, true);
         }
 
+        /// <summary>How much room the kept photos take.</summary>
         public long SizeOnDisk() => All().Sum(k => k.Size);
     }
 }

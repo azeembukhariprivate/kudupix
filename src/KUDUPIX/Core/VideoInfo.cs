@@ -1,3 +1,5 @@
+// Reads a video's details from inside an MP4 or MOV file: when it was made, how long it is, its size and where it was
+// taken.
 using System;
 using System.Globalization;
 using System.IO;
@@ -11,10 +13,15 @@ namespace Kudupix.Core
     {
         /// <summary>When it was filmed, in this computer's time (null when the file doesn't say).</summary>
         public DateTime? Taken { get; set; }
+        /// <summary>How long it is, in seconds.</summary>
         public double Seconds { get; set; }
+        /// <summary>Its width.</summary>
         public int Width { get; set; }
+        /// <summary>Its height.</summary>
         public int Height { get; set; }
+        /// <summary>Where it was taken (latitude).</summary>
         public double? Latitude { get; set; }
+        /// <summary>Where it was taken (longitude).</summary>
         public double? Longitude { get; set; }
     }
 
@@ -24,14 +31,17 @@ namespace Kudupix.Core
     /// </summary>
     public static class VideoInfo
     {
+        /// <summary>The date MP4 times count from.</summary>
         private static readonly DateTime Epoch1904 = new DateTime(1904, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
+        /// <summary>A video's details from its file.</summary>
         public static VideoDetails Read(string path)
         {
             using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 65536))
                 return Read(fs);
         }
 
+        /// <summary>A video's details from a stream.</summary>
         public static VideoDetails Read(Stream s)
         {
             var d = new VideoDetails();
@@ -46,6 +56,7 @@ namespace Kudupix.Core
             return d;
         }
 
+        /// <summary>Reads the boxes between start and end (going into the ones that hold others).</summary>
         private static void Boxes(Stream s, long start, long end, VideoDetails d, int depth)
         {
             var pos = start;
@@ -92,6 +103,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>Reads the movie's header: when it was made and how long it is.</summary>
         private static void Mvhd(Stream s, long at, VideoDetails d)
         {
             s.Position = at;
@@ -121,6 +133,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>Reads a track's header: the picture's size.</summary>
         private static void Tkhd(Stream s, long at, VideoDetails d)
         {
             s.Position = at;
@@ -154,8 +167,10 @@ namespace Kudupix.Core
             d.Longitude = lo;
         }
 
+        /// <summary>A box's text.</summary>
         private static string Text(Stream s, long start, long end) => Latin(s, start, end);
 
+        /// <summary>Bytes as Latin-1 text.</summary>
         private static string Latin(Stream s, long start, long end)
         {
             var length = (int)Math.Min(4096, Math.Max(0, end - start));
@@ -167,6 +182,7 @@ namespace Kudupix.Core
             return sb.ToString();
         }
 
+        /// <summary>Reads until count bytes are read or the stream ends; returns how many.</summary>
         private static int Fill(Stream s, byte[] b, int count)
         {
             var total = 0;
@@ -179,8 +195,10 @@ namespace Kudupix.Core
             return total;
         }
 
+        /// <summary>A 4-byte number, largest byte first.</summary>
         private static long U32(byte[] b, int at) => (uint)(b[at] << 24 | b[at + 1] << 16 | b[at + 2] << 8 | b[at + 3]);
 
+        /// <summary>An 8-byte number, largest byte first.</summary>
         private static ulong U64(byte[] b, int at) => (ulong)U32(b, at) << 32 | (ulong)U32(b, at + 4);
     }
 }

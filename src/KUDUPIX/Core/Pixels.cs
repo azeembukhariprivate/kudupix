@@ -1,3 +1,5 @@
+// A picture's pixels, the fixes made to a photo (EditRecipe), and the picture work behind them: turning, straightening,
+// crop, red-eye, auto-fix, colour, and the fingerprint for look-alikes.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,6 +10,7 @@ namespace Kudupix.Core
     /// <summary>A picture as plain pixels: 4 bytes each, blue, green, red, alpha, row after row.</summary>
     public sealed class Pixels
     {
+        /// <summary>A picture of this size (empty, or with these pixels).</summary>
         public Pixels(int width, int height, byte[] bgra = null)
         {
             if (width <= 0 || height <= 0) throw new ArgumentException("A picture needs a size.");
@@ -17,19 +20,26 @@ namespace Kudupix.Core
             if (Bgra.Length != width * height * 4) throw new ArgumentException("The pixels don't match the size.");
         }
 
+        /// <summary>Its width.</summary>
         public int Width { get; }
+        /// <summary>Its height.</summary>
         public int Height { get; }
+        /// <summary>Its pixels, 4 bytes each (blue, green, red, alpha), row by row.</summary>
         public byte[] Bgra { get; }
+        /// <summary>The bytes in a row.</summary>
         public int Stride => Width * 4;
 
+        /// <summary>A copy.</summary>
         public Pixels Clone() => new Pixels(Width, Height, (byte[])Bgra.Clone());
 
+        /// <summary>A pixel's colour.</summary>
         public (byte B, byte G, byte R) At(int x, int y)
         {
             var i = (y * Width + x) * 4;
             return (Bgra[i], Bgra[i + 1], Bgra[i + 2]);
         }
 
+        /// <summary>Sets a pixel's colour.</summary>
         public void Set(int x, int y, byte r, byte g, byte b)
         {
             var i = (y * Width + x) * 4;
@@ -70,11 +80,15 @@ namespace Kudupix.Core
         [DataMember] public int Colour { get; set; }
         [DataMember] public List<Spot> RedEye { get; set; } = new List<Spot>();
 
+        /// <summary>True when it's cropped.</summary>
         public bool HasCrop => CropLeft > 0.0005 || CropTop > 0.0005 || CropRight < 0.9995 || CropBottom < 0.9995;
+        /// <summary>True when any colour fix is on.</summary>
         public bool HasColour => AutoFix || Brightness != 0 || Contrast != 0 || Warmth != 0 || Colour != 0;
 
+        /// <summary>True when it does nothing.</summary>
         public bool IsEmpty => Turns % 4 == 0 && Math.Abs(Straighten) < 0.01 && !HasCrop && !HasColour && (RedEye == null || RedEye.Count == 0);
 
+        /// <summary>A copy (with its own red-eye spots).</summary>
         public EditRecipe Clone()
         {
             var c = (EditRecipe)MemberwiseClone();
@@ -136,6 +150,7 @@ namespace Kudupix.Core
     /// <summary>The picture work itself, on plain pixels.</summary>
     public static class ImageOps
     {
+        /// <summary>A colour part kept between 0 and 255.</summary>
         private static byte Clamp(double v) => v <= 0 ? (byte)0 : v >= 255 ? (byte)255 : (byte)(v + 0.5);
 
         /// <summary>Quarter turns to the right (0 to 3; the same picture for 0).</summary>
@@ -407,6 +422,7 @@ namespace Kudupix.Core
             return hash == 0 ? 1UL << 63 : hash;
         }
 
+        /// <summary>How many bits two fingerprints differ in.</summary>
         public static int Distance(ulong a, ulong b)
         {
             var x = a ^ b;

@@ -1,3 +1,5 @@
+// The main window: the side list (all, videos, starred, by month, folders, albums, people, duplicates), the grid with
+// search and filters, the details of what's chosen, and the viewer.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,45 +27,80 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class MainWindow : Window
     {
+        /// <summary>The library at work.</summary>
         private readonly Catalog _catalog;
+        /// <summary>The window's layout.</summary>
         private readonly Grid _root = new Grid();
+        /// <summary>The side list.</summary>
         private readonly StackPanel _side = new StackPanel { Margin = new Thickness(8, 10, 8, 14) };
+        /// <summary>The grid of photos and videos.</summary>
         private readonly PhotoGrid _grid = new PhotoGrid();
+        /// <summary>The grid page.</summary>
         private readonly Grid _gridPage = new Grid();
+        /// <summary>Where the grid, people or duplicates page is.</summary>
         private readonly ContentControl _middle = new ContentControl { Focusable = false };
+        /// <summary>The details of what's chosen.</summary>
         private readonly StackPanel _info = new StackPanel { Margin = new Thickness(16) };
+        /// <summary>The panel holding them.</summary>
         private readonly Border _infoPanel;
+        /// <summary>The page's title.</summary>
         private readonly TextBlock _title = Ui.Text(string.Empty, 18, bold: true);
+        /// <summary>The search box.</summary>
         private readonly TextBox _search = new TextBox { MinHeight = 34, VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(30, 0, 8, 0) };
+        /// <summary>A hint in the search box.</summary>
         private readonly TextBlock _searchHint = Ui.Subtle("Search names, tags, albums, folders, cameras, dates…", 13, false);
+        /// <summary>A line in the status bar.</summary>
         private readonly TextBlock _status = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>How many are shown.</summary>
         private readonly TextBlock _counts = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>How many are chosen.</summary>
         private readonly TextBlock _selectedText = Ui.Subtle(string.Empty, 12, false);
+        /// <summary>The size of the pictures in the grid.</summary>
         private readonly Slider _size = new Slider { Minimum = 90, Maximum = 320, Width = 130, VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>Oldest first.</summary>
         private readonly ToggleButton _oldest = new ToggleButton { Content = "Oldest first" };
+        /// <summary>Only photos.</summary>
         private readonly ToggleButton _onlyPhotos = new ToggleButton { Content = "Photos" };
+        /// <summary>Only videos.</summary>
         private readonly ToggleButton _onlyVideos = new ToggleButton { Content = "Videos" };
+        /// <summary>Only starred.</summary>
         private readonly ToggleButton _onlyStarred = new ToggleButton { Content = "★ Starred" };
+        /// <summary>A note above the grid (choose folders...).</summary>
         private readonly Border _banner = new Border { Visibility = Visibility.Collapsed };
+        /// <summary>"A new version is out", shown when there is one.</summary>
         private readonly Button _update = Ui.Link(string.Empty, (s, e) => AppInfo.OpenUrl(AppInfo.ReleasesUrl + "/latest"));
+        /// <summary>Searches a moment after typing stops.</summary>
         private readonly DispatcherTimer _searchTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+        /// <summary>The viewer, once made.</summary>
         private ViewerView _viewer;
+        /// <summary>The Duplicates page, once made.</summary>
         private DuplicatesView _duplicates;
+        /// <summary>Looks for faces in the background.</summary>
         private readonly PeopleWork _people;
+        /// <summary>The People page, once made.</summary>
         private PeopleView _peopleView;
+        /// <summary>The People button in the side list.</summary>
         private Button _personButton;
 
+        /// <summary>What's shown: all, videos, starred, a month, a folder, an album or a person.</summary>
         public ViewKind Kind { get; private set; } = ViewKind.All;
         /// <summary>The album id, folder path or tag shown.</summary>
         public string ViewKey { get; private set; }
 
+        /// <summary>The library at work.</summary>
         public Catalog Catalog => _catalog;
+        /// <summary>The grid.</summary>
         public PhotoGrid Grid => _grid;
+        /// <summary>The viewer.</summary>
         public ViewerView Viewer => _viewer;
+        /// <summary>The Duplicates page.</summary>
         public DuplicatesView Duplicates => _duplicates;
+        /// <summary>The faces work.</summary>
         public PeopleWork People => _people;
+        /// <summary>The People page (made the first time).</summary>
         public PeopleView PeoplePage => _peopleView ?? (_peopleView = new PeopleView(this));
 
+        /// <summary>Makes the main window.</summary>
         public MainWindow(Catalog catalog)
         {
             _catalog = catalog;
@@ -149,6 +186,7 @@ namespace Kudupix.Views
 
         // ================================================================== header and status
 
+        /// <summary>The header: the title, search, filters and the picture size.</summary>
         private UIElement BuildHeader()
         {
             var header = Ui.Columns(Ui.Auto, Ui.Px(400), Ui.Star(), Ui.Auto, Ui.Auto, Ui.Auto, Ui.Auto, Ui.Auto, Ui.Auto);
@@ -189,6 +227,7 @@ namespace Kudupix.Views
                 .Res(Border.BackgroundProperty, "SurfaceBg").Res(Border.BorderBrushProperty, "BorderBrush");
         }
 
+        /// <summary>The status bar.</summary>
         private UIElement BuildStatus()
         {
             var g = Ui.Columns(Ui.Auto, Ui.Auto, Ui.Auto, Ui.Star(), Ui.Auto);
@@ -224,6 +263,7 @@ namespace Kudupix.Views
             _banner.Visibility = Visibility.Visible;
         }
 
+        /// <summary>Looks for a new version once (unless switched off) and shows the link when there is one.</summary>
         private async Task CheckForUpdates()
         {
             if (!Settings.CheckForUpdates || SelfTest.Running) return;
@@ -242,6 +282,7 @@ namespace Kudupix.Views
 
         // ================================================================== the left side
 
+        /// <summary>Fills the side list: the views, months, folders, albums and people.</summary>
         public void FillSide()
         {
             _side.Children.Clear();
@@ -376,6 +417,7 @@ namespace Kudupix.Views
 
         // ================================================================== the grid
 
+        /// <summary>Fills the grid with what's shown, searched and filtered, grouped by day.</summary>
         private void BuildGridPage()
         {
             _personButton = Ui.Small(Ui.Button("Faces and questions", "IconUser", "SecondaryButton", (s, e) =>
@@ -484,6 +526,7 @@ namespace Kudupix.Views
             if (_viewer != null) _viewer.ListChanged(_grid.Items);
         }
 
+        /// <summary>Shows how many are shown.</summary>
         private void UpdateCounts(List<MediaItem> shown)
         {
             var all = _catalog.Library.All();
@@ -494,6 +537,9 @@ namespace Kudupix.Views
 
         // ================================================================== the right side: the selected photo
 
+        /// <summary>
+        /// Shows the details of what's chosen: name, date, size, camera, place, stars, tags and albums.
+        /// </summary>
         private void ShowInfo()
         {
             _info.Children.Clear();
@@ -635,12 +681,14 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>A shorter folder name for the side list.</summary>
         private static string ShortFolder(string folder)
         {
             var parts = folder.TrimEnd('\\').Split('\\');
             return parts.Length <= 2 ? folder : string.Join(" › ", parts.Skip(Math.Max(0, parts.Length - 2)));
         }
 
+        /// <summary>A chip with a remove button (a tag, an album).</summary>
         private static Border Chip(string text, Action remove, string removeTip)
         {
             var x = new TextBlock { Text = "✕", FontSize = 10, Margin = new Thickness(7, 0, 0, 0), Cursor = Cursors.Hand, ToolTip = removeTip, VerticalAlignment = VerticalAlignment.Center };
@@ -651,6 +699,7 @@ namespace Kudupix.Views
                 .Res(Border.BackgroundProperty, "ChipBg");
         }
 
+        /// <summary>A dashed chip that adds something.</summary>
         private static Border DashedChip(string text, Action click)
         {
             var label = Ui.Subtle(text, 12, false);
@@ -671,6 +720,7 @@ namespace Kudupix.Views
 
         // ================================================================== albums
 
+        /// <summary>The menu for adding what's chosen to an album.</summary>
         private void AlbumMenu(FrameworkElement at)
         {
             var selected = _grid.SelectedInOrder;
@@ -696,6 +746,7 @@ namespace Kudupix.Views
             menu.IsOpen = true;
         }
 
+        /// <summary>Adds items to an album.</summary>
         public void AddToAlbum(Album album, IList<MediaItem> items)
         {
             _catalog.Data.AddToAlbum(album, items.Select(i => i.Path));
@@ -703,6 +754,7 @@ namespace Kudupix.Views
             ShowInfo();
         }
 
+        /// <summary>Makes an album with these items.</summary>
         public Album NewAlbum(IList<MediaItem> items, string name = null)
         {
             name = name ?? Dialogs.Ask(this, "New album", "A name for the album. Albums only point to your photos: nothing is moved or copied.", "New album");
@@ -713,6 +765,7 @@ namespace Kudupix.Views
             return album;
         }
 
+        /// <summary>Renames an album.</summary>
         private void RenameAlbum(Album album)
         {
             var name = Dialogs.Ask(this, "Rename album", "A new name for the album.", album.Name);
@@ -722,6 +775,7 @@ namespace Kudupix.Views
             if (Kind == ViewKind.Album && ViewKey == album.Id) Refresh();
         }
 
+        /// <summary>Removes an album (its photos stay).</summary>
         private void RemoveAlbum(Album album)
         {
             if (!Dialogs.Confirm(this, $"Remove the album “{album.Name}”?\n\nOnly the album goes: its {Format.Count(album.Paths.Count, "photo")} stay where they are.")) return;
@@ -732,6 +786,7 @@ namespace Kudupix.Views
 
         // ================================================================== actions on photos
 
+        /// <summary>The right-click menu of the grid.</summary>
         private ContextMenu ItemMenu()
         {
             var selected = _grid.SelectedInOrder;
@@ -800,6 +855,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Shows a file in File Explorer, chosen.</summary>
         public void ShowInFolder(MediaItem item)
         {
             try { System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + item.Path + "\""); }
@@ -819,6 +875,7 @@ namespace Kudupix.Views
             return failed.Count == 0;
         }
 
+        /// <summary>Opens the export window for what's chosen.</summary>
         private void Export()
         {
             var items = _grid.SelectedInOrder;
@@ -831,6 +888,7 @@ namespace Kudupix.Views
             new ExportWindow(this, items, _catalog.Data).ShowDialog();
         }
 
+        /// <summary>Starts a slideshow (from this item, when given).</summary>
         public void Slideshow(MediaItem start = null)
         {
             var photos = (_grid.Selected.Count > 1 ? _grid.SelectedInOrder : _grid.Items.ToList()).Where(i => !i.IsVideo).ToList();
@@ -843,6 +901,7 @@ namespace Kudupix.Views
             new SlideshowWindow(photos, index, _catalog.Data).Show();
         }
 
+        /// <summary>Opens Settings (at the folders, when asked).</summary>
         public void ShowSettings(bool folders)
         {
             var before = string.Join("\n", _catalog.Folders);
@@ -855,6 +914,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Shows a line in the status bar.</summary>
         public void SetStatus(string text) => _status.Text = text;
 
         // ================================================================== the viewer
@@ -866,6 +926,7 @@ namespace Kudupix.Views
             _viewer.Show(new List<MediaItem> { item }, item);
         }
 
+        /// <summary>Shows the People button when there are faces.</summary>
         private void UpdatePersonButton()
         {
             var person = Kind == ViewKind.Person ? _catalog.People.Find(ViewKey) : null;
@@ -875,6 +936,7 @@ namespace Kudupix.Views
             _personButton.Content = Ui.Label("IconUser", asks > 0 ? $"Is this {person.Name}? ({asks:N0})" : "Faces and questions");
         }
 
+        /// <summary>Opens an item in the viewer.</summary>
         public void Open(MediaItem item)
         {
             if (item == null) return;
@@ -889,6 +951,7 @@ namespace Kudupix.Views
             _viewer.Show(_grid.Items.ToList(), item);
         }
 
+        /// <summary>Closes the viewer.</summary>
         public void CloseViewer()
         {
             if (_viewer == null || _viewer.Visibility != Visibility.Visible) return;
@@ -903,8 +966,13 @@ namespace Kudupix.Views
             _grid.Focus();
         }
 
+        /// <summary>True while the viewer is open.</summary>
         public bool ViewerOpen => _viewer != null && _viewer.Visibility == Visibility.Visible;
 
+        /// <summary>
+        /// The keys: Ctrl+F searches, F5 scans again, Delete moves what's chosen to the Recycle Bin, 0 to 5 give stars
+        /// (the viewer has its own keys).
+        /// </summary>
         private void OnKey(object sender, KeyEventArgs e)
         {
             if (ViewerOpen)

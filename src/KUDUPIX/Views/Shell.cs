@@ -1,3 +1,5 @@
+// Windows' own help: moving files to the Recycle Bin (Windows asks first), and the pictures Windows makes for videos
+// and other files.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,7 +34,9 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>SHFileOperation's "delete".</summary>
         private const uint FO_DELETE = 3;
+        /// <summary>Its flags: to the Recycle Bin, and Windows' own question.</summary>
         private const ushort FOF_SILENT = 0x0004, FOF_NOCONFIRMATION = 0x0010, FOF_ALLOWUNDO = 0x0040, FOF_NOCONFIRMMKDIR = 0x0200, FOF_NOERRORUI = 0x0400;
         // If the Recycle Bin can't take something (too big, a network drive), Windows asks before deleting it for good.
         private const ushort FOF_WANTNUKEWARNING = 0x4000;
@@ -40,16 +44,24 @@ namespace Kudupix.Views
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct SHFILEOPSTRUCT
         {
+            /// <summary>The window Windows' questions belong to.</summary>
             public IntPtr hwnd;
+            /// <summary>What to do.</summary>
             public uint wFunc;
+            /// <summary>The paths, each ending in a zero, the list ending in two.</summary>
             public string pFrom;
+            /// <summary>Where to (not used for deleting).</summary>
             public string pTo;
+            /// <summary>The flags.</summary>
             public ushort fFlags;
+            /// <summary>Not used.</summary>
             [MarshalAs(UnmanagedType.Bool)] public bool fAnyOperationsAborted;
             public IntPtr hNameMappings;
+            /// <summary>Not used.</summary>
             public string lpszProgressTitle;
         }
 
+        /// <summary>Windows' call that moves files to the Recycle Bin.</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHFileOperation(ref SHFILEOPSTRUCT lpFileOp);
     }
@@ -88,12 +100,17 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>
+        /// Ask for a bigger picture when there is one; only a real picture of the file (not its icon).
+        /// </summary>
         private const int SIIGBF_BIGGERSIZEOK = 0x01, SIIGBF_THUMBNAILONLY = 0x08;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct SIZE
         {
+            /// <summary>The width asked for.</summary>
             public int cx;
+            /// <summary>The height asked for.</summary>
             public int cy;
         }
 
@@ -104,9 +121,11 @@ namespace Kudupix.Views
             int GetImage(SIZE size, int flags, out IntPtr phbm);
         }
 
+        /// <summary>A Windows shell item for a file.</summary>
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
         private static extern int SHCreateItemFromParsingName(string pszPath, IntPtr pbc, ref Guid riid, out IShellItemImageFactory ppv);
 
+        /// <summary>Frees a picture Windows gave.</summary>
         [DllImport("gdi32.dll")]
         private static extern bool DeleteObject(IntPtr hObject);
     }

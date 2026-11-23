@@ -1,3 +1,5 @@
+// The viewer: one photo or video big, going through them, stars, fixes (turn, straighten, crop, red-eye, auto-fix,
+// colour sliders) that never spoil the original, faces, and the details.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,45 +27,78 @@ namespace Kudupix.Views
     /// </summary>
     public sealed class ViewerView : Grid
     {
+        /// <summary>What dragging on the picture does.</summary>
         private enum Mode { None, Crop, Straighten, RedEye }
 
+        /// <summary>The main window.</summary>
         private readonly MainWindow _main;
+        /// <summary>Where the picture is.</summary>
         private readonly Grid _stage = new Grid { ClipToBounds = true };
+        /// <summary>The picture with its marks.</summary>
         private readonly Grid _picture = new Grid { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The photo.</summary>
         private readonly Image _image = new Image { Stretch = Stretch.Uniform };
+        /// <summary>The crop, straighten and red-eye marks.</summary>
         private readonly Canvas _overlay = new Canvas { Background = Brushes.Transparent };
+        /// <summary>The video.</summary>
         private readonly MediaElement _video = new MediaElement { LoadedBehavior = MediaState.Manual, UnloadedBehavior = MediaState.Close, Stretch = Stretch.Uniform };
+        /// <summary>The video's bar.</summary>
         private readonly Grid _videoBar = new Grid { Visibility = Visibility.Collapsed, Margin = new Thickness(24, 0, 24, 82), VerticalAlignment = VerticalAlignment.Bottom };
+        /// <summary>Where the video is.</summary>
         private readonly Slider _seek = new Slider { Minimum = 0, Maximum = 1 };
+        /// <summary>The video's time.</summary>
         private readonly TextBlock _time = new TextBlock { Foreground = Brushes.White, FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 0, 10, 0) };
+        /// <summary>Plays or pauses.</summary>
         private readonly Button _play;
+        /// <summary>A note when a video can't be played.</summary>
         private readonly TextBlock _videoNote = new TextBlock { Foreground = Brushes.White, FontSize = 14, TextWrapping = TextWrapping.Wrap, MaxWidth = 520, TextAlignment = TextAlignment.Center, Visibility = Visibility.Collapsed, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The item's name.</summary>
         private readonly TextBlock _name = new TextBlock { Foreground = Brushes.White, FontSize = 13, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        /// <summary>Its stars.</summary>
         private readonly StackPanel _stars = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        /// <summary>The strip of the items around it.</summary>
         private readonly StackPanel _strip = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 14) };
+        /// <summary>The fixes and details.</summary>
         private readonly StackPanel _side = new StackPanel { Margin = new Thickness(18) };
+        /// <summary>The panel holding them.</summary>
         private readonly Border _sidePanel;
+        /// <summary>Draws the picture again soon after a fix changes.</summary>
         private readonly DispatcherTimer _renderTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
+        /// <summary>Keeps the fixes soon after they change.</summary>
         private readonly DispatcherTimer _saveEditTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        /// <summary>Moves the video's bar as it plays.</summary>
         private readonly DispatcherTimer _videoTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        /// <summary>The items gone through.</summary>
         private List<MediaItem> _items = new List<MediaItem>();
+        /// <summary>The one shown.</summary>
         private int _index;
+        /// <summary>The photo, shrunk to the screen, before fixes.</summary>
         private Pixels _preview;
+        /// <summary>Its fixes.</summary>
         private EditRecipe _edit = new EditRecipe();
+        /// <summary>What dragging does now.</summary>
         private Mode _mode;
+        /// <summary>Counts items shown, so a picture that loads late is ignored.</summary>
         private int _generation;
+        /// <summary>Show the details.</summary>
         private bool _showDetails;
+        /// <summary>True while the person moves the video's bar.</summary>
         private bool _seeking;
 
+        /// <summary>The viewer was closed.</summary>
         public event Action Closed;
 
+        /// <summary>The names on the faces.</summary>
         private readonly TextBlock _names = new TextBlock { Foreground = new SolidColorBrush(Color.FromArgb(0xDD, 255, 255, 255)), FontSize = 13, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, TextTrimming = TextTrimming.CharacterEllipsis };
+        /// <summary>Shows or hides the faces.</summary>
         private Button _facesButton;
+        /// <summary>True while faces are shown.</summary>
         private bool _showFaces;
 
         /// <summary>The face frames drawn (for the self-test): face id and the name shown.</summary>
         public List<(string Id, string Name)> FaceFrames { get; } = new List<(string, string)>();
 
+        /// <summary>Shows or hides the faces and their names.</summary>
         public void ShowFaces(bool show)
         {
             _showFaces = show;
@@ -78,6 +113,7 @@ namespace Kudupix.Views
             DrawOverlay();
         }
 
+        /// <summary>Shows who's in the photo.</summary>
         private void ShowNames()
         {
             var item = Item;
@@ -88,6 +124,7 @@ namespace Kudupix.Views
         /// <summary>The fixes move things about (turned, straightened or cropped): faces are found on the photo as taken.</summary>
         private bool Moved => _edit.Turns % 4 != 0 || Math.Abs(_edit.Straighten) >= 0.01 || _edit.HasCrop;
 
+        /// <summary>Draws a box round each face with its name.</summary>
         private void DrawFaces(double w, double h)
         {
             FaceFrames.Clear();
@@ -126,14 +163,22 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>The item shown.</summary>
         public MediaItem Item => _index >= 0 && _index < _items.Count ? _items[_index] : null;
+        /// <summary>Its fixes.</summary>
         public EditRecipe Edit => _edit;
+        /// <summary>True when the photo shown is the current one.</summary>
         public bool PictureShown => _image.Source != null && _shownGeneration == _generation;
+        /// <summary>Which item's picture is shown.</summary>
         private int _shownGeneration = -1;
+        /// <summary>True while a video plays.</summary>
         public bool VideoPlaying { get; private set; }
+        /// <summary>Why the video can't be played, when it can't.</summary>
         public string VideoProblem { get; private set; }
+        /// <summary>The video's length.</summary>
         public double VideoSeconds => _video.NaturalDuration.HasTimeSpan ? _video.NaturalDuration.TimeSpan.TotalSeconds : 0;
 
+        /// <summary>Makes the viewer.</summary>
         public ViewerView(MainWindow main)
         {
             _main = main;
@@ -253,6 +298,7 @@ namespace Kudupix.Views
             };
         }
 
+        /// <summary>A button for the dark viewer.</summary>
         private static Button Dark(Button b)
         {
             b.Foreground = Brushes.White;
@@ -263,6 +309,7 @@ namespace Kudupix.Views
 
         // ================================================================== showing
 
+        /// <summary>Shows these items, starting from one.</summary>
         public void Show(List<MediaItem> items, MediaItem item)
         {
             _items = items.Count > 0 ? items : new List<MediaItem> { item };
@@ -312,6 +359,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Shows another item.</summary>
         public void Go(int index)
         {
             if (_items.Count == 0) return;
@@ -320,6 +368,7 @@ namespace Kudupix.Views
             ShowCurrent();
         }
 
+        /// <summary>Shows the item: its picture (with fixes) or video, name, stars, strip and side.</summary>
         private void ShowCurrent()
         {
             Stop();
@@ -395,6 +444,7 @@ namespace Kudupix.Views
             _videoNote.Visibility = Visibility.Collapsed;
         }
 
+        /// <summary>Plays or pauses the video.</summary>
         private void PlayPause()
         {
             if (Item == null || !Item.IsVideo) return;
@@ -410,14 +460,17 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>True while playing.</summary>
         private bool _playing;
 
+        /// <summary>Shows the play or pause picture.</summary>
         private void SetPlayIcon(bool playing)
         {
             _playing = playing;
             _play.Content = Ui.Label(playing ? "IconPause" : "IconPlay", null);
         }
 
+        /// <summary>Shows the stars.</summary>
         private void FillStars()
         {
             _stars.Children.Clear();
@@ -433,12 +486,14 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Gives the item stars.</summary>
         public void SetStars(int stars)
         {
             _main.Catalog.Data.SetStars(new[] { Item.Path }, stars);
             FillStars();
         }
 
+        /// <summary>Fills the strip of items around it.</summary>
         private void FillStrip()
         {
             _strip.Children.Clear();
@@ -480,6 +535,7 @@ namespace Kudupix.Views
             }, TaskScheduler.FromCurrentSynchronizationContext());
         }
 
+        /// <summary>Counts drawings, so an older one that finishes late is ignored.</summary>
         private int _renderId;
 
         /// <summary>A fix changed: show it soon, and keep it a little later (so dragging a slider stays smooth).</summary>
@@ -504,18 +560,21 @@ namespace Kudupix.Views
             _main.Catalog.Data.SetEdit(item.Path, _edit);
         }
 
+        /// <summary>Turns auto-fix on or off.</summary>
         public void AutoFix()
         {
             _edit.AutoFix = !_edit.AutoFix;
             Changed(true);
         }
 
+        /// <summary>Turns the photo a quarter (right or left).</summary>
         public void TurnShown(bool right)
         {
             _edit.Turn(right);
             Changed(true);
         }
 
+        /// <summary>Takes every fix off.</summary>
         public void UndoAll()
         {
             _edit = new EditRecipe();
@@ -524,6 +583,7 @@ namespace Kudupix.Views
             Changed(true);
         }
 
+        /// <summary>Sets a colour slider ("brightness", "contrast", "warmth", "colour").</summary>
         public void SetSlider(string which, int value)
         {
             switch (which)
@@ -536,6 +596,7 @@ namespace Kudupix.Views
             Changed();
         }
 
+        /// <summary>Chooses what dragging does.</summary>
         private void SetMode(Mode mode)
         {
             _mode = _mode == mode ? Mode.None : mode;
@@ -543,6 +604,7 @@ namespace Kudupix.Views
             Render();
         }
 
+        /// <summary>Starts cropping.</summary>
         public void StartCrop() => SetMode(Mode.Crop);
 
         /// <summary>Sets the crop (parts of the photo after turning and straightening).</summary>
@@ -556,6 +618,7 @@ namespace Kudupix.Views
             Changed();
         }
 
+        /// <summary>Straightens by some degrees.</summary>
         public void SetStraighten(double degrees)
         {
             _edit.Straighten = Math.Round(Math.Max(-10, Math.Min(10, degrees)), 1);
@@ -576,10 +639,14 @@ namespace Kudupix.Views
 
         // ------------------------------------------------------------------ the crop frame and red-eye clicks
 
+        /// <summary>Which crop edge is dragged.</summary>
         private string _drag;
+        /// <summary>Where the drag started.</summary>
         private Point _dragStart;
+        /// <summary>The crop when the drag started.</summary>
         private (double L, double T, double R, double B) _dragCrop;
 
+        /// <summary>Draws the crop box, the straighten grid or the red-eye spots.</summary>
         private void DrawOverlay()
         {
             _overlay.Children.Clear();
@@ -626,6 +693,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>A press on the picture: starts a crop drag or adds a red-eye spot.</summary>
         private void OverlayDown(object sender, MouseButtonEventArgs e)
         {
             var p = e.GetPosition(_overlay);
@@ -666,6 +734,7 @@ namespace Kudupix.Views
             _overlay.CaptureMouse();
         }
 
+        /// <summary>Moves a crop edge while dragging.</summary>
         private void OverlayMove(object sender, MouseEventArgs e)
         {
             if (_drag == null || e.LeftButton != MouseButtonState.Pressed) return;
@@ -780,6 +849,7 @@ namespace Kudupix.Views
             return true;
         }
 
+        /// <summary>Moves the item to the Recycle Bin (asking first).</summary>
         private async void DeleteShown()
         {
             var item = Item;
@@ -791,8 +861,10 @@ namespace Kudupix.Views
 
         // ================================================================== the side panel
 
+        /// <summary>The fix buttons and whether each is on.</summary>
         private readonly List<(Button Button, Func<bool> On)> _fixButtons = new List<(Button, Func<bool>)>();
 
+        /// <summary>Fills the side: the fixes, saving, and the details.</summary>
         private void FillSide()
         {
             _side.Children.Clear();
@@ -904,8 +976,10 @@ namespace Kudupix.Views
             UpdateFixButtons();
         }
 
+        /// <summary>Degrees as "+2.5°".</summary>
         private static string Degrees(double d) => (d > 0 ? "+" : string.Empty) + d.ToString("0.0", CultureInfo.CurrentCulture) + "°";
 
+        /// <summary>Marks the fix buttons that are on.</summary>
         private void UpdateFixButtons()
         {
             foreach (var (b, on) in _fixButtons)
@@ -920,6 +994,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>The item's details: date, size, camera, exposure, place, folder.</summary>
         private void Details(MediaItem item)
         {
             _side.Children.Add(Ui.Heading(item.Name, 15));
@@ -959,6 +1034,10 @@ namespace Kudupix.Views
 
         // ================================================================== keys
 
+        /// <summary>
+        /// The keys: left and right go through, Escape closes, [ and ] turn, 0 to 5 give stars, Delete removes, Space
+        /// plays.
+        /// </summary>
         public void OnKey(KeyEventArgs e)
         {
             if (Keyboard.FocusedElement is TextBox) return;

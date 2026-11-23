@@ -1,3 +1,4 @@
+// The smaller windows: Settings (with the folders), About, export, the slideshow and printing.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -20,9 +21,12 @@ namespace Kudupix.Views
 {
     public sealed class SettingsWindow : Window
     {
+        /// <summary>The folders' rows.</summary>
         private readonly StackPanel _folders = new StackPanel();
+        /// <summary>The chosen folders.</summary>
         private readonly List<string> _list;
 
+        /// <summary>Makes the Settings window (showing the folders first, when asked).</summary>
         public SettingsWindow(Window owner, bool foldersFirst = false)
         {
             Width = 620;
@@ -105,8 +109,10 @@ namespace Kudupix.Views
             Content = root;
         }
 
+        /// <summary>The chosen folders (for the self-test).</summary>
         public IReadOnlyList<string> Folders => _list;
 
+        /// <summary>Fills the folders.</summary>
         private void FillFolders()
         {
             _folders.Children.Clear();
@@ -131,6 +137,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Asks for a folder to add.</summary>
         private void AddFolder()
         {
             var folder = Dialogs.PickFolder(this, "Choose a folder with photos or videos");
@@ -138,6 +145,7 @@ namespace Kudupix.Views
             AddFolder(folder);
         }
 
+        /// <summary>Adds a folder.</summary>
         public void AddFolder(string folder)
         {
             // KUDUPIX's own folder (small pictures, kept originals) is never shown as photos.
@@ -146,12 +154,14 @@ namespace Kudupix.Views
             SaveFolders();
         }
 
+        /// <summary>Takes a folder off (its photos stay where they are).</summary>
         public void RemoveFolder(string folder)
         {
             _list.RemoveAll(x => string.Equals(x, folder, StringComparison.OrdinalIgnoreCase));
             SaveFolders();
         }
 
+        /// <summary>Keeps the folders and scans again.</summary>
         private void SaveFolders()
         {
             var clean = Roots.Clean(_list);
@@ -165,6 +175,7 @@ namespace Kudupix.Views
 
     public static class About
     {
+        /// <summary>Makes the About window.</summary>
         public static Window Build(Window owner)
         {
             var header = Ui.Row(LogoTile.Create(64), Ui.Column(Ui.Text("KUDUPIX", 20, bold: true), Ui.Subtle("Version " + AppInfo.VersionText + " · Your photos and videos, organised", 12.5))
@@ -227,8 +238,12 @@ namespace Kudupix.Views
             return window;
         }
 
+        /// <summary>Shows the About window.</summary>
         public static void Show(Window owner) => Build(owner).ShowDialog();
 
+        /// <summary>
+        /// Opens a file that came with the app (the licence...), or the app's page online when it isn't there.
+        /// </summary>
         private static void OpenLocal(string name)
         {
             var path = Path.Combine(Path.GetDirectoryName(AppInfo.ExePath) ?? string.Empty, name);
@@ -240,30 +255,45 @@ namespace Kudupix.Views
     /// <summary>What an export makes.</summary>
     public sealed class ExportResult
     {
+        /// <summary>How many were saved.</summary>
         public int Saved { get; set; }
+        /// <summary>The files saved.</summary>
         public List<string> Files { get; } = new List<string>();
+        /// <summary>What went wrong.</summary>
         public List<string> Problems { get; } = new List<string>();
+        /// <summary>True when it was stopped.</summary>
         public bool Cancelled { get; set; }
     }
 
     /// <summary>Copies to share: smaller, with the fixes, and (by default) without where they were taken. The originals are untouched.</summary>
     public sealed class ExportWindow : Window
     {
+        /// <summary>The items to export.</summary>
         private readonly IList<MediaItem> _items;
+        /// <summary>Their fixes.</summary>
         private readonly UserData _data;
+        /// <summary>The folder to save to.</summary>
         private readonly TextBox _folder = new TextBox { MinHeight = 34, VerticalContentAlignment = VerticalAlignment.Center };
+        /// <summary>Leave out where photos were taken.</summary>
         private readonly CheckBox _noPlace = new CheckBox { Content = "Leave out where the photos were taken" };
+        /// <summary>The JPEG quality.</summary>
         private readonly Slider _quality = new Slider { Minimum = 60, Maximum = 100, Width = 200 };
+        /// <summary>How far it is.</summary>
         private readonly TextBlock _progress = Ui.Subtle(string.Empty, 12.5, true);
+        /// <summary>Starts exporting.</summary>
         private readonly Button _go;
+        /// <summary>The longest side chosen (0: as it is).</summary>
         private int _size;
+        /// <summary>Stops exporting.</summary>
         private CancellationTokenSource _cancel;
 
+        /// <summary>The sizes to choose from.</summary>
         public static readonly (int Size, string Name)[] Sizes =
         {
             (0, "The size it is"), (2048, "Large (2048 pixels)"), (1600, "Medium (1600 pixels)"), (1024, "Small (1024 pixels)"), (640, "For email (640 pixels)")
         };
 
+        /// <summary>Makes the export window.</summary>
         public ExportWindow(Window owner, IList<MediaItem> items, UserData data)
         {
             _items = items;
@@ -335,6 +365,7 @@ namespace Kudupix.Views
             Closing += (s, e) => _cancel?.Cancel();
         }
 
+        /// <summary>Exports the items with their fixes, in the background.</summary>
         private async Task Go()
         {
             var options = new ExportOptions { Folder = _folder.Text.Trim(), MaxSide = _size, Quality = (int)_quality.Value, KeepPlace = _noPlace.IsChecked != true };
@@ -355,9 +386,13 @@ namespace Kudupix.Views
 
         public sealed class ExportOptions
         {
+            /// <summary>The folder to save to.</summary>
             public string Folder { get; set; }
+            /// <summary>The longest side (0: as it is).</summary>
             public int MaxSide { get; set; }
+            /// <summary>The JPEG quality.</summary>
             public int Quality { get; set; } = 88;
+            /// <summary>Keep where photos were taken.</summary>
             public bool KeepPlace { get; set; }
         }
 
@@ -429,19 +464,31 @@ namespace Kudupix.Views
     /// <summary>Photos one after another, full screen, fading from one to the next. Esc to stop, arrows to move, Space to pause.</summary>
     public sealed class SlideshowWindow : Window
     {
+        /// <summary>The photos shown.</summary>
         private readonly IList<MediaItem> _photos;
+        /// <summary>Their fixes.</summary>
         private readonly UserData _data;
+        /// <summary>One of the two pictures that fade into each other.</summary>
         private readonly Image _a = new Image { Stretch = Stretch.Uniform };
+        /// <summary>The other one.</summary>
         private readonly Image _b = new Image { Stretch = Stretch.Uniform, Opacity = 0 };
+        /// <summary>The line under the photo.</summary>
         private readonly TextBlock _caption = new TextBlock { Foreground = Brushes.White, FontSize = 13, Opacity = 0.7, Margin = new Thickness(20), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom };
+        /// <summary>Goes to the next photo.</summary>
         private readonly DispatcherTimer _timer;
+        /// <summary>The photo shown.</summary>
         private int _index;
+        /// <summary>Which picture is in front.</summary>
         private bool _front;
+        /// <summary>True while paused.</summary>
         private bool _paused;
 
+        /// <summary>The photo shown (for the self-test).</summary>
         public int Index => _index;
+        /// <summary>True when a photo is shown.</summary>
         public bool Showing => (_front ? _b : _a).Source != null;
 
+        /// <summary>Starts a slideshow of these photos from this one.</summary>
         public SlideshowWindow(IList<MediaItem> photos, int start, UserData data)
         {
             _photos = photos;
@@ -487,12 +534,14 @@ namespace Kudupix.Views
             Closed += (s, e) => _timer.Stop();
         }
 
+        /// <summary>The line under the photo: its name and date.</summary>
         private string Caption()
         {
             var p = _photos[_index];
             return p.Name + "  ·  " + p.When.ToString("d MMMM yyyy", CultureInfo.CurrentCulture) + $"  ·  {_index + 1} of {_photos.Count}";
         }
 
+        /// <summary>Goes forward (or back) some photos.</summary>
         public void Next(int step)
         {
             _index = (_index + step + _photos.Count) % _photos.Count;
@@ -504,6 +553,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>Shows the photo (fading when asked).</summary>
         private void ShowPhoto(bool fade)
         {
             var item = _photos[_index];
@@ -572,6 +622,7 @@ namespace Kudupix.Views
             return doc;
         }
 
+        /// <summary>Prints photos, one to a page, with their fixes.</summary>
         public static void Print(Window owner, IList<MediaItem> photos, UserData data)
         {
             if (photos.Count == 0) return;

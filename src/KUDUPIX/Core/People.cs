@@ -1,3 +1,5 @@
+// People: names given to faces (people.json), faces confirmed or rejected for each, "not a face", and FaceGroups, which
+// puts faces with the right person by how alike they are.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -20,6 +22,7 @@ namespace Kudupix.Core
         /// <summary>Faces you said aren't this person.</summary>
         [DataMember] public List<string> Rejected { get; set; } = new List<string>();
 
+        /// <summary>The person's name.</summary>
         public override string ToString() => Name;
     }
 
@@ -34,38 +37,49 @@ namespace Kudupix.Core
     /// <summary>The people you've named, and what you said about faces (people.json). Never written into the photos.</summary>
     public sealed class PeopleData
     {
+        /// <summary>Guards the people (looked at from more than one thread).</summary>
         private readonly object _sync = new object();
+        /// <summary>Every person.</summary>
         private readonly List<Person> _people = new List<Person>();
+        /// <summary>Faces marked "not a face".</summary>
         private readonly HashSet<string> _notFaces = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Where people.json is.</summary>
         public string FilePath { get; }
+        /// <summary>Someone was added, renamed or changed.</summary>
         public event Action Changed;
 
+        /// <summary>The people kept in this file.</summary>
         public PeopleData(string filePath)
         {
             FilePath = filePath;
         }
 
+        /// <summary>Every person.</summary>
         public List<Person> People()
         {
             lock (_sync) return _people.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
+        /// <summary>The person with this id, or null.</summary>
         public Person Find(string id)
         {
             lock (_sync) return _people.FirstOrDefault(p => p.Id == id);
         }
 
+        /// <summary>The person with this name, or null.</summary>
         public Person FindByName(string name)
         {
             lock (_sync) return _people.FirstOrDefault(p => string.Equals(p.Name, (name ?? string.Empty).Trim(), StringComparison.CurrentCultureIgnoreCase));
         }
 
+        /// <summary>The faces marked "not a face".</summary>
         public HashSet<string> NotFaces()
         {
             lock (_sync) return new HashSet<string>(_notFaces, StringComparer.OrdinalIgnoreCase);
         }
 
+        /// <summary>Tells that something changed.</summary>
         private void Raise() => Changed?.Invoke();
 
         /// <summary>
@@ -98,6 +112,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Gives faces to a person (each face leaves anyone else it was given to).</summary>
         private void ConfirmLocked(Person person, IEnumerable<string> faceIds)
         {
             foreach (var id in faceIds)
@@ -132,6 +147,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Renames a person.</summary>
         public void Rename(Person person, string name)
         {
             name = UserData.CleanTag(name);
@@ -147,6 +163,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Hides or shows a person.</summary>
         public void Hide(Person person, bool hidden)
         {
             lock (_sync) person.Hidden = hidden;
@@ -212,6 +229,7 @@ namespace Kudupix.Core
             Raise();
         }
 
+        /// <summary>Writes people.json (to a new file first, then put in place).</summary>
         public void Save()
         {
             var data = new PeopleFile();
@@ -228,6 +246,7 @@ namespace Kudupix.Core
             else File.Move(temp, FilePath);
         }
 
+        /// <summary>Reads people.json; false when it can't be read.</summary>
         public bool Load()
         {
             foreach (var path in new[] { FilePath, FilePath + ".bak" })
@@ -284,8 +303,13 @@ namespace Kudupix.Core
         /// <summary>Unnamed faces seen only once.</summary>
         public List<string> Alone { get; } = new List<string>();
 
+        /// <summary>The faces given to a person.</summary>
         public List<string> FacesOf(Person p) => PersonOf.Where(x => x.Value == p).Select(x => x.Key).ToList();
 
+        /// <summary>
+        /// Puts the faces with people: sure ones by themselves, likely ones to be asked about, and unnamed faces
+        /// grouped.
+        /// </summary>
         public static FaceGroups Work(IList<(string Id, Face Face)> faces, IList<Person> people, ISet<string> notFaces)
         {
             var g = new FaceGroups();
@@ -348,6 +372,7 @@ namespace Kudupix.Core
             return g;
         }
 
+        /// <summary>The numbers scaled to a length of 1 (so likeness is a plain sum).</summary>
         private static float[] Normal(float[] v)
         {
             var length = Math.Sqrt(v.Sum(x => (double)x * x));

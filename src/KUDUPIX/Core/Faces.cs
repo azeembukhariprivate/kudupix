@@ -1,3 +1,5 @@
+// Finding faces (YuNet finds them, SFace gives each 128 numbers to compare) through ONNX Runtime, and faces.bin, where
+// the faces found are kept (positions and numbers only, never face pictures).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -11,21 +13,32 @@ namespace Kudupix.Core
     /// <summary>A face found in a photo: where (parts of the photo's width and height, as shown) and what it looks like.</summary>
     public sealed class Face
     {
+        /// <summary>Where the face starts across the photo (0 to 1).</summary>
         public double X { get; set; }
+        /// <summary>Where it starts down the photo (0 to 1).</summary>
         public double Y { get; set; }
+        /// <summary>How wide it is (part of the photo's width).</summary>
         public double W { get; set; }
+        /// <summary>How tall it is.</summary>
         public double H { get; set; }
+        /// <summary>How sure the finder is that it's a face.</summary>
         public float Score { get; set; }
         /// <summary>The face's shorter side in pixels, in the picture it was found in (small faces say little about who it is).</summary>
         public float Side { get; set; }
         /// <summary>Big enough to tell who it is: only these join people or groups by themselves.</summary>
         public bool Clear => Side >= MinClearSide;
+        /// <summary>
+        /// The smallest face side, in pixels, that's named by itself (smaller faces of different people look alike).
+        /// </summary>
         public const float MinClearSide = 40;
         /// <summary>128 numbers describing the face (length 1); two faces of the same person point the same way.</summary>
         public float[] Vector { get; set; }
         /// <summary>The eyes, nose and mouth corners in pixels of the picture looked at (used to line the face up).</summary>
         public double[] Landmarks { get; set; }
 
+        /// <summary>
+        /// How alike two faces are (-1 to 1; FaceGroups counts 0.50 and up as sure, 0.37 and up as worth asking).
+        /// </summary>
         public static float Similarity(float[] a, float[] b)
         {
             double s = 0;
@@ -40,11 +53,17 @@ namespace Kudupix.Core
     /// </summary>
     public sealed class FaceFinder : IDisposable
     {
+        /// <summary>The face finder's model file.</summary>
         public const string DetectorFile = "face_detection_yunet_2023mar.onnx";
+        /// <summary>The face describer's model file.</summary>
         public const string DescriberFile = "face_recognition_sface_2021dec.onnx";
+        /// <summary>The size photos are shrunk to for finding faces.</summary>
         private const int Size = 640;
+        /// <summary>Finds faces.</summary>
         private readonly InferenceSession _detector;
+        /// <summary>Describes faces as numbers.</summary>
         private readonly InferenceSession _describer;
+        /// <summary>One photo at a time.</summary>
         private readonly object _sync = new object();
 
         /// <summary>Faces less sure than this aren't kept (OpenCV's own default is 0.9).</summary>
@@ -53,6 +72,7 @@ namespace Kudupix.Core
         /// <summary>Faces smaller than this (in pixels of the picture looked at) are too small to tell who it is.</summary>
         public int MinSide { get; set; } = 24;
 
+        /// <summary>Loads both models from this folder.</summary>
         public FaceFinder(string folder)
         {
             var options = new SessionOptions { InterOpNumThreads = 1, IntraOpNumThreads = Math.Max(1, Environment.ProcessorCount / 2), LogSeverityLevel = OrtLoggingLevel.ORT_LOGGING_LEVEL_ERROR };
@@ -60,6 +80,7 @@ namespace Kudupix.Core
             _describer = new InferenceSession(Path.Combine(folder, DescriberFile), options);
         }
 
+        /// <summary>True when both models are in the folder.</summary>
         public static bool ModelsIn(string folder) =>
             File.Exists(Path.Combine(folder, DetectorFile)) && File.Exists(Path.Combine(folder, DescriberFile));
 
@@ -137,8 +158,10 @@ namespace Kudupix.Core
                        .OrderBy(f => f.X).ThenBy(f => f.Y).ToList();
         }
 
+        /// <summary>A value kept between 0 and 1.</summary>
         private static double Clamp01(float v) => v < 0 ? 0 : v > 1 ? 1 : v;
 
+        /// <summary>How much two faces' boxes overlap (to drop the same face found twice).</summary>
         private static double Overlap(Face a, Face b, Pixels p)
         {
             var x1 = Math.Max(a.X, b.X);
@@ -214,6 +237,7 @@ namespace Kudupix.Core
             return (a, b, tx - (a * fx - b * fy), ty - (b * fx + a * fy));
         }
 
+        /// <summary>Reads a pixel between pixels (blending the four around it), for lining up a face.</summary>
         private static void Bilinear(Pixels p, double x, double y, byte[] dst, int at)
         {
             if (x < -1 || y < -1 || x > p.Width || y > p.Height) { dst[at + 3] = 255; return; }
@@ -257,6 +281,7 @@ namespace Kudupix.Core
             return v;
         }
 
+        /// <summary>Frees the models.</summary>
         public void Dispose()
         {
             _detector.Dispose();
@@ -267,9 +292,13 @@ namespace Kudupix.Core
     /// <summary>The faces found in one photo (an empty list means looked at, no faces).</summary>
     public sealed class PhotoFaces
     {
+        /// <summary>The photo's path.</summary>
         public string Path { get; set; } = string.Empty;
+        /// <summary>Its size when looked at.</summary>
         public long Size { get; set; }
+        /// <summary>When it was last changed then.</summary>
         public long Modified { get; set; }
+        /// <summary>The faces found in it.</summary>
         public List<Face> Faces { get; set; } = new List<Face>();
     }
 
@@ -279,19 +308,26 @@ namespace Kudupix.Core
     /// </summary>
     public sealed class FaceStore
     {
+        /// <summary>The first bytes of faces.bin, to know it's one.</summary>
         private const string Magic = "KUDUPIX-FACES-1";
+        /// <summary>Guards the faces (looked at from more than one thread).</summary>
         private readonly object _sync = new object();
+        /// <summary>Each photo's faces, by path.</summary>
         private readonly Dictionary<string, PhotoFaces> _photos = new Dictionary<string, PhotoFaces>(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>Where faces.bin is.</summary>
         public string FilePath { get; }
 
+        /// <summary>The faces kept in this file.</summary>
         public FaceStore(string filePath)
         {
             FilePath = filePath;
         }
 
+        /// <summary>A face's id: its photo's path and its number in it.</summary>
         public static string Id(string path, int index) => path + "|" + index;
 
+        /// <summary>A face's photo and number, from its id.</summary>
         public static (string Path, int Index) Split(string id)
         {
             var bar = id.LastIndexOf('|');
@@ -304,16 +340,19 @@ namespace Kudupix.Core
             lock (_sync) return _photos.TryGetValue(item.Path, out var p) && p.Size == item.Size && p.Modified == item.Modified;
         }
 
+        /// <summary>Keeps a photo's faces.</summary>
         public void Put(PhotoFaces photo)
         {
             lock (_sync) _photos[photo.Path] = photo;
         }
 
+        /// <summary>A photo's faces, or null when it hasn't been looked at.</summary>
         public PhotoFaces Get(string path)
         {
             lock (_sync) return _photos.TryGetValue(path, out var p) ? p : null;
         }
 
+        /// <summary>A face by its id, or null.</summary>
         public Face Face(string id)
         {
             var (path, index) = Split(id);
@@ -340,6 +379,7 @@ namespace Kudupix.Core
                 foreach (var gone in _photos.Keys.Where(k => !set.Contains(k)).ToList()) _photos.Remove(gone);
         }
 
+        /// <summary>Moves a photo's faces with it (when the photo is moved or renamed).</summary>
         public void Move(string from, string to)
         {
             lock (_sync)
@@ -351,6 +391,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>Writes faces.bin (to a new file first, then put in place).</summary>
         public void Save()
         {
             List<PhotoFaces> photos;
@@ -381,6 +422,7 @@ namespace Kudupix.Core
             else File.Move(temp, FilePath);
         }
 
+        /// <summary>Reads faces.bin; false when it can't be read.</summary>
         public bool Load()
         {
             try

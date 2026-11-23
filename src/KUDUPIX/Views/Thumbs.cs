@@ -1,3 +1,5 @@
+// The small pictures for the grid: made in the background (with the photo's fixes), kept in Thumbs\ and a number in
+// memory.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,24 +18,38 @@ namespace Kudupix.Views
     /// </summary>
     public static class Thumbs
     {
+        /// <summary>The longest side of a small picture.</summary>
         public const int Size = 320;
+        /// <summary>How many are kept in memory.</summary>
         private const int MemoryLimit = 1500;
 
         private sealed class Request
         {
+            /// <summary>The item.</summary>
             public MediaItem Item;
+            /// <summary>Its fixes.</summary>
             public EditRecipe Edit;
+            /// <summary>Its key (path, size, time and fixes).</summary>
             public string Key;
+            /// <summary>Given the picture when it's made.</summary>
             public Action<BitmapSource> Done;
+            /// <summary>The thread Done runs on.</summary>
             public Dispatcher Dispatcher;
         }
 
+        /// <summary>Guards the lists.</summary>
         private static readonly object Sync = new object();
+        /// <summary>Pictures waiting to be made, newest first.</summary>
         private static readonly LinkedList<Request> Waiting = new LinkedList<Request>();
+        /// <summary>Pictures in memory, by key.</summary>
         private static readonly Dictionary<string, BitmapSource> Memory = new Dictionary<string, BitmapSource>();
+        /// <summary>The keys in memory, most recently used first.</summary>
         private static readonly LinkedList<string> Recent = new LinkedList<string>();
+        /// <summary>Keys that couldn't be made (not tried again).</summary>
         private static readonly HashSet<string> Failed = new HashSet<string>();
+        /// <summary>Wakes the workers.</summary>
         private static readonly SemaphoreSlim Work = new SemaphoreSlim(0);
+        /// <summary>True once the workers have started.</summary>
         private static bool _started;
 
         /// <summary>How many are waiting to be made (the self-test waits for 0).</summary>
@@ -42,6 +58,7 @@ namespace Kudupix.Views
             get { lock (Sync) return Waiting.Count + _busy; }
         }
 
+        /// <summary>How many are being made now.</summary>
         private static int _busy;
 
         /// <summary>The small picture right away when it's been made this session, else null (and <paramref name="done"/> is called later).</summary>
@@ -65,12 +82,14 @@ namespace Kudupix.Views
             return null;
         }
 
+        /// <summary>Marks a key as just used.</summary>
         private static void Touch(string key)
         {
             Recent.Remove(key);
             Recent.AddFirst(key);
         }
 
+        /// <summary>Starts the workers.</summary>
         private static void Start()
         {
             if (_started) return;
@@ -83,6 +102,7 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>A worker: makes the waiting pictures one by one.</summary>
         private static void Worker()
         {
             while (true)
@@ -127,6 +147,9 @@ namespace Kudupix.Views
             }
         }
 
+        /// <summary>
+        /// Makes a small picture: from Thumbs\ when it's there, else from the file (with its fixes), and keeps it.
+        /// </summary>
         private static BitmapSource Make(Request r)
         {
             var file = Path.Combine(AppPaths.Thumbs, r.Key.Substring(0, 2), r.Key + ".jpg");
@@ -169,6 +192,7 @@ namespace Kudupix.Views
             return b;
         }
 
+        /// <summary>Reads a small picture kept in Thumbs\.</summary>
         private static BitmapSource Load(string file)
         {
             var image = new BitmapImage();

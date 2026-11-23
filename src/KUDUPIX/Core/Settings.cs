@@ -1,3 +1,4 @@
+// Where KUDUPIX keeps its files (%LocalAppData%\KUDUPIX), and its settings, kept in the registry for the current user.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,11 +7,13 @@ using Microsoft.Win32;
 
 namespace Kudupix.Core
 {
+    /// <summary>How the app looks: like Windows, always light, or always dark.</summary>
     public enum ThemeMode { System, Light, Dark }
 
     /// <summary>Where KUDUPIX keeps its own files: %LocalAppData%\KUDUPIX (another folder for the self-test).</summary>
     public static class AppPaths
     {
+        /// <summary>The data folder, once worked out (the self-test sets its own).</summary>
         private static string _root;
 
         public static string Root
@@ -27,15 +30,22 @@ namespace Kudupix.Core
             set => _root = value;
         }
 
+        /// <summary>The library.</summary>
         public static string LibraryFile => Path.Combine(Root, "library.bin");
+        /// <summary>Stars, tags, albums and fixes.</summary>
         public static string UserDataFile => Path.Combine(Root, "userdata.json");
+        /// <summary>The faces found.</summary>
         public static string FacesFile => Path.Combine(Root, "faces.bin");
+        /// <summary>People.</summary>
         public static string PeopleFile => Path.Combine(Root, "people.json");
 
         /// <summary>The face models, in a "models" folder next to KUDUPIX.exe (put there by the installer).</summary>
         public static string Models => Path.Combine(Path.GetDirectoryName(typeof(AppPaths).Assembly.Location) ?? ".", "models");
+        /// <summary>The small pictures for the grid.</summary>
         public static string Thumbs => Path.Combine(Root, "Thumbs");
+        /// <summary>Untouched photos kept before saving over them.</summary>
         public static string Originals => Path.Combine(Root, "Originals");
+        /// <summary>Files only needed for a moment.</summary>
         public static string Temp => Path.Combine(Root, "Temp");
 
         /// <summary>The name of a photo's small picture in the Thumbs folder: changes when the file or its fixes change.</summary>
@@ -50,11 +60,13 @@ namespace Kudupix.Core
     /// <summary>Settings are stored under HKEY_CURRENT_USER, so no administrator rights are needed.</summary>
     public static class Settings
     {
+        /// <summary>Where the settings are kept, under HKEY_CURRENT_USER.</summary>
         private const string KeyPath = @"Software\KUDUPIX";
 
         /// <summary>For the self-test: settings are kept in memory and the user's are left alone.</summary>
         public static Dictionary<string, string> InMemory { get; set; }
 
+        /// <summary>A setting as text, or fallback when it isn't there or can't be read.</summary>
         private static string Get(string name, string fallback)
         {
             if (InMemory != null) return InMemory.TryGetValue(name, out var v) ? v : fallback;
@@ -69,6 +81,7 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>Keeps a setting (quietly does nothing when the registry can't be written).</summary>
         private static void Set(string name, string value)
         {
             if (InMemory != null)
@@ -87,11 +100,16 @@ namespace Kudupix.Core
             }
         }
 
+        /// <summary>A yes/no setting (kept as "1" or "0").</summary>
         private static bool GetBool(string name, bool fallback) => Get(name, fallback ? "1" : "0") == "1";
+        /// <summary>Keeps a yes/no setting.</summary>
         private static void SetBool(string name, bool value) => Set(name, value ? "1" : "0");
+        /// <summary>A whole-number setting.</summary>
         private static int GetInt(string name, int fallback) => int.TryParse(Get(name, fallback.ToString()), out var v) ? v : fallback;
+        /// <summary>Keeps a whole-number setting.</summary>
         private static void SetInt(string name, int value) => Set(name, value.ToString());
 
+        /// <summary>A setting that is one of a list of choices (an enum).</summary>
         private static T GetEnum<T>(string name, T fallback) where T : struct =>
             Enum.TryParse(Get(name, fallback.ToString()), out T v) ? v : fallback;
 

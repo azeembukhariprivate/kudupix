@@ -1,3 +1,5 @@
+// The tests for the parts that don't need Windows: reading real photos and videos, the library scan, stars, tags and
+// albums, search, the timeline, fixes and faces. Run with "dotnet run".
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,10 +12,14 @@ namespace Kudupix.Tests
 {
     public static partial class Program
     {
+        /// <summary>How many checks failed.</summary>
         private static int _failed;
+        /// <summary>How many checks passed.</summary>
         private static int _passed;
+        /// <summary>A folder for the test files, removed at the end.</summary>
         private static string _root;
 
+        /// <summary>Runs every test and returns 1 when any check failed.</summary>
         public static int Main(string[] args)
         {
             _root = Path.Combine(Path.GetTempPath(), "kudupix-tests-" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -46,21 +52,25 @@ namespace Kudupix.Tests
             return _failed == 0 ? 0 : 1;
         }
 
+        /// <summary>Counts a check, writing what failed.</summary>
         private static void Check(bool condition, string what)
         {
             if (!condition) throw new Exception("Check failed: " + what);
         }
 
+        /// <summary>Checks two values are equal, writing both when they aren't.</summary>
         private static void Equal<T>(T expected, T actual, string what)
         {
             if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"{what}: expected [{expected}], got [{actual}]");
         }
 
+        /// <summary>Checks a number is near what's expected.</summary>
         private static void Near(double expected, double actual, double within, string what)
         {
             if (Math.Abs(expected - actual) > within) throw new Exception($"{what}: expected about {expected}, got {actual}");
         }
 
+        /// <summary>A new empty test folder.</summary>
         private static string Folder(string name)
         {
             var dir = Path.GetFullPath(Path.Combine(_root, name));
@@ -70,9 +80,11 @@ namespace Kudupix.Tests
 
         // ================================================================== reading photos
 
+        /// <summary>The language tests.</summary>
         private static void TestOtherLanguages() => LangTests.Run();
 
 
+        /// <summary>A Canon photo's date, size, camera and exposure are read.</summary>
         private static void TestCanonPhoto()
         {
             var d = PhotoInfo.Read(Samples.Canon);
@@ -85,6 +97,7 @@ namespace Kudupix.Tests
             Check(!d.Latitude.HasValue, "no place");
         }
 
+        /// <summary>A photo's place is read.</summary>
         private static void TestPhotoWithPlace()
         {
             var d = PhotoInfo.Read(Samples.Gps);
@@ -97,6 +110,7 @@ namespace Kudupix.Tests
             Near(11 + 53 / 60.0 + 6.456 / 3600, d.Longitude.Value, 0.00001, "longitude");
         }
 
+        /// <summary>Turned photos are read the right way round.</summary>
         private static void TestOrientation()
         {
             var turned = PhotoInfo.Read(Samples.Portrait6);
@@ -110,6 +124,7 @@ namespace Kudupix.Tests
             Equal(600, new MediaItem { Width = upside.Width, Height = upside.Height, Orientation = 3 }.ShownWidth, "not turned sideways");
         }
 
+        /// <summary>PNG, GIF, BMP, TIFF and WebP sizes are read.</summary>
         private static void TestOtherPictureFiles()
         {
             var tiff = PhotoInfo.Read(Samples.Tiff);
@@ -156,6 +171,7 @@ namespace Kudupix.Tests
 
         // ================================================================== reading videos
 
+        /// <summary>A real video's length, size and date are read.</summary>
         private static void TestRealVideo()
         {
             var v = VideoInfo.Read(Samples.Movie);
@@ -192,6 +208,7 @@ namespace Kudupix.Tests
             return Box("ftyp", Encoding.ASCII.GetBytes("isom"), U32(0)).Concat(Box("mdat", new byte[100])).Concat(moov).ToArray();
         }
 
+        /// <summary>A phone video's place is read.</summary>
         private static void TestPhoneVideo()
         {
             var v = VideoInfo.Read(new MemoryStream(PhoneVideo()));
@@ -217,6 +234,7 @@ namespace Kudupix.Tests
 
         // ================================================================== the library
 
+        /// <summary>Copies a sample into a test folder.</summary>
         private static string Put(string folder, string name, string sample)
         {
             Directory.CreateDirectory(folder);
@@ -225,6 +243,7 @@ namespace Kudupix.Tests
             return path;
         }
 
+        /// <summary>The library scan adds, changes, removes and follows moved files.</summary>
         private static void TestLibraryScan()
         {
             var photos = Folder("lib/Pictures");
@@ -287,6 +306,7 @@ namespace Kudupix.Tests
             Check(!new Library(lib.FilePath).Load(), "damaged file isn't loaded");
         }
 
+        /// <summary>The chosen folders are cleaned up (each once, none inside another).</summary>
         private static void TestFolderList()
         {
             var a = Path.Combine(_root, "roots", "Pictures");
@@ -304,6 +324,7 @@ namespace Kudupix.Tests
 
         // ================================================================== stars, tags, albums, search
 
+        /// <summary>Stars, tags, albums and fixes are kept and read back (from .bak when needed).</summary>
         private static void TestUserData()
         {
             var file = Path.Combine(Folder("user"), "userdata.json");
@@ -367,6 +388,7 @@ namespace Kudupix.Tests
             Check(changes > 10, "changes are announced");
         }
 
+        /// <summary>Search finds by name, tag, album and date.</summary>
         private static void TestSearch()
         {
             var item = new MediaItem { Path = Path.Combine(_root, "Pictures", "Kerala", "IMG_4471.jpg"), Kind = MediaKind.Photo, Taken = new DateTime(2025, 10, 25, 9, 0, 0), Camera = "Pixel 9", Latitude = 9.5, Longitude = 76.3 };
@@ -385,6 +407,7 @@ namespace Kudupix.Tests
             Check(!M("video"), "not a video");
         }
 
+        /// <summary>Items are grouped by day and month.</summary>
         private static void TestTimeline()
         {
             MediaItem At(string name, DateTime when, string folder = "Camera Roll") =>
