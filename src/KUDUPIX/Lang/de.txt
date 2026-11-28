@@ -1,0 +1,342 @@
+KUDUPIX is already open.	KUDUPIX ist schon geöffnet.
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	weniger als eine Sekunde
+{0} h {1} min	{0} Std. {1} Min.
+{0} min {1} s	{0} Min. {1} Sek.
+.jpg	.jpg
+{0} (edited){1}	{0} (edited){1}
+{0} (edited {1}){2}	{0} (edited {1}){2}
+photo	photo
+{0}.new	{0}.new
+System Volume Information	System Volume Information
+{0}.bak	{0}.bak
+A picture needs a size.	Ein Bild braucht eine Größe.
+The pixels don't match the size.	Die Pixel passen nicht zur Größe.
+Theme	Design
+Folders	Ordner
+Missing theme resource {0}	Missing theme resource {0}
+Light	Hell
+Styles	Styles
+Dark	Dunkel
+Application	Application
+New album	Neues Album
+video videos	video videos
+photo photos picture pictures	photo photos picture pictures
+place location gps	place location gps
+Today	Heute
+Yesterday	Gestern
+Looking for photos and videos…	Fotos und Videos werden gesucht…
+Checking for new photos and videos…	Es wird nach neuen Fotos und Videos gesucht…
+Looking for photos and videos… {0} so far	Fotos und Videos werden gesucht… bisher {0}
+No folders chosen yet	Noch keine Ordner gewählt
+Watching {0} · up to date	{0} wird beobachtet · auf dem neuesten Stand
+Couldn't save stars, tags and albums: {0}	Sterne, Schlagwörter und Alben konnten nicht gespeichert werden: {0}
+Error message shown: {0}	Error message shown: {0}
+All files	Alle Dateien
+Save	Speichern
+Cancel	Abbrechen
+Duplicates	Duplikate
+Keep the best in every group	In jeder Gruppe das beste behalten
+The biggest (most pixels), and the one whose name doesn't look like a copy	Das größte (die meisten Pixel), und das, dessen Name nicht nach einer Kopie aussieht
+Move the others to the Recycle Bin	Die anderen in den Papierkorb verschieben
+Stop	Stopp
+Getting photos ready to compare… {0} of {1}	Fotos werden zum Vergleichen vorbereitet… {0} von {1}
+Looking for copies…	Es wird nach Kopien gesucht…
+No copies found	Keine Kopien gefunden
+{0} · {1} could be freed	{0} · {1} könnten frei werden
+No copies found. Every photo and video here is different.	Keine Kopien gefunden. Jedes Foto und jedes Video hier ist anders.
+Move {0} ({1}) to the Recycle Bin?\n\nThe ticked copy of each stays. You can get the others back from the Recycle Bin.	{0} ({1}) in den Papierkorb verschieben?\n\nDie angehakte Kopie jeder Gruppe bleibt. Die anderen können Sie aus dem Papierkorb zurückholen.
+Remove copies	Kopien entfernen
+Moved {0} to the Recycle Bin	{0} in den Papierkorb verschoben
+{0} couldn't be moved (in use, or Windows was asked to keep them).	{0} konnten nicht verschoben werden (in Gebrauch, oder Windows sollte sie behalten).
+{0}\n\nClick to keep or not keep this one	{0}\n\nKlicken, um dieses zu behalten oder nicht
+Keep	Behalten
+Exact copies	Genaue Kopien
+Same photo	Gleiches Foto
+Taken {0}	Aufgenommen {0}
+Not copies: leave these	Keine Kopien: diese lassen
+The picture couldn't be saved: {0}	Das Bild konnte nicht gespeichert werden: {0}
+Search names, tags, albums, folders, cameras, dates…	Namen, Schlagwörter, Alben, Ordner, Kameras, Daten durchsuchen…
+Oldest first	Älteste zuerst
+Photos	Fotos
+Videos	Videos
+Search	Suchen
+Slideshow	Diashow
+Show the photos here one after another, full screen (F5)	Die Fotos hier nacheinander im Vollbild zeigen (F5)
+Export	Exportieren
+Save copies to share: smaller, without the place, fixes included	Kopien zum Teilen speichern: kleiner, ohne Ort, mit Korrekturen
+Folders…	Ordner…
+Choose the folders KUDUPIX looks in	Die Ordner wählen, in denen KUDUPIX sucht
+Settings	Einstellungen
+About	Info
+Picture size	Bildgröße
+no folders yet	noch keine Ordner
+KUDUPIX is looking for photos and videos in {0}. It only reads them: nothing is moved or changed.	KUDUPIX sucht in {0} nach Fotos und Videos. Es liest sie nur: Nichts wird verschoben oder verändert.
+Choose folders	Ordner wählen
+OK	OK
+{0} {1} is available	{0} {1} ist verfügbar
+Library	Bibliothek
+All photos and videos	Alle Fotos und Videos
+Starred	Mit Stern
+By month	Nach Monat
+People	Personen
+Albums	Alben
+Rename…	Umbenennen…
+Remove the album (the photos stay)	Das Album entfernen (die Fotos bleiben)
++  New album	+  Neues Album
+Choose folders…	Ordner wählen…
+Tags	Schlagwörter
+Faces and questions	Gesichter und Fragen
+Add to album	Zum Album hinzufügen
+Fix	Korrigieren
+Open the photo to fix it (rotate, crop, colours, red-eye)	Das Foto öffnen, um es zu korrigieren (drehen, zuschneiden, Farben, rote Augen)
+Album	Album
+Tagged “{0}”	Mit Schlagwort „{0}“
+Person	Person
+Search results	Suchergebnisse
+{0} shown of {1}	{0} von {1} angezeigt
+1 selected	1 ausgewählt
+{0} selected	{0} ausgewählt
+Select a photo or video to see its details, give it stars and tags, or add it to an album.\n\nDouble-click to open it. Ctrl+click or Shift+click to select more than one.	Wählen Sie ein Foto oder Video, um seine Details zu sehen, ihm Sterne und Schlagwörter zu geben oder es zu einem Album hinzuzufügen.\n\nDoppelklicken zum Öffnen. Strg+Klick oder Umschalt+Klick, um mehr als eines zu wählen.
+Show it in File Explorer	Im Datei-Explorer zeigen
+{0} · stars and tags go on all of them	{0} · Sterne und Schlagwörter gelten für alle
+1 star	1 Stern
+{0} stars	{0} Sterne
+Stars	Sterne
+Take this tag off	Dieses Schlagwort entfernen
+New tag	Neues Schlagwort
++ Add a tag	+ Ein Schlagwort hinzufügen
+Take it out of this album (the photo stays where it is)	Aus diesem Album nehmen (das Foto bleibt, wo es ist)
++ Add to album	+ Zum Album hinzufügen
+Details	Details
+Filmed	Gefilmt
+Taken	Aufgenommen
+Not stored in the file	Nicht in der Datei gespeichert
+File date	Dateidatum
+Size	Größe
+Length	Länge
+Camera	Kamera
+Place	Ort
+Show the place on a map	Den Ort auf einer Karte zeigen
+Opens OpenStreetMap in your browser	Öffnet OpenStreetMap in Ihrem Browser
+Select photos first	Wählen Sie zuerst Fotos
+New album…	Neues Album…
+Added {0} to “{1}”	{0} zu „{1}“ hinzugefügt
+A name for the album. Albums only point to your photos: nothing is moved or copied.	Ein Name für das Album. Alben verweisen nur auf Ihre Fotos: Nichts wird verschoben oder kopiert.
+Rename album	Album umbenennen
+A new name for the album.	Ein neuer Name für das Album.
+Remove the album “{0}”?\n\nOnly the album goes: its {1} stay where they are.	Das Album „{0}“ entfernen?\n\nNur das Album verschwindet: Seine {1} bleiben, wo sie sind.
+Open	Öffnen
+Turn right	Nach rechts drehen
+Turn left	Nach links drehen
+No stars	Keine Sterne
+Take out of this album	Aus diesem Album nehmen
+Export…	Exportieren…
+Print…	Drucken…
+Show in File Explorer	Im Datei-Explorer zeigen
+Copy the file path	Den Dateipfad kopieren
+Move to the Recycle Bin…	In den Papierkorb verschieben…
+Move {0} to the Recycle Bin…	{0} in den Papierkorb verschieben…
+Move {0} to the Recycle Bin?\n\nYou can get {1} back from the Recycle Bin. Stars, tags and albums for {2} are forgotten.	{0} in den Papierkorb verschieben?\n\nSie können {1} aus dem Papierkorb zurückholen. Sterne, Schlagwörter und Alben für {2} werden vergessen.
+{0} couldn't be moved to the Recycle Bin (in use, or Windows was asked to keep {1}):\n\n{2}	{0} konnten nicht in den Papierkorb verschoben werden (in Gebrauch, oder Windows sollte {1} behalten):\n\n{2}
+There's nothing here to export. Select photos, or choose a part of the library with some in it.	Hier gibt es nichts zu exportieren. Wählen Sie Fotos aus oder einen Teil der Bibliothek, in dem welche sind.
+There are no photos here for a slideshow.	Hier gibt es keine Fotos für eine Diashow.
+Is this {0}? ({1})	Ist das {0}? ({1})
+Settings · KUDUPIX	Einstellungen · KUDUPIX
+Folders KUDUPIX looks in	Ordner, in denen KUDUPIX sucht
+Photos and videos in these folders (and the folders inside them) are shown. They're only read: KUDUPIX never moves or changes them.	Fotos und Videos in diesen Ordnern (und den Ordnern darin) werden gezeigt. Sie werden nur gelesen: KUDUPIX verschiebt oder verändert sie nie.
+Add a folder…	Einen Ordner hinzufügen…
+Add the usual ones (Pictures, Videos, OneDrive)	Die üblichen hinzufügen (Bilder, Videos, OneDrive)
+Appearance	Aussehen
+Same as Windows	Wie Windows
+Language	Sprache
+Space KUDUPIX uses	Von KUDUPIX belegter Platz
+Small pictures for the grid: {0}. They're made again when needed.	Kleine Bilder für das Raster: {0}. Sie werden bei Bedarf neu erstellt.
+Remove them	Sie entfernen
+Originals kept before “Save over the original”: {0}, {1}.	Vor „Über das Original speichern“ aufbewahrte Originale: {0}, {1}.
+Open the folder	Den Ordner öffnen
+Updates	Updates
+Check for a new KUDUPIX version when it starts	Beim Start nach einer neuen KUDUPIX-Version suchen
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	Fragt GitHub nur nach der neuesten Versionsnummer. Ohne Nachfrage wird nichts heruntergeladen.
+About KUDUPIX	Über KUDUPIX
+Close	Schließen
+No folders yet: add one.	Noch keine Ordner: Fügen Sie einen hinzu.
+(not there now)	(jetzt nicht da)
+Remove	Entfernen
+Choose a folder with photos or videos	Einen Ordner mit Fotos oder Videos wählen
+KUDUPIX	KUDUPIX
+Version {0} · Your photos and videos, organised	Version {0} · Ihre Fotos und Videos, geordnet
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	Lizenz
+MIT · free and open source	MIT · frei und quelloffen
+View	Ansehen
+Source code	Quellcode
+Pictures and videos	Bilder und Videos
+Opened and played with Windows' own codecs and player	Mit den eigenen Codecs und dem Player von Windows geöffnet und abgespielt
+Faces found and told apart on this PC with the YuNet (MIT) and SFace (Apache 2.0) models from OpenCV, run by ONNX Runtime (MIT)	Gesichter werden auf diesem PC mit den Modellen YuNet (MIT) und SFace (Apache 2.0) von OpenCV gefunden und unterschieden, ausgeführt mit ONNX Runtime (MIT)
+Third-party	Drittanbieter
+Third-party notices	Hinweise zu Drittanbietern
+KUDUPIX works on your computer only. Your photos, videos and the faces in them never leave it, and it never changes them unless you choose “Save over the original” (which keeps the untouched photo first). The internet is used only to check for a new version, and to open a map when you ask.	KUDUPIX arbeitet nur auf Ihrem Computer. Ihre Fotos, Videos und die Gesichter darin verlassen ihn nie, und es verändert sie nie, außer Sie wählen „Über das Original speichern“ (dabei wird das unveränderte Foto zuerst aufbewahrt). Das Internet wird nur genutzt, um nach einer neuen Version zu suchen und auf Wunsch eine Karte zu öffnen.
+Check for updates	Nach Updates suchen
+Couldn't find any published version yet.	Es wurde noch keine veröffentlichte Version gefunden.
+KUDUPIX {0} is available. Open the download page?	KUDUPIX {0} ist verfügbar. Die Download-Seite öffnen?
+You have the latest version.	Sie haben die neueste Version.
+Couldn't check for updates. Check your internet connection and try again.	Konnte nicht nach Updates suchen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal.
+Leave out where the photos were taken	Den Aufnahmeort der Fotos weglassen
+The size it is	So groß, wie es ist
+Large (2048 pixels)	Groß (2048 Pixel)
+Medium (1600 pixels)	Mittel (1600 Pixel)
+Small (1024 pixels)	Klein (1024 Pixel)
+For email (640 pixels)	Für E-Mail (640 Pixel)
+Export · KUDUPIX	Exportieren · KUDUPIX
+{0} and {1}	{0} und {1}
+Copies of {0}, to share or keep elsewhere. Photos get their fixes; videos are copied as they are. The originals stay as they are.	Kopien von {0}, zum Teilen oder Aufbewahren anderswo. Fotos bekommen ihre Korrekturen; Videos werden so kopiert, wie sie sind. Die Originale bleiben, wie sie sind.
+Photo size (the longest side)	Fotogröße (die längste Seite)
+Best	Beste
+Good (smaller files)	Gut (kleinere Dateien)
+Smallest files	Kleinste Dateien
+Quality	Qualität
+Phones store where each photo was taken. Leaving it out is safer when sharing.	Handys speichern, wo jedes Foto aufgenommen wurde. Es wegzulassen ist beim Teilen sicherer.
+Save them in	Speichern in
+KUDUPIX export	KUDUPIX export
+Choose…	Wählen…
+Where to save the copies	Wo die Kopien gespeichert werden
+Stopped: {0} saved.	Gestoppt: {0} gespeichert.
+Saved {0} in {1}.{2}	{0} in {1} gespeichert.{2}
+ {0} couldn't be saved: {1}	{0} konnten nicht gespeichert werden: {1}
+No folder chosen	Kein Ordner gewählt
+Saving {0} of {1}: {2}	{0} von {1} wird gespeichert: {2}
+Slideshow · KUDUPIX	Diashow · KUDUPIX
+·  paused	·  angehalten
+{2}  ·  {0} of {1}	{2}  ·  {0} von {1}
+These photos couldn't be opened for printing.\n\n{0}	Diese Fotos konnten zum Drucken nicht geöffnet werden.\n\n{0}
+KUDUPIX photos	KUDUPIX photos
+Looking for people in your photos… {0} of {1}. You can name people already.	Es wird nach Personen in Ihren Fotos gesucht… {0} von {1}. Sie können schon Personen benennen.
+Faces are looked for on this PC only; nothing is sent anywhere. Only faces big enough to tell who it is are grouped.	Gesichter werden nur auf diesem PC gesucht; nichts wird irgendwohin gesendet. Nur Gesichter, die groß genug sind, um zu erkennen, wer es ist, werden gruppiert.
+Some faces might be people you've named. Have a look:	Einige Gesichter könnten Personen sein, die Sie benannt haben. Sehen Sie nach:
+People you've named	Personen, die Sie benannt haben
+(hidden)	(ausgeblendet)
+Who is this?	Wer ist das?
+Groups of faces appear here as photos are looked at.	Gruppen von Gesichtern erscheinen hier, während Fotos angesehen werden.
+No more groups of faces to name.	Keine Gesichtergruppen mehr zu benennen.
+The same face seen in more than one photo. Click a group to name it.	Dasselbe Gesicht in mehr als einem Foto. Klicken Sie auf eine Gruppe, um sie zu benennen.
+Don't show hidden people	Ausgeblendete Personen nicht zeigen
+Show hidden people ({0})	Ausgeblendete Personen zeigen ({0})
+‹ People	‹ Personen
+Type their name. If one of these isn't the same person, click it to leave it out.	Geben Sie den Namen ein. Ist eines davon nicht dieselbe Person, klicken Sie darauf, um es auszulassen.
+Name them	Benennen
+Left out	Ausgelassen
+Named {0} “{1}”	{0} „{1}“ benannt
+Name	Name
+hidden	ausgeblendet
+See their photos	Ihre Fotos ansehen
+Show in People	In Personen zeigen
+Hide	Ausblenden
+The same person as…	Dieselbe Person wie…
+Forget this person	Diese Person vergessen
+Is this {0}?	Ist das {0}?
+These faces look a little like them. Say yes or no; it helps with the rest.	Diese Gesichter sehen ihr oder ihm ein wenig ähnlich. Sagen Sie Ja oder Nein; das hilft beim Rest.
+Yes	Ja
+No	Nein
+Faces of {0}	Gesichter von {0}
+Right-click a face that isn't them.	Rechtsklick auf ein Gesicht, das es nicht ist.
+Found by itself	Von selbst gefunden
+Rename	Umbenennen
+A new name. If someone already has it, the two become one person.	Ein neuer Name. Hat ihn schon jemand, werden die beiden zu einer Person.
+{0} and {1} are the same person? Their faces are put together under “{2}”.	{0} und {1} sind dieselbe Person? Ihre Gesichter werden unter „{2}“ zusammengefasst.
+No one else is named yet	Noch ist niemand anderes benannt
+Forget “{0}”? Their photos stay; their faces go back to “Who is this?”.	„{0}“ vergessen? Die Fotos bleiben; die Gesichter gehen zurück zu „Wer ist das?“.
+This is {0}	Das ist {0}
+This is someone else…	Das ist jemand anderes…
+Their name.	Der Name.
+Not {0}	Nicht {0}
+Not a face	Kein Gesicht
+The face models aren't next to KUDUPIX (install it again to get them).	Die Gesichtsmodelle liegen nicht neben KUDUPIX (installieren Sie es neu, um sie zu bekommen).
+People can't work on this PC: {0}	Personen kann auf diesem PC nicht arbeiten: {0}
+KUDUPIX faces	KUDUPIX faces
+Looking for people… {0} of {1} photos	Es wird nach Personen gesucht… {0} von {1} Fotos
+Photos and videos	Fotos und Videos
+Video	Video
+Fixed in KUDUPIX (the file itself isn't changed until you save)	In KUDUPIX korrigiert (die Datei selbst ändert sich erst, wenn Sie speichern)
+{0} ran into a problem it couldn't get past, and has to close.	{0} ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.
+KUDUPIX thumbnails	KUDUPIX thumbnails
+{0}.jpg	{0}.jpg
+Hide faces	Gesichter ausblenden
+Show faces	Gesichter zeigen
+With {0}	Mit {0}
+Faces show on the photo as it was taken: undo turning, straightening and cropping to see them.	Gesichter werden auf dem Foto so gezeigt, wie es aufgenommen wurde: Machen Sie Drehen, Geraderichten und Zuschneiden rückgängig, um sie zu sehen.
+Back to photos	Zurück zu den Fotos
+Esc	Esc
+A frame round each face, with who it is. Click a frame to name it or fix it.	Ein Rahmen um jedes Gesicht, mit dem Namen. Klicken Sie auf einen Rahmen, um ihn zu benennen oder zu korrigieren.
+Delete	Löschen
+Move to the Recycle Bin (Delete)	In den Papierkorb verschieben (Entf)
+Previous (Left arrow)	Zurück (Pfeil links)
+Next (Right arrow)	Weiter (Pfeil rechts)
+Play or pause (Space)	Abspielen oder anhalten (Leertaste)
+Position in the video	Position im Video
+Sound on or off	Ton an oder aus
+unknown	unbekannt
+Windows can't play this video here (it may need a codec Windows doesn't have).\nDouble-click the file in File Explorer to play it with another player.	Windows kann dieses Video hier nicht abspielen (es braucht vielleicht einen Codec, den Windows nicht hat).\nDoppelklicken Sie im Datei-Explorer auf die Datei, um es mit einem anderen Player abzuspielen.
+Windows can't open this picture (it may need a codec, such as the HEIF one from the Microsoft Store, for HEIC photos).	Windows kann dieses Bild nicht öffnen (es braucht vielleicht einen Codec, etwa den HEIF-Codec aus dem Microsoft Store für HEIC-Fotos).
+{0} (key {1})	{0} (Taste {1})
+Saving a copy…	Eine Kopie wird gespeichert…
+The copy couldn't be saved.\n\n{0}	Die Kopie konnte nicht gespeichert werden.\n\n{0}
+The copy wasn't saved	Die Kopie wurde nicht gespeichert
+Saved as {0}	Gespeichert als {0}
+Save the fixes into “{0}” itself?\n\nKUDUPIX first keeps the untouched photo in its own folder, so you can put it back later (“Put the original back”). The photo keeps its date and details.	Die Korrekturen direkt in „{0}“ speichern?\n\nKUDUPIX bewahrt zuerst das unveränderte Foto in einem eigenen Ordner auf, damit Sie es später zurücklegen können („Das Original zurücklegen“). Das Foto behält sein Datum und seine Angaben.
+Save over the original	Über das Original speichern
+Saving…	Wird gespeichert…
+The photo couldn't be saved; it's unchanged.\n\n{0}	Das Foto konnte nicht gespeichert werden; es ist unverändert.\n\n{0}
+Not saved	Nicht gespeichert
+Saved into {0} (the original is kept)	In {0} gespeichert (das Original ist aufbewahrt)
+Put back the original of “{0}”, as it was before you saved over it on {1}?\n\nThe fixes saved into it go.	Das Original von „{0}“ zurücklegen, so wie es war, bevor Sie am {1} darüber gespeichert haben?\n\nDie hineingespeicherten Korrekturen gehen verloren.
+Put the original back	Das Original zurücklegen
+The original couldn't be put back.\n\n{0}	Das Original konnte nicht zurückgelegt werden.\n\n{0}
+The original of {0} is back	Das Original von {0} ist zurück
+Fix this photo	Dieses Foto korrigieren
+The file stays as it is until you save. Your fixes are kept in KUDUPIX, so you can change them later.	Die Datei bleibt, wie sie ist, bis Sie speichern. Ihre Korrekturen werden in KUDUPIX aufbewahrt, damit Sie sie später ändern können.
+Auto-fix	Automatisch korrigieren
+Brightness and colours in one click (click again to undo)	Helligkeit und Farben mit einem Klick (noch einmal klicken zum Rückgängigmachen)
+Crop	Zuschneiden
+Drag the corners or edges of the frame; drag inside it to move it	Ziehen Sie an den Ecken oder Kanten des Rahmens; ziehen Sie innen, um ihn zu verschieben
+A quarter turn to the left ([)	Eine Vierteldrehung nach links ([)
+A quarter turn to the right (])	Eine Vierteldrehung nach rechts (])
+Straighten	Geraderichten
+Level a sloping horizon	Einen schiefen Horizont gerade richten
+Red-eye	Rote Augen
+Click on each red eye in the photo	Klicken Sie im Foto auf jedes rote Auge
+Done cropping	Zuschneiden fertig
+Whole photo	Ganzes Foto
+Click on each red eye in the photo. Click Red-eye again when you're done.	Klicken Sie im Foto auf jedes rote Auge. Klicken Sie danach noch einmal auf Rote Augen.
+Undo the red-eye fixes ({0})	Die Rote-Augen-Korrekturen rückgängig machen ({0})
+Double-click to put it back to 0	Doppelklicken, um auf 0 zurückzusetzen
+Brightness	Helligkeit
+Contrast	Kontrast
+Warmth	Wärme
+Colour	Farbe
+Undo all the fixes	Alle Korrekturen rückgängig machen
+Save a copy	Eine Kopie speichern
+Save over the original…	Über das Original speichern…
+Windows can't write {0} photos; save a copy instead (it's saved as JPEG).	Windows kann keine {0}-Fotos schreiben; speichern Sie stattdessen eine Kopie (sie wird als JPEG gespeichert).
+“Save a copy” makes {0} next to the photo. “Save over the original” asks first and keeps the untouched photo, so you can put it back later.	„Eine Kopie speichern“ legt {0} neben dem Foto an. „Über das Original speichern“ fragt zuerst und bewahrt das unveränderte Foto auf, damit Sie es später zurücklegen können.
+Put the original back (saved over on {0})	Das Original zurücklegen (überschrieben am {0})
+Videos play here with Windows' own player. Stars, tags and albums work for videos too; fixes are for photos.	Videos werden hier mit dem eigenen Player von Windows abgespielt. Sterne, Schlagwörter und Alben funktionieren auch für Videos; Korrekturen sind für Fotos.
+Back to the fixes	Zurück zu den Korrekturen
+{0} item	{0} Element
+{0} items	{0} Elemente
+{0} folder	{0} Ordner
+{0} folders	{0} Ordner
+{0} group	{0} Gruppe
+{0} groups	{0} Gruppen
+{0} copy	{0} Kopie
+{0} copies	{0} Kopien
+{0} file	{0} Datei
+{0} files	{0} Dateien
+{0} photo	{0} Foto
+{0} photos	{0} Fotos
+{0} video	{0} Video
+{0} videos	{0} Videos
+{0} face	{0} Gesicht
+{0} faces	{0} Gesichter

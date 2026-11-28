@@ -1,0 +1,342 @@
+KUDUPIX is already open.	KUDUPIX ஏற்கனவே திறந்துள்ளது.
+Something went wrong:\n\n{0}	ஏதோ தவறு நடந்துவிட்டது:\n\n{0}
+Azeem Bukhari	Azeem Bukhari
+less than a second	ஒரு வினாடிக்கும் குறைவு
+{0} h {1} min	{0} ம {1} நிமி
+{0} min {1} s	{0} நிமி {1} வி
+.jpg	.jpg
+{0} (edited){1}	{0} (edited){1}
+{0} (edited {1}){2}	{0} (edited {1}){2}
+photo	photo
+{0}.new	{0}.new
+System Volume Information	System Volume Information
+{0}.bak	{0}.bak
+A picture needs a size.	ஒரு படத்துக்கு அளவு தேவை.
+The pixels don't match the size.	பிக்சல்கள் அளவுக்குப் பொருந்தவில்லை.
+Theme	தோற்றம்
+Folders	கோப்புறைகள்
+Missing theme resource {0}	Missing theme resource {0}
+Light	வெளிர்
+Styles	Styles
+Dark	இருண்ட
+Application	Application
+New album	புதிய ஆல்பம்
+video videos	video videos
+photo photos picture pictures	photo photos picture pictures
+place location gps	place location gps
+Today	இன்று
+Yesterday	நேற்று
+Looking for photos and videos…	புகைப்படங்களும் வீடியோக்களும் தேடப்படுகின்றன…
+Checking for new photos and videos…	புதிய புகைப்படங்களும் வீடியோக்களும் தேடப்படுகின்றன…
+Looking for photos and videos… {0} so far	புகைப்படங்களும் வீடியோக்களும் தேடப்படுகின்றன… இதுவரை {0}
+No folders chosen yet	இன்னும் கோப்புறைகள் தேர்ந்தெடுக்கப்படவில்லை
+Watching {0} · up to date	{0} கண்காணிக்கப்படுகிறது · புதுப்பித்த நிலையில்
+Couldn't save stars, tags and albums: {0}	நட்சத்திரங்கள், குறிச்சொற்கள், ஆல்பங்களைச் சேமிக்க முடியவில்லை: {0}
+Error message shown: {0}	Error message shown: {0}
+All files	அனைத்துக் கோப்புகளும்
+Save	சேமி
+Cancel	ரத்துசெய்
+Duplicates	நகல்கள்
+Keep the best in every group	ஒவ்வொரு குழுவிலும் சிறந்ததை வைத்திரு
+The biggest (most pixels), and the one whose name doesn't look like a copy	மிகப் பெரியது (அதிக பிக்சல்கள்), பெயர் நகல் போலத் தோன்றாதது
+Move the others to the Recycle Bin	மற்றவற்றை மறுசுழற்சித் தொட்டிக்கு நகர்த்து
+Stop	நிறுத்து
+Getting photos ready to compare… {0} of {1}	ஒப்பிடப் புகைப்படங்கள் தயாராகின்றன… {1}-இல் {0}
+Looking for copies…	நகல்கள் தேடப்படுகின்றன…
+No copies found	நகல்கள் எதுவும் கிடைக்கவில்லை
+{0} · {1} could be freed	{0} · {1} விடுவிக்கலாம்
+No copies found. Every photo and video here is different.	நகல்கள் எதுவும் கிடைக்கவில்லை. இங்குள்ள ஒவ்வொரு புகைப்படமும் வீடியோவும் வேறுபட்டவை.
+Move {0} ({1}) to the Recycle Bin?\n\nThe ticked copy of each stays. You can get the others back from the Recycle Bin.	{0} ({1})-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா?\n\nஒவ்வொன்றிலும் தேர்வுசெய்த நகல் இருக்கும். மற்றவற்றை மறுசுழற்சித் தொட்டியிலிருந்து திரும்பப் பெறலாம்.
+Remove copies	நகல்களை அகற்று
+Moved {0} to the Recycle Bin	{0} மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டது
+{0} couldn't be moved (in use, or Windows was asked to keep them).	{0}-ஐ நகர்த்த முடியவில்லை (பயன்பாட்டில் உள்ளது, அல்லது அவற்றை வைத்திருக்க Windows-இடம் சொல்லப்பட்டது).
+{0}\n\nClick to keep or not keep this one	{0}\n\nஇதை வைக்க அல்லது வைக்காமல் இருக்கக் கிளிக் செய்யவும்
+Keep	வை
+Exact copies	சரியான நகல்கள்
+Same photo	ஒரே புகைப்படம்
+Taken {0}	எடுத்தது {0}
+Not copies: leave these	நகல்கள் அல்ல: இவற்றை விட்டுவிடு
+The picture couldn't be saved: {0}	படத்தைச் சேமிக்க முடியவில்லை: {0}
+Search names, tags, albums, folders, cameras, dates…	பெயர்கள், குறிச்சொற்கள், ஆல்பங்கள், கோப்புறைகள், கேமராக்கள், தேதிகளில் தேடு…
+Oldest first	பழையவை முதலில்
+Photos	புகைப்படங்கள்
+Videos	வீடியோக்கள்
+Search	தேடு
+Slideshow	ஸ்லைடுஷோ
+Show the photos here one after another, full screen (F5)	இங்குள்ள புகைப்படங்களை முழுத் திரையில் ஒன்றன்பின் ஒன்றாகக் காட்டு (F5)
+Export	ஏற்றுமதி செய்
+Save copies to share: smaller, without the place, fixes included	பகிர நகல்களைச் சேமி: சிறியவை, இடம் இல்லாமல், திருத்தங்களுடன்
+Folders…	கோப்புறைகள்…
+Choose the folders KUDUPIX looks in	KUDUPIX தேடும் கோப்புறைகளைத் தேர்ந்தெடு
+Settings	அமைப்புகள்
+About	பற்றி
+Picture size	பட அளவு
+no folders yet	இன்னும் கோப்புறைகள் இல்லை
+KUDUPIX is looking for photos and videos in {0}. It only reads them: nothing is moved or changed.	KUDUPIX {0}-இல் புகைப்படங்களையும் வீடியோக்களையும் தேடுகிறது. அவற்றைப் படிக்க மட்டுமே செய்யும்: எதுவும் நகர்த்தப்படவோ மாற்றப்படவோ இல்லை.
+Choose folders	கோப்புறைகளைத் தேர்ந்தெடு
+OK	சரி
+{0} {1} is available	{0} {1} கிடைக்கிறது
+Library	நூலகம்
+All photos and videos	அனைத்துப் புகைப்படங்களும் வீடியோக்களும்
+Starred	நட்சத்திரமிட்டவை
+By month	மாதவாரியாக
+People	நபர்கள்
+Albums	ஆல்பங்கள்
+Rename…	பெயர் மாற்று…
+Remove the album (the photos stay)	ஆல்பத்தை அகற்று (புகைப்படங்கள் இருக்கும்)
++  New album	+  புதிய ஆல்பம்
+Choose folders…	கோப்புறைகளைத் தேர்ந்தெடு…
+Tags	குறிச்சொற்கள்
+Faces and questions	முகங்களும் கேள்விகளும்
+Add to album	ஆல்பத்தில் சேர்
+Fix	சரிசெய்
+Open the photo to fix it (rotate, crop, colours, red-eye)	சரிசெய்யப் புகைப்படத்தைத் திற (சுழற்று, வெட்டு, வண்ணங்கள், சிவப்புக் கண்)
+Album	ஆல்பம்
+Tagged “{0}”	"{0}" குறிச்சொல் இடப்பட்டவை
+Person	நபர்
+Search results	தேடல் முடிவுகள்
+{0} shown of {1}	{1}-இல் {0} காட்டப்படுகிறது
+1 selected	1 தேர்ந்தெடுக்கப்பட்டது
+{0} selected	{0} தேர்ந்தெடுக்கப்பட்டது
+Select a photo or video to see its details, give it stars and tags, or add it to an album.\n\nDouble-click to open it. Ctrl+click or Shift+click to select more than one.	விவரங்களைப் பார்க்க, நட்சத்திரங்களும் குறிச்சொற்களும் கொடுக்க, அல்லது ஆல்பத்தில் சேர்க்க ஒரு புகைப்படம் அல்லது வீடியோவைத் தேர்ந்தெடுக்கவும்.\n\nதிறக்க இருமுறை கிளிக் செய்யவும். ஒன்றுக்கு மேல் தேர்ந்தெடுக்க Ctrl+கிளிக் அல்லது Shift+கிளிக்.
+Show it in File Explorer	File Explorer-இல் காட்டு
+{0} · stars and tags go on all of them	{0} · நட்சத்திரங்களும் குறிச்சொற்களும் அனைத்துக்கும் பொருந்தும்
+1 star	1 நட்சத்திரம்
+{0} stars	{0} நட்சத்திரங்கள்
+Stars	நட்சத்திரங்கள்
+Take this tag off	இந்தக் குறிச்சொல்லை நீக்கு
+New tag	புதிய குறிச்சொல்
++ Add a tag	+ ஒரு குறிச்சொல்லைச் சேர்
+Take it out of this album (the photo stays where it is)	இந்த ஆல்பத்திலிருந்து எடு (புகைப்படம் அப்படியே இருக்கும்)
++ Add to album	+ ஆல்பத்தில் சேர்
+Details	விவரங்கள்
+Filmed	படம்பிடித்தது
+Taken	எடுத்தது
+Not stored in the file	கோப்பில் சேமிக்கப்படவில்லை
+File date	கோப்புத் தேதி
+Size	அளவு
+Length	நீளம்
+Camera	கேமரா
+Place	இடம்
+Show the place on a map	இடத்தை வரைபடத்தில் காட்டு
+Opens OpenStreetMap in your browser	உங்கள் உலாவியில் OpenStreetMap-ஐத் திறக்கும்
+Select photos first	முதலில் புகைப்படங்களைத் தேர்ந்தெடுக்கவும்
+New album…	புதிய ஆல்பம்…
+Added {0} to “{1}”	{0}, "{1}"-இல் சேர்க்கப்பட்டது
+A name for the album. Albums only point to your photos: nothing is moved or copied.	ஆல்பத்துக்கு ஒரு பெயர். ஆல்பங்கள் உங்கள் புகைப்படங்களைச் சுட்டிக்காட்ட மட்டுமே செய்யும்: எதுவும் நகர்த்தப்படவோ நகலெடுக்கப்படவோ இல்லை.
+Rename album	ஆல்பத்தின் பெயரை மாற்று
+A new name for the album.	ஆல்பத்துக்குப் புதிய பெயர்.
+Remove the album “{0}”?\n\nOnly the album goes: its {1} stay where they are.	"{0}" ஆல்பத்தை அகற்றவா?\n\nஆல்பம் மட்டுமே போகும்: அதன் {1} அப்படியே இருக்கும்.
+Open	திற
+Turn right	வலப்புறம் சுழற்று
+Turn left	இடப்புறம் சுழற்று
+No stars	நட்சத்திரங்கள் இல்லை
+Take out of this album	இந்த ஆல்பத்திலிருந்து எடு
+Export…	ஏற்றுமதி செய்…
+Print…	அச்சிடு…
+Show in File Explorer	File Explorer-இல் காட்டு
+Copy the file path	கோப்புப் பாதையை நகலெடு
+Move to the Recycle Bin…	மறுசுழற்சித் தொட்டிக்கு நகர்த்து…
+Move {0} to the Recycle Bin…	{0}-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்து…
+Move {0} to the Recycle Bin?\n\nYou can get {1} back from the Recycle Bin. Stars, tags and albums for {2} are forgotten.	{0}-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா?\n\n{1}-ஐ மறுசுழற்சித் தொட்டியிலிருந்து திரும்பப் பெறலாம். {2}-க்கான நட்சத்திரங்கள், குறிச்சொற்கள், ஆல்பங்கள் மறக்கப்படும்.
+{0} couldn't be moved to the Recycle Bin (in use, or Windows was asked to keep {1}):\n\n{2}	{0}-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்த முடியவில்லை (பயன்பாட்டில் உள்ளது, அல்லது {1}-ஐ வைத்திருக்க Windows-இடம் சொல்லப்பட்டது):\n\n{2}
+There's nothing here to export. Select photos, or choose a part of the library with some in it.	இங்கே ஏற்றுமதி செய்ய எதுவுமில்லை. புகைப்படங்களைத் தேர்ந்தெடுங்கள், அல்லது சில உள்ள நூலகப் பகுதியைத் தேர்ந்தெடுங்கள்.
+There are no photos here for a slideshow.	இங்கே ஸ்லைடுஷோவுக்குப் புகைப்படங்கள் இல்லை.
+Is this {0}? ({1})	இது {0}-ஆ? ({1})
+Settings · KUDUPIX	அமைப்புகள் · KUDUPIX
+Folders KUDUPIX looks in	KUDUPIX தேடும் கோப்புறைகள்
+Photos and videos in these folders (and the folders inside them) are shown. They're only read: KUDUPIX never moves or changes them.	இந்தக் கோப்புறைகளிலுள்ள (அவற்றுக்குள் உள்ள கோப்புறைகளிலும்) புகைப்படங்களும் வீடியோக்களும் காட்டப்படும். அவை படிக்க மட்டுமே செய்யப்படும்: KUDUPIX அவற்றை ஒருபோதும் நகர்த்தவோ மாற்றவோ செய்யாது.
+Add a folder…	ஒரு கோப்புறையைச் சேர்…
+Add the usual ones (Pictures, Videos, OneDrive)	வழக்கமானவற்றைச் சேர் (Pictures, Videos, OneDrive)
+Appearance	தோற்றம்
+Same as Windows	Windows போலவே
+Language	மொழி
+Space KUDUPIX uses	KUDUPIX பயன்படுத்தும் இடம்
+Small pictures for the grid: {0}. They're made again when needed.	கட்டத்துக்கான சிறிய படங்கள்: {0}. தேவைப்படும்போது மீண்டும் உருவாக்கப்படும்.
+Remove them	அவற்றை அகற்று
+Originals kept before “Save over the original”: {0}, {1}.	"மூலத்தின் மேல் சேமி"-க்கு முன் வைக்கப்பட்ட மூலங்கள்: {0}, {1}.
+Open the folder	கோப்புறையைத் திற
+Updates	புதுப்பிப்புகள்
+Check for a new KUDUPIX version when it starts	தொடங்கும்போது புதிய KUDUPIX பதிப்பைச் சரிபார்
+Only asks GitHub for the latest version number. Nothing is downloaded without asking.	சமீபத்திய பதிப்பு எண்ணை மட்டுமே GitHub-இடம் கேட்கிறது. கேட்காமல் எதுவும் பதிவிறக்கப்படாது.
+About KUDUPIX	KUDUPIX பற்றி
+Close	மூடு
+No folders yet: add one.	இன்னும் கோப்புறைகள் இல்லை: ஒன்றைச் சேர்க்கவும்.
+(not there now)	(இப்போது இல்லை)
+Remove	அகற்று
+Choose a folder with photos or videos	புகைப்படங்கள் அல்லது வீடியோக்கள் உள்ள கோப்புறையைத் தேர்ந்தெடு
+KUDUPIX	KUDUPIX
+Version {0} · Your photos and videos, organised	பதிப்பு {0} · உங்கள் புகைப்படங்களும் வீடியோக்களும், ஒழுங்காக
+Azeem, with Claude and	Azeem, with Claude and
+Made by	Made by
+Licence	உரிமம்
+MIT · free and open source	MIT · இலவசம், திறந்த மூலம்
+View	பார்
+Source code	மூலக் குறியீடு
+Pictures and videos	படங்களும் வீடியோக்களும்
+Opened and played with Windows' own codecs and player	Windows-இன் சொந்த codec-களாலும் பிளேயராலும் திறக்கப்பட்டு இயக்கப்படுகின்றன
+Faces found and told apart on this PC with the YuNet (MIT) and SFace (Apache 2.0) models from OpenCV, run by ONNX Runtime (MIT)	OpenCV-இன் YuNet (MIT), SFace (Apache 2.0) மாதிரிகளால் இந்த PC-யிலேயே முகங்கள் கண்டுபிடிக்கப்பட்டு வேறுபடுத்தப்படுகின்றன, ONNX Runtime (MIT) மூலம் இயக்கப்படுகின்றன
+Third-party	மூன்றாம் தரப்பு
+Third-party notices	மூன்றாம் தரப்பு அறிவிப்புகள்
+KUDUPIX works on your computer only. Your photos, videos and the faces in them never leave it, and it never changes them unless you choose “Save over the original” (which keeps the untouched photo first). The internet is used only to check for a new version, and to open a map when you ask.	KUDUPIX உங்கள் கணினியில் மட்டுமே வேலை செய்யும். உங்கள் புகைப்படங்கள், வீடியோக்கள், அவற்றிலுள்ள முகங்கள் அதை விட்டு ஒருபோதும் வெளியேறாது; நீங்கள் "மூலத்தின் மேல் சேமி" தேர்ந்தெடுக்காதவரை (அது முதலில் தொடப்படாத புகைப்படத்தை வைக்கும்) அவற்றை ஒருபோதும் மாற்றாது. புதிய பதிப்பைச் சரிபார்க்கவும், நீங்கள் கேட்கும்போது வரைபடத்தைத் திறக்கவும் மட்டுமே இணையம் பயன்படுத்தப்படும்.
+Check for updates	புதுப்பிப்புகளைச் சரிபார்
+Couldn't find any published version yet.	இன்னும் வெளியிடப்பட்ட பதிப்பு எதுவும் கிடைக்கவில்லை.
+KUDUPIX {0} is available. Open the download page?	KUDUPIX {0} கிடைக்கிறது. பதிவிறக்கப் பக்கத்தைத் திறக்கவா?
+You have the latest version.	உங்களிடம் சமீபத்திய பதிப்பு உள்ளது.
+Couldn't check for updates. Check your internet connection and try again.	புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.
+Leave out where the photos were taken	புகைப்படங்கள் எடுக்கப்பட்ட இடத்தை விட்டுவிடு
+The size it is	இருக்கும் அளவிலேயே
+Large (2048 pixels)	பெரியது (2048 பிக்சல்கள்)
+Medium (1600 pixels)	நடுத்தரம் (1600 பிக்சல்கள்)
+Small (1024 pixels)	சிறியது (1024 பிக்சல்கள்)
+For email (640 pixels)	மின்னஞ்சலுக்கு (640 பிக்சல்கள்)
+Export · KUDUPIX	ஏற்றுமதி · KUDUPIX
+{0} and {1}	{0} மற்றும் {1}
+Copies of {0}, to share or keep elsewhere. Photos get their fixes; videos are copied as they are. The originals stay as they are.	{0}-இன் நகல்கள், பகிர அல்லது வேறு இடத்தில் வைக்க. புகைப்படங்கள் அவற்றின் திருத்தங்களுடன்; வீடியோக்கள் அப்படியே நகலெடுக்கப்படும். மூலங்கள் அப்படியே இருக்கும்.
+Photo size (the longest side)	புகைப்பட அளவு (நீளமான பக்கம்)
+Best	சிறந்தது
+Good (smaller files)	நல்லது (சிறிய கோப்புகள்)
+Smallest files	மிகச் சிறிய கோப்புகள்
+Quality	தரம்
+Phones store where each photo was taken. Leaving it out is safer when sharing.	ஒவ்வொரு புகைப்படமும் எங்கே எடுக்கப்பட்டது என்று போன்கள் சேமிக்கின்றன. பகிரும்போது அதை விடுவது பாதுகாப்பானது.
+Save them in	இதில் சேமி
+KUDUPIX export	KUDUPIX export
+Choose…	தேர்ந்தெடு…
+Where to save the copies	நகல்களை எங்கே சேமிப்பது
+Stopped: {0} saved.	நிறுத்தப்பட்டது: {0} சேமிக்கப்பட்டது.
+Saved {0} in {1}.{2}	{1}-இல் {0} சேமிக்கப்பட்டது.{2}
+ {0} couldn't be saved: {1}	{0}-ஐச் சேமிக்க முடியவில்லை: {1}
+No folder chosen	கோப்புறை தேர்ந்தெடுக்கப்படவில்லை
+Saving {0} of {1}: {2}	{1}-இல் {0} சேமிக்கப்படுகிறது: {2}
+Slideshow · KUDUPIX	ஸ்லைடுஷோ · KUDUPIX
+·  paused	·  இடைநிறுத்தப்பட்டது
+{2}  ·  {0} of {1}	{2}  ·  {1}-இல் {0}
+These photos couldn't be opened for printing.\n\n{0}	அச்சிட இந்தப் புகைப்படங்களைத் திறக்க முடியவில்லை.\n\n{0}
+KUDUPIX photos	KUDUPIX photos
+Looking for people in your photos… {0} of {1}. You can name people already.	உங்கள் புகைப்படங்களில் நபர்கள் தேடப்படுகின்றனர்… {1}-இல் {0}. இப்போதே நபர்களுக்குப் பெயரிடலாம்.
+Faces are looked for on this PC only; nothing is sent anywhere. Only faces big enough to tell who it is are grouped.	முகங்கள் இந்த PC-யில் மட்டுமே தேடப்படுகின்றன; எதுவும் எங்கும் அனுப்பப்படாது. யார் என்று சொல்லக்கூடிய அளவுக்குப் பெரிய முகங்கள் மட்டுமே குழுவாக்கப்படும்.
+Some faces might be people you've named. Have a look:	சில முகங்கள் நீங்கள் பெயரிட்ட நபர்களாக இருக்கலாம். பாருங்கள்:
+People you've named	நீங்கள் பெயரிட்ட நபர்கள்
+(hidden)	(மறைக்கப்பட்டது)
+Who is this?	இது யார்?
+Groups of faces appear here as photos are looked at.	புகைப்படங்கள் பார்க்கப்படும்போது முகக் குழுக்கள் இங்கே தோன்றும்.
+No more groups of faces to name.	பெயரிட இனி முகக் குழுக்கள் இல்லை.
+The same face seen in more than one photo. Click a group to name it.	ஒன்றுக்கு மேற்பட்ட புகைப்படங்களில் காணப்படும் ஒரே முகம். பெயரிட ஒரு குழுவைக் கிளிக் செய்யவும்.
+Don't show hidden people	மறைக்கப்பட்ட நபர்களைக் காட்டாதே
+Show hidden people ({0})	மறைக்கப்பட்ட நபர்களைக் காட்டு ({0})
+‹ People	‹ நபர்கள்
+Type their name. If one of these isn't the same person, click it to leave it out.	அவருடைய பெயரைத் தட்டச்சு செய்யுங்கள். இவற்றில் ஒன்று அதே நபர் அல்ல என்றால், அதை விட்டுவிடக் கிளிக் செய்யுங்கள்.
+Name them	பெயரிடு
+Left out	விடப்பட்டது
+Named {0} “{1}”	{0}-க்கு "{1}" என்று பெயரிடப்பட்டது
+Name	பெயர்
+hidden	மறைக்கப்பட்டது
+See their photos	அவருடைய புகைப்படங்களைப் பார்
+Show in People	நபர்களில் காட்டு
+Hide	மறை
+The same person as…	இவரும் அதே நபர்…
+Forget this person	இந்த நபரை மறந்துவிடு
+Is this {0}?	இது {0}-ஆ?
+These faces look a little like them. Say yes or no; it helps with the rest.	இந்த முகங்கள் அவரைச் சற்று ஒத்திருக்கின்றன. ஆம் அல்லது இல்லை சொல்லுங்கள்; மீதிக்கு அது உதவும்.
+Yes	ஆம்
+No	இல்லை
+Faces of {0}	{0}-இன் முகங்கள்
+Right-click a face that isn't them.	அவர் அல்லாத முகத்தில் வலது கிளிக் செய்யவும்.
+Found by itself	தானாகக் கண்டுபிடிக்கப்பட்டது
+Rename	பெயர் மாற்று
+A new name. If someone already has it, the two become one person.	ஒரு புதிய பெயர். அது ஏற்கனவே ஒருவருக்கு இருந்தால், இருவரும் ஒரே நபராவார்கள்.
+{0} and {1} are the same person? Their faces are put together under “{2}”.	{0}-உம் {1}-உம் ஒரே நபரா? அவர்களின் முகங்கள் "{2}" கீழ் சேர்க்கப்படும்.
+No one else is named yet	இன்னும் வேறு யாருக்கும் பெயரிடப்படவில்லை
+Forget “{0}”? Their photos stay; their faces go back to “Who is this?”.	"{0}"-ஐ மறக்கவா? அவருடைய புகைப்படங்கள் இருக்கும்; முகங்கள் "இது யார்?"-க்குத் திரும்பும்.
+This is {0}	இது {0}
+This is someone else…	இது வேறொருவர்…
+Their name.	அவருடைய பெயர்.
+Not {0}	{0} அல்ல
+Not a face	முகம் அல்ல
+The face models aren't next to KUDUPIX (install it again to get them).	முக மாதிரிகள் KUDUPIX-க்கு அருகில் இல்லை (அவற்றைப் பெற மீண்டும் நிறுவவும்).
+People can't work on this PC: {0}	நபர்கள் இந்த PC-யில் வேலை செய்ய முடியாது: {0}
+KUDUPIX faces	KUDUPIX faces
+Looking for people… {0} of {1} photos	நபர்கள் தேடப்படுகின்றனர்… {1} புகைப்படங்களில் {0}
+Photos and videos	புகைப்படங்களும் வீடியோக்களும்
+Video	வீடியோ
+Fixed in KUDUPIX (the file itself isn't changed until you save)	KUDUPIX-இல் சரிசெய்யப்பட்டது (நீங்கள் சேமிக்கும் வரை கோப்பே மாறாது)
+{0} ran into a problem it couldn't get past, and has to close.	{0} கடக்க முடியாத ஒரு சிக்கலைச் சந்தித்தது, மூட வேண்டியுள்ளது.
+KUDUPIX thumbnails	KUDUPIX thumbnails
+{0}.jpg	{0}.jpg
+Hide faces	முகங்களை மறை
+Show faces	முகங்களைக் காட்டு
+With {0}	{0}-உடன்
+Faces show on the photo as it was taken: undo turning, straightening and cropping to see them.	முகங்கள் எடுக்கப்பட்டபடி புகைப்படத்தில் காட்டப்படும்: அவற்றைப் பார்க்கச் சுழற்றல், நேராக்கல், வெட்டல் ஆகியவற்றைச் செயல்தவிர்க்கவும்.
+Back to photos	புகைப்படங்களுக்குத் திரும்பு
+Esc	Esc
+A frame round each face, with who it is. Click a frame to name it or fix it.	ஒவ்வொரு முகத்தைச் சுற்றியும் யார் என்பதுடன் ஒரு சட்டம். பெயரிட அல்லது சரிசெய்ய ஒரு சட்டத்தைக் கிளிக் செய்யவும்.
+Delete	நீக்கு
+Move to the Recycle Bin (Delete)	மறுசுழற்சித் தொட்டிக்கு நகர்த்து (Delete)
+Previous (Left arrow)	முந்தையது (இடது அம்பு)
+Next (Right arrow)	அடுத்தது (வலது அம்பு)
+Play or pause (Space)	இயக்கு அல்லது இடைநிறுத்து (Space)
+Position in the video	வீடியோவில் நிலை
+Sound on or off	ஒலி இயக்கு அல்லது அணை
+unknown	தெரியாதது
+Windows can't play this video here (it may need a codec Windows doesn't have).\nDouble-click the file in File Explorer to play it with another player.	Windows-ஆல் இந்த வீடியோவை இங்கே இயக்க முடியாது (Windows-இடம் இல்லாத codec தேவைப்படலாம்).\nவேறு பிளேயரில் இயக்க File Explorer-இல் கோப்பை இருமுறை கிளிக் செய்யவும்.
+Windows can't open this picture (it may need a codec, such as the HEIF one from the Microsoft Store, for HEIC photos).	Windows-ஆல் இந்தப் படத்தைத் திறக்க முடியாது (HEIC புகைப்படங்களுக்கு Microsoft Store-இலிருந்து HEIF போன்ற codec தேவைப்படலாம்).
+{0} (key {1})	{0} (விசை {1})
+Saving a copy…	ஒரு நகல் சேமிக்கப்படுகிறது…
+The copy couldn't be saved.\n\n{0}	நகலைச் சேமிக்க முடியவில்லை.\n\n{0}
+The copy wasn't saved	நகல் சேமிக்கப்படவில்லை
+Saved as {0}	{0} ஆகச் சேமிக்கப்பட்டது
+Save the fixes into “{0}” itself?\n\nKUDUPIX first keeps the untouched photo in its own folder, so you can put it back later (“Put the original back”). The photo keeps its date and details.	திருத்தங்களை "{0}"-க்குள்ளேயே சேமிக்கவா?\n\nKUDUPIX முதலில் தொடப்படாத புகைப்படத்தைத் தன் கோப்புறையில் வைக்கும், எனவே பின்னர் திரும்ப வைக்கலாம் ("மூலத்தைத் திரும்ப வை"). புகைப்படம் அதன் தேதியையும் விவரங்களையும் வைத்திருக்கும்.
+Save over the original	மூலத்தின் மேல் சேமி
+Saving…	சேமிக்கிறது…
+The photo couldn't be saved; it's unchanged.\n\n{0}	புகைப்படத்தைச் சேமிக்க முடியவில்லை; அது மாறவில்லை.\n\n{0}
+Not saved	சேமிக்கப்படவில்லை
+Saved into {0} (the original is kept)	{0}-க்குள் சேமிக்கப்பட்டது (மூலம் வைக்கப்பட்டுள்ளது)
+Put back the original of “{0}”, as it was before you saved over it on {1}?\n\nThe fixes saved into it go.	{1} அன்று மேல் சேமிப்பதற்கு முன் இருந்தபடி "{0}"-இன் மூலத்தைத் திரும்ப வைக்கவா?\n\nஅதில் சேமித்த திருத்தங்கள் போய்விடும்.
+Put the original back	மூலத்தைத் திரும்ப வை
+The original couldn't be put back.\n\n{0}	மூலத்தைத் திரும்ப வைக்க முடியவில்லை.\n\n{0}
+The original of {0} is back	{0}-இன் மூலம் திரும்பி வந்தது
+Fix this photo	இந்தப் புகைப்படத்தைச் சரிசெய்
+The file stays as it is until you save. Your fixes are kept in KUDUPIX, so you can change them later.	நீங்கள் சேமிக்கும் வரை கோப்பு அப்படியே இருக்கும். உங்கள் திருத்தங்கள் KUDUPIX-இல் வைக்கப்படும், எனவே பின்னர் மாற்றலாம்.
+Auto-fix	தானாகச் சரிசெய்
+Brightness and colours in one click (click again to undo)	ஒளிர்வும் வண்ணங்களும் ஒரே கிளிக்கில் (செயல்தவிர்க்க மீண்டும் கிளிக் செய்யவும்)
+Crop	வெட்டு
+Drag the corners or edges of the frame; drag inside it to move it	சட்டத்தின் மூலைகளையோ விளிம்புகளையோ இழுங்கள்; நகர்த்த உள்ளே இழுங்கள்
+A quarter turn to the left ([)	இடப்புறம் கால் சுற்று ([)
+A quarter turn to the right (])	வலப்புறம் கால் சுற்று (])
+Straighten	நேராக்கு
+Level a sloping horizon	சாய்ந்த அடிவானத்தை நேராக்கு
+Red-eye	சிவப்புக் கண்
+Click on each red eye in the photo	புகைப்படத்திலுள்ள ஒவ்வொரு சிவப்புக் கண்ணிலும் கிளிக் செய்யவும்
+Done cropping	வெட்டுதல் முடிந்தது
+Whole photo	முழுப் புகைப்படம்
+Click on each red eye in the photo. Click Red-eye again when you're done.	புகைப்படத்திலுள்ள ஒவ்வொரு சிவப்புக் கண்ணிலும் கிளிக் செய்யவும். முடிந்ததும் மீண்டும் சிவப்புக் கண் என்பதைக் கிளிக் செய்யவும்.
+Undo the red-eye fixes ({0})	சிவப்புக் கண் திருத்தங்களைச் செயல்தவிர் ({0})
+Double-click to put it back to 0	0-க்குத் திரும்ப இருமுறை கிளிக் செய்யவும்
+Brightness	ஒளிர்வு
+Contrast	மாறுபாடு
+Warmth	வெதுவெதுப்பு
+Colour	வண்ணம்
+Undo all the fixes	அனைத்துத் திருத்தங்களையும் செயல்தவிர்
+Save a copy	ஒரு நகலைச் சேமி
+Save over the original…	மூலத்தின் மேல் சேமி…
+Windows can't write {0} photos; save a copy instead (it's saved as JPEG).	Windows-ஆல் {0} புகைப்படங்களை எழுத முடியாது; அதற்குப் பதிலாக ஒரு நகலைச் சேமியுங்கள் (அது JPEG ஆகச் சேமிக்கப்படும்).
+“Save a copy” makes {0} next to the photo. “Save over the original” asks first and keeps the untouched photo, so you can put it back later.	"ஒரு நகலைச் சேமி" புகைப்படத்துக்கு அருகில் {0}-ஐ உருவாக்கும். "மூலத்தின் மேல் சேமி" முதலில் கேட்டுவிட்டு, தொடப்படாத புகைப்படத்தை வைக்கும், எனவே பின்னர் திரும்ப வைக்கலாம்.
+Put the original back (saved over on {0})	மூலத்தைத் திரும்ப வை ({0} அன்று மேல் சேமிக்கப்பட்டது)
+Videos play here with Windows' own player. Stars, tags and albums work for videos too; fixes are for photos.	வீடியோக்கள் இங்கே Windows-இன் சொந்தப் பிளேயரில் இயங்கும். நட்சத்திரங்கள், குறிச்சொற்கள், ஆல்பங்கள் வீடியோக்களுக்கும் வேலை செய்யும்; திருத்தங்கள் புகைப்படங்களுக்கு மட்டும்.
+Back to the fixes	திருத்தங்களுக்குத் திரும்பு
+{0} item	{0} உருப்படி
+{0} items	{0} உருப்படிகள்
+{0} folder	{0} கோப்புறை
+{0} folders	{0} கோப்புறைகள்
+{0} group	{0} குழு
+{0} groups	{0} குழுக்கள்
+{0} copy	{0} நகல்
+{0} copies	{0} நகல்கள்
+{0} file	{0} கோப்பு
+{0} files	{0} கோப்புகள்
+{0} photo	{0} புகைப்படம்
+{0} photos	{0} புகைப்படங்கள்
+{0} video	{0} வீடியோ
+{0} videos	{0} வீடியோக்கள்
+{0} face	{0} முகம்
+{0} faces	{0} முகங்கள்
