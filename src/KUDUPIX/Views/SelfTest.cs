@@ -430,8 +430,11 @@ namespace Kudupix.Views
                 await Wait(() => map.TilesDrawn > 0, 20, "the map pictures");
                 await Task.Delay(500);
                 Pump();
-                var pin = map.Pins.FirstOrDefault(p => p.Items.Any(i => i.Name == "DSCN0010.jpg"));
-                Expect(pin != null, "a pin where DSCN0010.jpg was taken (pins: " + map.Pins.Count + ")");
+                // DSCN0010.jpg was renamed "Italy 2008.jpg" when the folders were watched.
+                var pin = map.Pins.FirstOrDefault(p => p.Items.Any(i => i.Name == "Italy 2008.jpg"));
+                Expect(pin != null, "a pin where the Italy photo was taken (pins: " + string.Join(" | ", map.Pins.Select(p => string.Join(", ", p.Items.Select(i => i.Name)))) + ")");
+                var placed = catalog.Library.All().Where(i => i.HasPlace).ToList();
+                Expect(map.Pins.Sum(p => p.Items.Count) == placed.Count, "every photo and video with a place has a pin: " + string.Join(", ", placed.Select(i => i.Name)));
                 Note($"{map.Pins.Count} pins at zoom {map.Zoom}, {map.TilesDrawn} map pictures drawn");
                 Expect(Directory.Exists(AppPaths.MapTiles) && Directory.EnumerateFiles(AppPaths.MapTiles, "*.png", SearchOption.AllDirectories).Any(), "map pictures kept on this PC");
                 var zoom = map.Zoom;
@@ -442,7 +445,7 @@ namespace Kudupix.Views
                 Screenshots.All("Map");
                 map.OpenPin(pin);
                 Pump();
-                Expect(main.Kind == ViewKind.Place && main.Grid.Items.Any(i => i.Name == "DSCN0010.jpg"), "the pin's photos in the grid");
+                Expect(main.Kind == ViewKind.Place && main.Grid.Items.Any(i => i.Name == "Italy 2008.jpg"), "the pin's photos in the grid");
                 Expect(main.Grid.Items.All(i => i.HasPlace), "only photos taken there");
                 Screenshots.All("Taken here");
                 main.Go(ViewKind.All);
