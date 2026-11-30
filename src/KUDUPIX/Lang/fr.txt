@@ -340,3 +340,30 @@ Back to the fixes	Retour aux retouches
 {0} videos	{0} vidéos
 {0} face	{0} visage
 {0} faces	{0} visages
+Map	Carte
+Back to the map	Retour à la carte
+Taken here	Prises ici
+Show all	Tout afficher
+Show every photo with a place	Afficher toutes les photos avec un lieu
+Closer	Plus près
+Further	Plus loin
+Map pictures from OpenStreetMap	Images de carte d'OpenStreetMap
+Show the map	Afficher la carte
+Not now	Pas maintenant
+Show the map?	Afficher la carte ?
+The map is made of map pictures that KUDUPIX fetches from OpenStreetMap, only while the map is open. Like any online map, OpenStreetMap can tell which part of the world is shown. Your photos and their details are never sent.	La carte est faite d'images que KUDUPIX va chercher sur OpenStreetMap, seulement pendant que la carte est ouverte. Comme toute carte en ligne, OpenStreetMap peut savoir quelle partie du monde est affichée. Vos photos et leurs détails ne sont jamais envoyés.
+The map pictures are kept on this PC for 30 days, so they aren't fetched again. You can turn the map off in Settings.	Les images de carte sont gardées sur ce PC pendant 30 jours, pour ne pas les rechercher. Vous pouvez désactiver la carte dans les Paramètres.
+No places yet	Pas encore de lieux
+None of the photos and videos here says where it was taken. Phones keep the place when the camera is allowed to use the location.	Aucune des photos et vidéos ici ne dit où elle a été prise. Les téléphones gardent le lieu quand l'appareil photo peut utiliser la position.
+photo or video with a place	photo ou vidéo avec un lieu
+photos and videos with a place	photos et vidéos avec un lieu
+photo or video	photo ou vidéo
+photos and videos	photos et vidéos
+Click to see them, or zoom in to spread them out.	Cliquez pour les voir, ou zoomez pour les séparer.
+{0}.part	{0}.part
+Show the map of where photos were taken, with map pictures from OpenStreetMap	Afficher la carte des lieux où les photos ont été prises, avec les images de carte d'OpenStreetMap
+Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.	Seulement pendant que la carte est ouverte. Vos photos et leurs détails ne sont jamais envoyés. La désactiver supprime les images de carte gardées sur ce PC.
+{0} photo or video with a place	{0} photo ou vidéo avec un lieu
+{0} photos and videos with a place	{0} photos et vidéos avec un lieu
+{0} photo or video	{0} photo ou vidéo
+{0} photos and videos	{0} photos et vidéos

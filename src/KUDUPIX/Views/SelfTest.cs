@@ -409,6 +409,45 @@ namespace Kudupix.Views
                 main.CloseViewer();
             });
 
+            await Step("Map: asked before going online", async () =>
+            {
+                // Map pictures made here, so the self-test never goes online.
+                var tile = TestTile();
+                MapView.TileSource = (z, x, y) => tile;
+                Expect(!Settings.MapOnline, "the map isn't online until asked");
+                main.Go(ViewKind.Map);
+                await Wait(() => main.MapPage.ActualWidth > 0, 10, "the map page");
+                Pump();
+                Expect(main.MapPage.Asking, "it asks before fetching map pictures");
+                Expect(main.MapPage.TilesDrawn == 0, "no map pictures before saying yes");
+            });
+
+            await Step("Map: where photos were taken", async () =>
+            {
+                var map = main.MapPage;
+                map.Allow();
+                Expect(!map.Asking && Settings.MapOnline, "yes is kept");
+                await Wait(() => map.TilesDrawn > 0, 20, "the map pictures");
+                await Task.Delay(500);
+                Pump();
+                var pin = map.Pins.FirstOrDefault(p => p.Items.Any(i => i.Name == "DSCN0010.jpg"));
+                Expect(pin != null, "a pin where DSCN0010.jpg was taken (pins: " + map.Pins.Count + ")");
+                Note($"{map.Pins.Count} pins at zoom {map.Zoom}, {map.TilesDrawn} map pictures drawn");
+                Expect(Directory.Exists(AppPaths.MapTiles) && Directory.EnumerateFiles(AppPaths.MapTiles, "*.png", SearchOption.AllDirectories).Any(), "map pictures kept on this PC");
+                var zoom = map.Zoom;
+                map.ZoomAt(zoom - 1, new Point(map.ActualWidth / 2, map.ActualHeight / 2));
+                Expect(map.Zoom == zoom - 1, "zooms out");
+                map.FitAll();
+                Expect(map.Zoom == zoom, "back around the photos");
+                Screenshots.All("Map");
+                map.OpenPin(pin);
+                Pump();
+                Expect(main.Kind == ViewKind.Place && main.Grid.Items.Any(i => i.Name == "DSCN0010.jpg"), "the pin's photos in the grid");
+                Expect(main.Grid.Items.All(i => i.HasPlace), "only photos taken there");
+                Screenshots.All("Taken here");
+                main.Go(ViewKind.All);
+            });
+
             await Step("Folders window", () =>
             {
                 var w = new SettingsWindow(main, true);
@@ -554,6 +593,31 @@ namespace Kudupix.Views
             {
                 if (Errors.Count == before) Errors.Add(name + ": " + ex.Message);
                 _log.AppendLine("FAIL  " + name + ": " + ex);
+            }
+        }
+
+        /// <summary>A plain map picture (pale land, a road grid) for the map steps.</summary>
+        private static byte[] TestTile()
+        {
+            var visual = new System.Windows.Media.DrawingVisual();
+            using (var dc = visual.RenderOpen())
+            {
+                dc.DrawRectangle(new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE8, 0xEE, 0xE0)), null, new Rect(0, 0, 256, 256));
+                var road = new System.Windows.Media.Pen(System.Windows.Media.Brushes.White, 3);
+                for (var i = 32; i < 256; i += 64)
+                {
+                    dc.DrawLine(road, new Point(i, 0), new Point(i, 256));
+                    dc.DrawLine(road, new Point(0, i), new Point(256, i));
+                }
+            }
+            var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap(256, 256, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+            bitmap.Render(visual);
+            var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
+            encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bitmap));
+            using (var ms = new MemoryStream())
+            {
+                encoder.Save(ms);
+                return ms.ToArray();
             }
         }
 

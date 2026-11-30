@@ -407,6 +407,102 @@ namespace Kudupix.Tests
             Check(!M("video"), "not a video");
         }
 
+        /// <summary>The map: places to map pixels and back, pins, the view that fits them, and the map pictures kept.</summary>
+        private static void TestPhotoMap()
+        {
+            // Places and map pixels: the middle of the world, the edges, and back again.
+            var mid = PhotoMap.ToPixels(0, 0, 2);
+            Near(512, mid.X, 0.001, "longitude 0 is in the middle");
+            Near(512, mid.Y, 0.001, "the equator is in the middle");
+            Near(0, PhotoMap.ToPixels(PhotoMap.MaxLatitude, -180, 3).Y, 0.01, "the top of the map");
+            Near(0, PhotoMap.ToPixels(89.9, -180, 3).Y, 0.01, "further north stays at the top");
+            var kochi = PhotoMap.ToPixels(9.9312, 76.2673, 12);
+            var back = PhotoMap.ToPlace(kochi.X, kochi.Y, 12);
+            Near(9.9312, back.Latitude, 0.000001, "back to the latitude");
+            Near(76.2673, back.Longitude, 0.000001, "back to the longitude");
+            // OpenStreetMap's own numbering (its wiki's formula, worked out apart): Kochi at zoom 12 is the map picture 2915, 1934.
+            Equal(2915, (int)Math.Floor(kochi.X / 256), "the map picture's column");
+            Equal(1934, (int)Math.Floor(kochi.Y / 256), "the map picture's row");
+            Equal("https://tile.openstreetmap.org/12/2915/1934.png", PhotoMap.TileUrl(12, 2915, 1934), "its address");
+
+            MediaItem At(string name, double? la, double? lo, int day) => new MediaItem
+            {
+                Path = Path.Combine(_root, "Map", name), Latitude = la, Longitude = lo, Taken = new DateTime(2026, 1, day, 12, 0, 0)
+            };
+            var items = new List<MediaItem>
+            {
+                At("fort1.jpg", 9.9658, 76.2421, 1),
+                At("fort2.jpg", 9.9660, 76.2425, 3),
+                At("munnar.jpg", 10.0889, 77.0595, 2),
+                At("paris.jpg", 48.8584, 2.2945, 4),
+                At("none.jpg", null, null, 5),
+            };
+
+            // Pins: close photos share one, far ones don't; at a close zoom the two in Fort Kochi still share.
+            var world = PhotoMap.Pins(items, 3);
+            Equal(2, world.Count, "Kerala and Paris at zoom 3");
+            Equal(3, world.Last().Items.Count, "the three in Kerala share a pin, drawn last");
+            Equal("fort2.jpg", world.Last().Items[0].Name, "newest first");
+            Equal(4, PhotoMap.Pins(items, 3).Sum(p => p.Items.Count), "the one without a place is left out");
+            var kerala = PhotoMap.Pins(items, 10);
+            Equal(3, kerala.Count, "Fort Kochi, Munnar and Paris apart at zoom 10");
+            Equal(2, kerala.Single(p => p.Items.Count == 2).Items.Count(i => i.Name.StartsWith("fort")), "the two in Fort Kochi together");
+            Equal(string.Join("|", kerala.Select(p => p.Key)), string.Join("|", PhotoMap.Pins(items, 10).Select(p => p.Key)), "the same pins each time");
+
+            // The pin's box holds its photos, and survives being written as text.
+            var fort = kerala.Single(p => p.Items.Count == 2);
+            var box = PlaceBox.Parse(fort.Box.ToString());
+            Check(box != null && box.Holds(items[0]) && box.Holds(items[1]) && !box.Holds(items[2]) && !box.Holds(items[4]), "the box holds the pin's photos only");
+            Check(PlaceBox.Parse("1,2,3") == null && PlaceBox.Parse("5,0,1,1") == null && PlaceBox.Parse("a,b,c,d") == null, "not a box");
+
+            // The view that fits them.
+            var fitKerala = PhotoMap.Fit(items.Take(3), 900, 600);
+            Check(fitKerala.Zoom >= 8 && fitKerala.Zoom <= 10, "Kerala fits at a close zoom, got " + fitKerala.Zoom);
+            foreach (var i in items.Take(3))
+            {
+                var p = PhotoMap.ToPixels(i.Latitude.Value, i.Longitude.Value, fitKerala.Zoom);
+                Check(Math.Abs(p.X - fitKerala.X) <= 400 && Math.Abs(p.Y - fitKerala.Y) <= 250, i.Name + " is in view");
+            }
+            var fitAll = PhotoMap.Fit(items, 900, 600);
+            Check(fitAll.Zoom < fitKerala.Zoom, "Paris too needs a wider view");
+            Equal(15, PhotoMap.Fit(items.Take(1), 900, 600).Zoom, "one photo: a street, not a house");
+            Equal(PhotoMap.MinZoom, PhotoMap.Fit(items.Skip(4), 900, 600).Zoom, "nothing with a place: the world");
+
+            // The view stays on the map.
+            var c = PhotoMap.Clamp(2, -5000, 99999, 900, 600);
+            Near(450, c.X, 0.001, "not past the left edge");
+            Near(1024 - 300, c.Y, 0.001, "not past the bottom");
+            Near(512, PhotoMap.Clamp(2, 10, 10, 2000, 2000).X, 0.001, "a world smaller than the view stays in the middle");
+
+            // Map pictures for a view: only real ones, the middle first.
+            var tiles = PhotoMap.TilesFor(2, 512, 512, 900, 600);
+            Check(tiles.All(t => PhotoMap.IsTile(2, t.X, t.Y)), "only map pictures that exist");
+            Check(tiles.Count == 16, "four columns and four rows (pixels 62-962 across, 212-812 down), got " + tiles.Count);
+            Check(tiles[0].X >= 1 && tiles[0].X <= 2 && tiles[0].Y >= 1 && tiles[0].Y <= 2, "the middle first");
+            Check(!PhotoMap.IsTile(2, 4, 0) && !PhotoMap.IsTile(2, -1, 0), "outside the world");
+
+            // Kept map pictures: fresh for 30 days, the old ones removed, then the oldest while too many.
+            var now = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
+            Check(PhotoMap.IsFresh(now.AddDays(-29), now) && !PhotoMap.IsFresh(now.AddDays(-31), now), "30 days");
+            Check(!PhotoMap.IsFresh(now.AddDays(2), now), "a date in the future isn't trusted");
+            var folder = Path.Combine(_root, "MapTiles");
+            string Tile(int x, int ageDays, int bytes)
+            {
+                var path = PhotoMap.TilePath(folder, 5, x, 7);
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllBytes(path, new byte[bytes]);
+                File.SetLastWriteTimeUtc(path, now.AddDays(-ageDays));
+                return path;
+            }
+            var old = Tile(1, 40, 100);
+            var older = Tile(2, 20, 100);
+            var newer = Tile(3, 1, 100);
+            Check(PhotoMap.TilePath(folder, 5, 3, 7).EndsWith(Path.Combine("5", "3", "7.png")), "kept by zoom, column and row");
+            Equal(100L, PhotoMap.Tidy(folder, 150, now), "what is kept");
+            Check(!File.Exists(old) && !File.Exists(older) && File.Exists(newer), "too old, then the oldest, removed");
+            Equal(0L, PhotoMap.Tidy(Path.Combine(_root, "no such folder"), 100, now), "no folder yet");
+        }
+
         /// <summary>Items are grouped by day and month.</summary>
         private static void TestTimeline()
         {

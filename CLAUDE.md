@@ -63,8 +63,13 @@ out\KUDUPIX\KUDUPIX.exe --self-test --samples tests\KUDUPIX.Tests\samples-cache 
   pixels (`Face.Clear`) are only named by hand, because small faces of different people look alike). `Views/PeopleWork.cs`
   looks for faces in the background (photos only, slower while the PC is used), regroups after changes and makes face
   crops; `Views/PeopleView.cs` is the People page. Face ids are "path|index" and follow moved photos.
-- The internet is only used for the update check and when the person clicks "Show the place on a map" (OpenStreetMap in
-  the browser). Never add anything that sends data about the user.
+- The internet is only used for the update check, when the person clicks "Show the place on a map" (OpenStreetMap in
+  the browser), and the Map page's map pictures (below). Never add anything that sends data about the user.
+- Map (1.4): `Core/PhotoMap.cs` (place to map pixels and back, `Pins`: photos in 60-pixel squares at each zoom, `Fit`,
+  `Clamp`, `TilesFor`, `PlaceBox` for a pin's photos in the grid (`ViewKind.Place`), `Tidy`: map pictures kept 30 days,
+  300 MB at most). `Views/MapView.cs`: asks once before going online (`Settings.MapOnline`, also in Settings, where
+  turning it off removes `MapTiles\`), OpenStreetMap's pictures only while the map is open, two at a time, a User-Agent
+  naming only the app, the credit shown; the self-test sets `MapView.TileSource` so it never goes online.
 
 - Other languages (1.2): the shared `Lang`/`LangUi` (kudu-common) put each window into the chosen language as it's shown.
   Texts are in `src/KUDUPIX/Lang/<code>.txt`, made and checked with kudu-common's `tools/lang.py`; texts put together

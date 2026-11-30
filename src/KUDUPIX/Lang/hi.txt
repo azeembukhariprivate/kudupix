@@ -340,3 +340,30 @@ Back to the fixes	सुधारों पर वापस
 {0} videos	{0} वीडियो
 {0} face	{0} चेहरा
 {0} faces	{0} चेहरे
+Map	नक्शा
+Back to the map	नक्शे पर वापस
+Taken here	यहाँ ली गईं
+Show all	सब दिखाएँ
+Show every photo with a place	जगह वाली हर फ़ोटो दिखाएँ
+Closer	पास
+Further	दूर
+Map pictures from OpenStreetMap	OpenStreetMap से नक्शे की तस्वीरें
+Show the map	नक्शा दिखाएँ
+Not now	अभी नहीं
+Show the map?	नक्शा दिखाएँ?
+The map is made of map pictures that KUDUPIX fetches from OpenStreetMap, only while the map is open. Like any online map, OpenStreetMap can tell which part of the world is shown. Your photos and their details are never sent.	नक्शा उन तस्वीरों से बनता है जो KUDUPIX सिर्फ़ नक्शा खुला रहने पर OpenStreetMap से लाता है। किसी भी ऑनलाइन नक्शे की तरह, OpenStreetMap जान सकता है कि दुनिया का कौन-सा हिस्सा दिखाया जा रहा है। आपकी फ़ोटो और उनकी जानकारी कभी नहीं भेजी जाती।
+The map pictures are kept on this PC for 30 days, so they aren't fetched again. You can turn the map off in Settings.	नक्शे की तस्वीरें इस पीसी पर 30 दिन रखी जाती हैं, ताकि उन्हें दोबारा न लाना पड़े। आप सेटिंग्स में नक्शा बंद कर सकते हैं।
+No places yet	अभी कोई जगह नहीं
+None of the photos and videos here says where it was taken. Phones keep the place when the camera is allowed to use the location.	यहाँ की कोई भी फ़ोटो या वीडियो नहीं बताती कि वह कहाँ ली गई थी। जब कैमरे को लोकेशन इस्तेमाल करने की अनुमति होती है, तो फ़ोन जगह रख लेते हैं।
+photo or video with a place	जगह वाली फ़ोटो या वीडियो
+photos and videos with a place	जगह वाली फ़ोटो और वीडियो
+photo or video	फ़ोटो या वीडियो
+photos and videos	फ़ोटो और वीडियो
+Click to see them, or zoom in to spread them out.	उन्हें देखने के लिए क्लिक करें, या उन्हें अलग-अलग देखने के लिए ज़ूम इन करें।
+{0}.part	{0}.part
+Show the map of where photos were taken, with map pictures from OpenStreetMap	फ़ोटो कहाँ ली गईं, इसका नक्शा दिखाएँ, OpenStreetMap की नक्शे की तस्वीरों के साथ
+Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.	सिर्फ़ नक्शा खुला रहने पर। आपकी फ़ोटो और उनकी जानकारी कभी नहीं भेजी जाती। बंद करने पर इस पीसी पर रखी नक्शे की तस्वीरें हटा दी जाती हैं।
+{0} photo or video with a place	जगह वाली {0} फ़ोटो या वीडियो
+{0} photos and videos with a place	जगह वाली {0} फ़ोटो और वीडियो
+{0} photo or video	{0} फ़ोटो या वीडियो
+{0} photos and videos	{0} फ़ोटो और वीडियो

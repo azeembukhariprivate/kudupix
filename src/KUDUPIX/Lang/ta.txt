@@ -340,3 +340,30 @@ Back to the fixes	திருத்தங்களுக்குத் தி�
 {0} videos	{0} வீடியோக்கள்
 {0} face	{0} முகம்
 {0} faces	{0} முகங்கள்
+Map	வரைபடம்
+Back to the map	வரைபடத்துக்குத் திரும்பு
+Taken here	இங்கே எடுத்தவை
+Show all	எல்லாம் காட்டு
+Show every photo with a place	இடம் தெரிந்த எல்லாப் புகைப்படங்களையும் காட்டு
+Closer	அருகில்
+Further	தொலைவில்
+Map pictures from OpenStreetMap	OpenStreetMap-இலிருந்து வரைபடப் படங்கள்
+Show the map	வரைபடத்தைக் காட்டு
+Not now	இப்போது வேண்டாம்
+Show the map?	வரைபடத்தைக் காட்டவா?
+The map is made of map pictures that KUDUPIX fetches from OpenStreetMap, only while the map is open. Like any online map, OpenStreetMap can tell which part of the world is shown. Your photos and their details are never sent.	வரைபடம் திறந்திருக்கும்போது மட்டும் KUDUPIX OpenStreetMap-இலிருந்து பெறும் வரைபடப் படங்களால் வரைபடம் உருவாகிறது. எந்த இணைய வரைபடத்தையும் போல, உலகின் எந்தப் பகுதி காட்டப்படுகிறது என்பதை OpenStreetMap அறிய முடியும். உங்கள் புகைப்படங்களும் அவற்றின் விவரங்களும் ஒருபோதும் அனுப்பப்படாது.
+The map pictures are kept on this PC for 30 days, so they aren't fetched again. You can turn the map off in Settings.	வரைபடப் படங்கள் மீண்டும் பெறப்படாமல் இருக்க இந்த கணினியில் 30 நாட்கள் வைக்கப்படும். அமைப்புகளில் வரைபடத்தை அணைக்கலாம்.
+No places yet	இன்னும் இடங்கள் இல்லை
+None of the photos and videos here says where it was taken. Phones keep the place when the camera is allowed to use the location.	இங்குள்ள எந்தப் புகைப்படமும் வீடியோவும் எங்கே எடுக்கப்பட்டது என்று சொல்லவில்லை. கேமரா இருப்பிடத்தைப் பயன்படுத்த அனுமதி இருக்கும்போது போன்கள் இடத்தை வைத்துக்கொள்ளும்.
+photo or video with a place	இடம் உள்ள புகைப்படம் அல்லது வீடியோ
+photos and videos with a place	இடம் உள்ள புகைப்படங்களும் வீடியோக்களும்
+photo or video	புகைப்படம் அல்லது வீடியோ
+photos and videos	புகைப்படங்களும் வீடியோக்களும்
+Click to see them, or zoom in to spread them out.	அவற்றைப் பார்க்கக் கிளிக் செய்யவும், அல்லது பிரித்துப் பார்க்க பெரிதாக்கவும்.
+{0}.part	{0}.part
+Show the map of where photos were taken, with map pictures from OpenStreetMap	புகைப்படங்கள் எடுக்கப்பட்ட இடங்களின் வரைபடத்தைக் காட்டு, OpenStreetMap வரைபடப் படங்களுடன்
+Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.	வரைபடம் திறந்திருக்கும்போது மட்டும். உங்கள் புகைப்படங்களும் அவற்றின் விவரங்களும் ஒருபோதும் அனுப்பப்படாது. அணைத்தால் இந்த கணினியில் வைத்த வரைபடப் படங்கள் நீக்கப்படும்.
+{0} photo or video with a place	இடம் உள்ள {0} புகைப்படம் அல்லது வீடியோ
+{0} photos and videos with a place	இடம் உள்ள {0} புகைப்படங்களும் வீடியோக்களும்
+{0} photo or video	{0} புகைப்படம் அல்லது வீடியோ
+{0} photos and videos	{0} புகைப்படங்களும் வீடியோக்களும்

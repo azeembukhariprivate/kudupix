@@ -19,7 +19,7 @@ using Kudupix.Core;
 namespace Kudupix.Views
 {
     /// <summary>What the grid shows.</summary>
-    public enum ViewKind { All, Videos, Starred, ByMonth, Duplicates, Album, Folder, Tag, People, Person }
+    public enum ViewKind { All, Videos, Starred, ByMonth, Duplicates, Album, Folder, Tag, People, Person, Map, Place }
 
     /// <summary>
     /// The main window: the library on the left (everything, videos, starred, by month, duplicates, albums, folders,
@@ -81,6 +81,8 @@ namespace Kudupix.Views
         private PeopleView _peopleView;
         /// <summary>The People button in the side list.</summary>
         private Button _personButton;
+        /// <summary>Back to the map, over the photos of a pin.</summary>
+        private Button _mapButton;
 
         /// <summary>What's shown: all, videos, starred, a month, a folder, an album or a person.</summary>
         public ViewKind Kind { get; private set; } = ViewKind.All;
@@ -99,6 +101,10 @@ namespace Kudupix.Views
         public PeopleWork People => _people;
         /// <summary>The People page (made the first time).</summary>
         public PeopleView PeoplePage => _peopleView ?? (_peopleView = new PeopleView(this));
+        /// <summary>The Map page (made the first time).</summary>
+        public MapView MapPage => _mapView ?? (_mapView = new MapView(this));
+        /// <summary>The Map page, once made.</summary>
+        private MapView _mapView;
 
         /// <summary>Makes the main window.</summary>
         public MainWindow(Catalog catalog)
@@ -319,6 +325,7 @@ namespace Kudupix.Views
             Item("IconVideo", "Videos", ViewKind.Videos, null, N(all.Count(i => i.IsVideo)));
             Item("IconStar", "Starred", ViewKind.Starred, null, N(all.Count(i => _catalog.Data.Stars(i.Path) > 0)));
             Item("IconCalendar", "By month", ViewKind.ByMonth, null, null);
+            Item("IconPin", "Map", ViewKind.Map, null, N(all.Count(i => i.HasPlace)));
             Item("IconCopy", "Duplicates", ViewKind.Duplicates, null, _duplicates?.GroupCount > 0 ? N(_duplicates.GroupCount) : null, 0, "warn");
 
             if (_people != null && _people.Problem == null)
@@ -398,6 +405,13 @@ namespace Kudupix.Views
                 _infoPanel.Visibility = Visibility.Collapsed;
                 _duplicates.Start();
             }
+            else if (kind == ViewKind.Map)
+            {
+                _middle.Content = MapPage;
+                _infoPanel.Visibility = Visibility.Collapsed;
+                MapPage.Fill();
+                UpdateCounts(null);
+            }
             else if (kind == ViewKind.People)
             {
                 _middle.Content = PeoplePage;
@@ -428,9 +442,11 @@ namespace Kudupix.Views
                 PeoplePage.ShowPerson(person);
             }));
             _personButton.Visibility = Visibility.Collapsed;
+            _mapButton = Ui.Small(Ui.Button("Back to the map", "IconPin", "SecondaryButton", (s, e) => Go(ViewKind.Map)));
+            _mapButton.Visibility = Visibility.Collapsed;
             _gridPage.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             _gridPage.RowDefinitions.Add(new RowDefinition());
-            var bar = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto, Ui.Auto, Ui.Auto);
+            var bar = Ui.Columns(Ui.Auto, Ui.Star(), Ui.Auto, Ui.Auto, Ui.Auto, Ui.Auto);
             bar.Margin = new Thickness(18, 12, 18, 2);
             _title.TextTrimming = TextTrimming.CharacterEllipsis;
             bar.Children.Add(_title.At(0, 0));
@@ -452,6 +468,7 @@ namespace Kudupix.Views
             addTo = Ui.Small(Ui.Button("Add to album", "IconAlbum", "SecondaryButton", (s, e) => AlbumMenu(addTo)));
             bar.Children.Add(addTo.Margin(8, 0, 0, 0).At(0, 2));
             bar.Children.Add(_personButton.Margin(8, 0, 0, 0).At(0, 4));
+            bar.Children.Add(_mapButton.Margin(8, 0, 0, 0).At(0, 5));
             bar.Children.Add(Ui.Small(Ui.Button("Fix", "IconEdit", "SecondaryButton", (s, e) =>
             {
                 var item = _grid.Current ?? _grid.SelectedInOrder.FirstOrDefault();
@@ -476,6 +493,10 @@ namespace Kudupix.Views
                     items = items.Where(i => set.Contains(i.Path));
                     break;
                 case ViewKind.Folder: items = items.Where(i => Library.Inside(i.Path, ViewKey)); break;
+                case ViewKind.Place:
+                    var box = PlaceBox.Parse(ViewKey);
+                    items = items.Where(i => box != null && box.Holds(i));
+                    break;
                 case ViewKind.Person:
                     var person = _catalog.People.Find(ViewKey);
                     var photos = person == null ? new HashSet<string>() : _people.PhotosOf(person);
@@ -501,6 +522,12 @@ namespace Kudupix.Views
         /// <summary>Shows the current view again (after a scan, a search or a change).</summary>
         public void Refresh()
         {
+            if (Kind == ViewKind.Map)
+            {
+                MapPage.Fill();
+                UpdateCounts(null);
+                return;
+            }
             if (Kind == ViewKind.Duplicates || Kind == ViewKind.People)
             {
                 UpdateCounts(null);
@@ -519,6 +546,7 @@ namespace Kudupix.Views
                 case ViewKind.Folder: _title.Text = Path.GetFileName(ViewKey?.TrimEnd('\\', '/')) ?? ViewKey; break;
                 case ViewKind.Tag: _title.Text = "Tagged “" + ViewKey + "”"; break;
                 case ViewKind.Person: _title.Text = _catalog.People.Find(ViewKey)?.Name ?? "Person"; break;
+                case ViewKind.Place: _title.Text = "Taken here"; break;
                 default: _title.Text = "All photos and videos"; break;
             }
             if (Search.Words(_search.Text).Count > 0) _title.Text = "Search results";
@@ -931,6 +959,7 @@ namespace Kudupix.Views
         {
             var person = Kind == ViewKind.Person ? _catalog.People.Find(ViewKey) : null;
             _personButton.Visibility = person == null ? Visibility.Collapsed : Visibility.Visible;
+            _mapButton.Visibility = Kind == ViewKind.Place ? Visibility.Visible : Visibility.Collapsed;
             if (person == null) return;
             var asks = _people.Groups.Ask.TryGetValue(person, out var list) ? list.Count : 0;
             _personButton.Content = Ui.Label("IconUser", asks > 0 ? $"Is this {person.Name}? ({asks:N0})" : "Faces and questions");

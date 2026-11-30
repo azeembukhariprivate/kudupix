@@ -340,3 +340,30 @@ Back to the fixes	Volver a los arreglos
 {0} videos	{0} vídeos
 {0} face	{0} cara
 {0} faces	{0} caras
+Map	Mapa
+Back to the map	Volver al mapa
+Taken here	Tomadas aquí
+Show all	Ver todo
+Show every photo with a place	Mostrar todas las fotos con lugar
+Closer	Más cerca
+Further	Más lejos
+Map pictures from OpenStreetMap	Imágenes del mapa de OpenStreetMap
+Show the map	Mostrar el mapa
+Not now	Ahora no
+Show the map?	¿Mostrar el mapa?
+The map is made of map pictures that KUDUPIX fetches from OpenStreetMap, only while the map is open. Like any online map, OpenStreetMap can tell which part of the world is shown. Your photos and their details are never sent.	El mapa se forma con imágenes que KUDUPIX trae de OpenStreetMap, solo mientras el mapa está abierto. Como cualquier mapa en internet, OpenStreetMap puede saber qué parte del mundo se muestra. Tus fotos y sus datos nunca se envían.
+The map pictures are kept on this PC for 30 days, so they aren't fetched again. You can turn the map off in Settings.	Las imágenes del mapa se guardan en este PC durante 30 días, para no traerlas otra vez. Puedes apagar el mapa en Ajustes.
+No places yet	Aún no hay lugares
+None of the photos and videos here says where it was taken. Phones keep the place when the camera is allowed to use the location.	Ninguna de las fotos y vídeos de aquí dice dónde se tomó. Los teléfonos guardan el lugar cuando la cámara puede usar la ubicación.
+photo or video with a place	foto o vídeo con lugar
+photos and videos with a place	fotos y vídeos con lugar
+photo or video	foto o vídeo
+photos and videos	fotos y vídeos
+Click to see them, or zoom in to spread them out.	Haz clic para verlas, o acércate para separarlas.
+{0}.part	{0}.part
+Show the map of where photos were taken, with map pictures from OpenStreetMap	Mostrar el mapa de dónde se tomaron las fotos, con imágenes del mapa de OpenStreetMap
+Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.	Solo mientras el mapa está abierto. Tus fotos y sus datos nunca se envían. Al apagarlo se borran las imágenes del mapa guardadas en este PC.
+{0} photo or video with a place	{0} foto o vídeo con lugar
+{0} photos and videos with a place	{0} fotos y vídeos con lugar
+{0} photo or video	{0} foto o vídeo
+{0} photos and videos	{0} fotos y vídeos

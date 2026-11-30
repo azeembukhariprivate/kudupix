@@ -45,6 +45,8 @@ namespace Kudupix.Core
         public static string Thumbs => Path.Combine(Root, "Thumbs");
         /// <summary>Untouched photos kept before saving over them.</summary>
         public static string Originals => Path.Combine(Root, "Originals");
+        /// <summary>Map pictures from OpenStreetMap, kept for a while so they aren't fetched again.</summary>
+        public static string MapTiles => Path.Combine(Root, "MapTiles");
         /// <summary>Files only needed for a moment.</summary>
         public static string Temp => Path.Combine(Root, "Temp");
 
@@ -117,6 +119,13 @@ namespace Kudupix.Core
         {
             get => GetEnum("Theme", ThemeMode.System);
             set => Set("Theme", value.ToString());
+        }
+
+        /// <summary>The map may fetch its pictures from OpenStreetMap (asked the first time the map is opened).</summary>
+        public static bool MapOnline
+        {
+            get => GetBool("MapOnline", false);
+            set => SetBool("MapOnline", value);
         }
 
         public static bool CheckForUpdates

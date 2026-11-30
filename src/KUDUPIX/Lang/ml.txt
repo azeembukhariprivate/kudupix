@@ -340,3 +340,30 @@ Back to the fixes	തിരുത്തലുകളിലേക്ക് മട�
 {0} videos	{0} വീഡിയോകൾ
 {0} face	{0} മുഖം
 {0} faces	{0} മുഖങ്ങൾ
+Map	മാപ്പ്
+Back to the map	മാപ്പിലേക്ക് തിരികെ
+Taken here	ഇവിടെ എടുത്തത്
+Show all	എല്ലാം കാണിക്കുക
+Show every photo with a place	സ്ഥലം അറിയാവുന്ന എല്ലാ ഫോട്ടോകളും കാണിക്കുക
+Closer	അടുത്ത്
+Further	അകലെ
+Map pictures from OpenStreetMap	OpenStreetMap-ൽ നിന്നുള്ള മാപ്പ് ചിത്രങ്ങൾ
+Show the map	മാപ്പ് കാണിക്കുക
+Not now	ഇപ്പോൾ വേണ്ട
+Show the map?	മാപ്പ് കാണിക്കണോ?
+The map is made of map pictures that KUDUPIX fetches from OpenStreetMap, only while the map is open. Like any online map, OpenStreetMap can tell which part of the world is shown. Your photos and their details are never sent.	മാപ്പ് തുറന്നിരിക്കുമ്പോൾ മാത്രം KUDUPIX OpenStreetMap-ൽ നിന്ന് എടുക്കുന്ന മാപ്പ് ചിത്രങ്ങൾ കൊണ്ടാണ് മാപ്പ് ഉണ്ടാക്കുന്നത്. ഏത് ഓൺലൈൻ മാപ്പിലെയും പോലെ, ലോകത്തിന്റെ ഏത് ഭാഗമാണ് കാണിക്കുന്നതെന്ന് OpenStreetMap-ന് അറിയാൻ കഴിയും. നിങ്ങളുടെ ഫോട്ടോകളും അവയുടെ വിവരങ്ങളും ഒരിക്കലും അയയ്ക്കില്ല.
+The map pictures are kept on this PC for 30 days, so they aren't fetched again. You can turn the map off in Settings.	മാപ്പ് ചിത്രങ്ങൾ 30 ദിവസം ഈ പിസിയിൽ സൂക്ഷിക്കും, അതിനാൽ അവ വീണ്ടും എടുക്കേണ്ടി വരില്ല. ക്രമീകരണങ്ങളിൽ മാപ്പ് ഓഫാക്കാം.
+No places yet	ഇതുവരെ സ്ഥലങ്ങളില്ല
+None of the photos and videos here says where it was taken. Phones keep the place when the camera is allowed to use the location.	ഇവിടെയുള്ള ഒരു ഫോട്ടോയും വീഡിയോയും എവിടെ വെച്ച് എടുത്തതാണെന്ന് പറയുന്നില്ല. ക്യാമറയ്ക്ക് ലൊക്കേഷൻ ഉപയോഗിക്കാൻ അനുവാദമുള്ളപ്പോൾ ഫോണുകൾ സ്ഥലം സൂക്ഷിക്കും.
+photo or video with a place	സ്ഥലമുള്ള ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ
+photos and videos with a place	സ്ഥലമുള്ള ഫോട്ടോകളും വീഡിയോകളും
+photo or video	ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ
+photos and videos	ഫോട്ടോകളും വീഡിയോകളും
+Click to see them, or zoom in to spread them out.	അവ കാണാൻ ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ അവയെ വേർതിരിച്ച് കാണാൻ സൂം ഇൻ ചെയ്യുക.
+{0}.part	{0}.part
+Show the map of where photos were taken, with map pictures from OpenStreetMap	ഫോട്ടോകൾ എടുത്ത സ്ഥലങ്ങളുടെ മാപ്പ് കാണിക്കുക, OpenStreetMap-ൽ നിന്നുള്ള മാപ്പ് ചിത്രങ്ങളോടെ
+Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.	മാപ്പ് തുറന്നിരിക്കുമ്പോൾ മാത്രം. നിങ്ങളുടെ ഫോട്ടോകളും അവയുടെ വിവരങ്ങളും ഒരിക്കലും അയയ്ക്കില്ല. ഓഫാക്കിയാൽ ഈ പിസിയിൽ സൂക്ഷിച്ച മാപ്പ് ചിത്രങ്ങൾ നീക്കം ചെയ്യും.
+{0} photo or video with a place	സ്ഥലമുള്ള {0} ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ
+{0} photos and videos with a place	സ്ഥലമുള്ള {0} ഫോട്ടോകളും വീഡിയോകളും
+{0} photo or video	{0} ഫോട്ടോ അല്ലെങ്കിൽ വീഡിയോ
+{0} photos and videos	{0} ഫോട്ടോകളും വീഡിയോകളും

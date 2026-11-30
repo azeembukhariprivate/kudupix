@@ -340,3 +340,30 @@ Back to the fixes	العودة إلى التعديلات
 {0} videos	{0} مقاطع فيديو
 {0} face	{0} وجه
 {0} faces	{0} وجوه
+Map	الخريطة
+Back to the map	العودة إلى الخريطة
+Taken here	التُقطت هنا
+Show all	عرض الكل
+Show every photo with a place	عرض كل صورة لها مكان
+Closer	أقرب
+Further	أبعد
+Map pictures from OpenStreetMap	صور الخريطة من OpenStreetMap
+Show the map	عرض الخريطة
+Not now	ليس الآن
+Show the map?	عرض الخريطة؟
+The map is made of map pictures that KUDUPIX fetches from OpenStreetMap, only while the map is open. Like any online map, OpenStreetMap can tell which part of the world is shown. Your photos and their details are never sent.	تتكوّن الخريطة من صور يجلبها KUDUPIX من OpenStreetMap، فقط أثناء فتح الخريطة. ومثل أي خريطة على الإنترنت، يمكن لـ OpenStreetMap معرفة أي جزء من العالم معروض. لا تُرسل صورك وتفاصيلها أبدًا.
+The map pictures are kept on this PC for 30 days, so they aren't fetched again. You can turn the map off in Settings.	تُحفظ صور الخريطة على هذا الكمبيوتر 30 يومًا حتى لا تُجلب مرة أخرى. يمكنك إيقاف الخريطة من الإعدادات.
+No places yet	لا أماكن بعد
+None of the photos and videos here says where it was taken. Phones keep the place when the camera is allowed to use the location.	لا تذكر أي صورة أو فيديو هنا مكان التقاطه. تحفظ الهواتف المكان عندما يُسمح للكاميرا باستخدام الموقع.
+photo or video with a place	صورة أو فيديو له مكان
+photos and videos with a place	صور وفيديوهات لها مكان
+photo or video	صورة أو فيديو
+photos and videos	صور وفيديوهات
+Click to see them, or zoom in to spread them out.	انقر لرؤيتها، أو كبّر لتفريقها.
+{0}.part	{0}.part
+Show the map of where photos were taken, with map pictures from OpenStreetMap	عرض خريطة الأماكن التي التُقطت فيها الصور، بصور خريطة من OpenStreetMap
+Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.	فقط أثناء فتح الخريطة. لا تُرسل صورك وتفاصيلها أبدًا. إيقافها يحذف صور الخريطة المحفوظة على هذا الكمبيوتر.
+{0} photo or video with a place	{0} صورة أو فيديو له مكان
+{0} photos and videos with a place	{0} صور وفيديوهات لها مكان
+{0} photo or video	{0} صورة أو فيديو
+{0} photos and videos	{0} صور وفيديوهات

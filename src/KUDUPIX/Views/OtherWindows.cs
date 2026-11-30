@@ -91,6 +91,17 @@ namespace Kudupix.Views
                 row2.Children.Add(open.Margin(12, 0, 0, 0).At(0, 1));
                 root.Children.Add(row2.Margin(0, 6, 0, 0));
 
+                root.Children.Add(Ui.Heading("Map", 14).Margin(0, 18, 0, 4));
+                var map = new CheckBox { Content = "Show the map of where photos were taken, with map pictures from OpenStreetMap", IsChecked = Settings.MapOnline };
+                map.Click += (s, e) =>
+                {
+                    Settings.MapOnline = map.IsChecked == true;
+                    if (!Settings.MapOnline) MapView.Forget();
+                    if (Owner is MainWindow main && main.Kind == ViewKind.Map) main.Refresh();
+                };
+                root.Children.Add(map);
+                root.Children.Add(Ui.Subtle("Only while the map is open. Your photos and their details are never sent. Turning it off removes the map pictures kept on this PC.", 12).Margin(27, 0, 0, 0));
+
                 root.Children.Add(Ui.Heading("Updates", 14).Margin(0, 18, 0, 4));
                 var updates = new CheckBox { Content = "Check for a new KUDUPIX version when it starts", IsChecked = Settings.CheckForUpdates };
                 updates.Click += (s, e) => Settings.CheckForUpdates = updates.IsChecked == true;
