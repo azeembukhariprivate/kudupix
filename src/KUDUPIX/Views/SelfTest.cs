@@ -505,7 +505,22 @@ namespace Kudupix.Views
                 ShowAndClose(w);
                 return Task.CompletedTask;
             });
-            await Step("Settings window", () => { ShowAndClose(new SettingsWindow(main)); return Task.CompletedTask; });
+            await Step("Settings window", () =>
+            {
+                var w = new SettingsWindow(main);
+                OffScreen(w);
+                w.Show();
+                Pump();
+                Expect(w.ActualHeight <= SystemParameters.WorkArea.Height, "it fits on the screen, " + w.ActualHeight + " of " + SystemParameters.WorkArea.Height);
+                Note($"Settings: {w.Sections.ExtentHeight:0} high, {w.Sections.ViewportHeight:0} shown");
+                // Every section can be reached: scrolled to the end, the last one is shown.
+                w.Sections.ScrollToEnd();
+                Pump();
+                Expect(w.Sections.VerticalOffset + w.Sections.ViewportHeight >= w.Sections.ExtentHeight - 1, "scrolls to the last section");
+                Screenshots.One(w, w.Title);
+                w.Close();
+                return Task.CompletedTask;
+            });
             await Step("About window", () => { ShowAndClose(About.Build(main)); return Task.CompletedTask; });
             foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات"), ("ta", "அமைப்புகள்") })
                 await Step("In another language: " + code, () =>

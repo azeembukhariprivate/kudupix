@@ -36,7 +36,9 @@ namespace Kudupix.Views
             Dialogs.Prepare(this, "Settings · KUDUPIX", owner);
             _list = Roots.Clean(Settings.Folders);
 
-            var root = new StackPanel { Margin = new Thickness(26, 22, 26, 22) };
+            // Never taller than the screen: the sections scroll, About and Close stay at the bottom.
+            MaxHeight = SystemParameters.WorkArea.Height - 24;
+            var root = new StackPanel { Margin = new Thickness(26, 22, 26, 4) };
             root.Children.Add(Ui.Heading(foldersFirst ? "Folders" : "Settings", 20).Margin(0, 0, 0, 14));
 
             root.Children.Add(Ui.Heading("Folders KUDUPIX looks in", 14).Margin(0, 0, 0, 4));
@@ -109,16 +111,29 @@ namespace Kudupix.Views
                 root.Children.Add(Ui.Subtle("Only asks GitHub for the latest version number. Nothing is downloaded without asking.", 12).Margin(27, 0, 0, 0));
             }
 
-            root.Children.Add(Ui.Divider().Margin(0, 18, 0, 0));
+            var foot = new StackPanel { Margin = new Thickness(26, 0, 26, 22) };
+            foot.Children.Add(Ui.Divider().Margin(0, 14, 0, 0));
             var bottom = Ui.Columns(Ui.Star(), Ui.Auto);
             bottom.Children.Add(Ui.Link("About KUDUPIX", (s, e) => About.Show(this)).At(0, 0));
             var close = Ui.Button("Close", null, "PrimaryButton");
             close.IsCancel = true;
             close.Click += (s, e) => Close();
             bottom.Children.Add(close.At(0, 1));
-            root.Children.Add(bottom.Margin(0, 14, 0, 0));
-            Content = root;
+            foot.Children.Add(bottom.Margin(0, 14, 0, 0));
+            _scroll = new ScrollViewer { Content = root, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+            var page = new Grid();
+            page.RowDefinitions.Add(new RowDefinition());
+            page.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            page.Children.Add(_scroll.At(0));
+            page.Children.Add(foot.At(1));
+            Content = page;
         }
+
+        /// <summary>The sections, scrolling when the window can't show them all.</summary>
+        private ScrollViewer _scroll;
+
+        /// <summary>The sections' scroller (for the self-test).</summary>
+        public ScrollViewer Sections => _scroll;
 
         /// <summary>The chosen folders (for the self-test).</summary>
         public IReadOnlyList<string> Folders => _list;
