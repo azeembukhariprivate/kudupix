@@ -331,6 +331,24 @@ namespace Kudupix.Views
                 await Wait(() => catalog.Library.Find(added) == null, 30, "a deleted photo to go");
             });
 
+            await Step("Folders changed while they're being looked through", async () =>
+            {
+                var count = catalog.Library.Count;
+                var inVideos = catalog.Library.All().Count(i => Library.Inside(i.Path, videos));
+                var done = catalog.ScansDone;
+                // As right after installing: the usual folders are still being looked through when others are chosen.
+                catalog.Scan();
+                Settings.Folders = new List<string> { videos };
+                catalog.FoldersChanged();
+                await Wait(() => catalog.ScansDone >= done + 2 && !catalog.Scanning, 60, "the new folders to be looked through");
+                Expect(inVideos > 0 && catalog.Library.Count == inVideos && catalog.Library.All().All(i => Library.Inside(i.Path, videos)),
+                    "only the chosen folder's photos and videos, got " + catalog.Library.Count);
+                Settings.Folders = new List<string> { pictures, videos };
+                catalog.FoldersChanged();
+                await Wait(() => catalog.Library.Count == count && !catalog.Scanning, 60, "the first folders to be back");
+                Expect(catalog.Data.Stars(Path.Combine(pictures, "Holiday", "Italy 2008.jpg")) == 4, "stars kept while a folder was off the list");
+            });
+
             await Step("People: faces found on this PC", async () =>
             {
                 Expect(main.People.Problem == null, "People works: " + main.People.Problem);

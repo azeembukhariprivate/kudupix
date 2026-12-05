@@ -35,6 +35,8 @@ namespace Kudupix.Views
         private bool _facesDirty;
         /// <summary>Scan again once this scan ends (something changed meanwhile).</summary>
         private bool _scanAgain;
+        /// <summary>The folder list changed: look through the new folders even when the scan going on was stopped for it.</summary>
+        private bool _newFolders;
 
         /// <summary>Every photo and video.</summary>
         public Library Library { get; }
@@ -121,6 +123,7 @@ namespace Kudupix.Views
             }
             Scanning = true;
             _scanAgain = false;
+            _newFolders = false;
             var cancel = new CancellationTokenSource();
             _scanCancel = cancel;
             var folders = Folders;
@@ -164,7 +167,7 @@ namespace Kudupix.Views
             }
             Watch();
             Status?.Invoke(StatusText());
-            if (_scanAgain && !result.Cancelled) Scan();
+            if (_scanAgain && (!result.Cancelled || _newFolders)) Scan();
         }
 
         /// <summary>A line about the library for the status bar.</summary>
@@ -177,8 +180,10 @@ namespace Kudupix.Views
         /// <summary>The folder list changed: watch the new ones and look through them.</summary>
         public void FoldersChanged()
         {
-            _scanCancel?.Cancel();
+            // A scan of the old folders is stopped; the new ones are looked through as soon as it has.
+            _newFolders = true;
             _scanAgain = true;
+            _scanCancel?.Cancel();
             Scan();
         }
 
@@ -321,6 +326,8 @@ namespace Kudupix.Views
         /// <summary>Stops watching and scanning, and saves.</summary>
         public void Dispose()
         {
+            _scanAgain = false;
+            _newFolders = false;
             _scanCancel?.Cancel();
             foreach (var w in _watchers) w.Dispose();
             _watchers.Clear();
