@@ -608,10 +608,15 @@
                                 </ControlTemplate>
                             </ToggleButton.Template>
                         </ToggleButton>
-                        <ContentPresenter IsHitTestVisible="False" Margin="12,6,36,6" VerticalAlignment="Center"
+                        <ContentPresenter x:Name="Presenter" IsHitTestVisible="False" Margin="12,6,36,6" VerticalAlignment="Center"
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                           TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        <!-- Where a name is typed, in boxes that take one (the People page's "Who is this?") -->
+                        <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="8,2,32,2" Padding="2,0"
+                                 VerticalAlignment="Center" Background="Transparent" BorderThickness="0" Cursor="IBeam"
+                                 Foreground="{TemplateBinding Foreground}"
+                                 IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"/>
                         <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True"
                                Focusable="False" PopupAnimation="Fade">
                             <Border Background="{DynamicResource SurfaceBg}" BorderBrush="{DynamicResource BorderBrush}"
@@ -627,6 +632,10 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                        <Trigger Property="IsEditable" Value="True">
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Presenter" Property="Visibility" Value="Hidden"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

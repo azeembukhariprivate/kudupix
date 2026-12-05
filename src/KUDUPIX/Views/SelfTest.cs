@@ -396,8 +396,17 @@ namespace Kudupix.Views
                 var group = main.People.Groups.Unnamed.First(g => g.Count == 3);
                 main.PeoplePage.ShowGroup(group);
                 Pump();
+                // The name is typed into the box (it isn't only a list to choose from).
+                var nameBox = FindChild<System.Windows.Controls.ComboBox>(main, c => System.Windows.Automation.AutomationProperties.GetName(c) == "Name");
+                Expect(nameBox != null, "the name box");
+                var typing = nameBox.Template.FindName("PART_EditableTextBox", nameBox) as System.Windows.Controls.TextBox;
+                Expect(typing != null && typing.Visibility == Visibility.Visible && !typing.IsReadOnly, "a place to type the name");
+                typing.Focus();
+                typing.SelectedText = "Lena";
+                Pump();
+                Expect(nameBox.Text == "Lena", "the name typed, got " + nameBox.Text);
                 Screenshots.All("Who is this");
-                var lena = main.PeoplePage.NameGroup("Lena");
+                var lena = main.PeoplePage.NameGroup(nameBox.Text);
                 Expect(lena != null && lena.Faces.Count == 3, "named");
                 await Wait(() => main.People.Groups.PersonOf.Values.Count(p => p == lena) == 3, 20, "her faces");
                 // A new photo of her joins her by itself.
