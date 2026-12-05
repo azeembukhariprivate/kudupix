@@ -165,6 +165,20 @@ namespace Kudupix.Core
             lock (_sync) _items.Remove(path);
         }
 
+        /// <summary>
+        /// Takes out every item that isn't in one of these folders (a folder taken off the list), so nothing reads those
+        /// files any more. Returns how many went. Their stars and tags stay, in case the folder is chosen again.
+        /// </summary>
+        public int KeepInside(IList<string> roots)
+        {
+            lock (_sync)
+            {
+                var outside = _items.Keys.Where(p => !roots.Any(r => Inside(p, r))).ToList();
+                foreach (var p in outside) _items.Remove(p);
+                return outside.Count;
+            }
+        }
+
         /// <summary>Adds or replaces one item (after a file was saved, for example).</summary>
         public void Put(MediaItem item)
         {

@@ -340,6 +340,7 @@ namespace Kudupix.Views
                 catalog.Scan();
                 Settings.Folders = new List<string> { videos };
                 catalog.FoldersChanged();
+                Expect(!catalog.Library.All().Any(i => Library.Inside(i.Path, pictures)), "the folder taken off the list is gone at once");
                 await Wait(() => catalog.ScansDone >= done + 2 && !catalog.Scanning, 60, "the new folders to be looked through");
                 Expect(inVideos > 0 && catalog.Library.Count == inVideos && catalog.Library.All().All(i => Library.Inside(i.Path, videos)),
                     "only the chosen folder's photos and videos, got " + catalog.Library.Count);

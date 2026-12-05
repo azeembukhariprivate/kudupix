@@ -301,6 +301,14 @@ namespace Kudupix.Tests
             r = again.Scan(new[] { photos }, own);
             Check(again.All().All(i => !i.IsVideo), "videos folder no longer looked in");
 
+            // Items from folders no longer chosen go at once (kept from last time, before any scan).
+            again.Scan(new[] { photos, videos }, own);
+            var before = again.Count;
+            var dropped = again.KeepInside(new[] { videos });
+            Check(dropped > 0 && again.Count == before - dropped && again.Count > 0 && again.All().All(i => Library.Inside(i.Path, videos)),
+                "only the chosen folder's items are kept");
+            Equal(0, again.KeepInside(new[] { videos }), "nothing more to take out");
+
             // A damaged library file: a fresh start, no crash.
             File.WriteAllText(lib.FilePath, "damaged");
             Check(!new Library(lib.FilePath).Load(), "damaged file isn't loaded");

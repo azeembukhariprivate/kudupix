@@ -76,6 +76,8 @@ namespace Kudupix.Views
             Data = new UserData(AppPaths.UserDataFile);
             Originals = new Originals(AppPaths.Originals);
             Library.Load();
+            // Photos from folders taken off the list since the library was last saved aren't shown or read again.
+            if (Settings.FoldersChosen && Library.KeepInside(Folders) > 0) _libraryDirty = true;
             Data.Load();
             Faces = new FaceStore(AppPaths.FacesFile);
             People = new PeopleData(AppPaths.PeopleFile);
@@ -151,6 +153,8 @@ namespace Kudupix.Views
             ScansDone++;
             LastScan = result;
             if (_scanCancel == cancel) _scanCancel = null;
+            // A stopped scan keeps what it found, which may be in folders taken off the list meanwhile.
+            if (result.Cancelled && Library.KeepInside(Folders) > 0) result.Removed++;
             foreach (var (from, to) in result.Moved)
             {
                 Data.Move(from, to);
@@ -180,6 +184,14 @@ namespace Kudupix.Views
         /// <summary>The folder list changed: watch the new ones and look through them.</summary>
         public void FoldersChanged()
         {
+            // Photos in folders taken off the list go at once, so nothing reads them (or downloads them from OneDrive).
+            if (Library.KeepInside(Folders) > 0)
+            {
+                _libraryDirty = true;
+                _saveTimer.Stop();
+                _saveTimer.Start();
+                Changed?.Invoke();
+            }
             // A scan of the old folders is stopped; the new ones are looked through as soon as it has.
             _newFolders = true;
             _scanAgain = true;
