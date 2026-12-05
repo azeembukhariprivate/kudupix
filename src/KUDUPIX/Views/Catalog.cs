@@ -153,8 +153,8 @@ namespace Kudupix.Views
             ScansDone++;
             LastScan = result;
             if (_scanCancel == cancel) _scanCancel = null;
-            // A stopped scan keeps what it found, which may be in folders taken off the list meanwhile.
-            if (result.Cancelled && Library.KeepInside(Folders) > 0) result.Removed++;
+            // The folders may have changed while it looked (a stopped scan also keeps what it found): only theirs stay.
+            if (Library.KeepInside(Folders) > 0) result.Removed++;
             foreach (var (from, to) in result.Moved)
             {
                 Data.Move(from, to);
