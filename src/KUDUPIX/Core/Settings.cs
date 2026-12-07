@@ -1,9 +1,9 @@
-// Where KUDUPIX keeps its files (%LocalAppData%\KUDUPIX), and its settings, kept in the registry for the current user.
+// Where KUDUPIX keeps its files (%LocalAppData%\KUDUPIX), and its settings, kept in the registry for the current user
+// (both next to the app when portable, Core/Portable.cs).
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Microsoft.Win32;
 
 namespace Kudupix.Core
 {
@@ -20,11 +20,7 @@ namespace Kudupix.Core
         {
             get
             {
-                if (_root == null)
-                {
-                    var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                    _root = Path.Combine(string.IsNullOrEmpty(local) ? Path.GetTempPath() : local, "KUDUPIX");
-                }
+                if (_root == null) _root = Portable.Folder; // "Data" next to the app when portable
                 return _root;
             }
             set => _root = value;
@@ -72,15 +68,7 @@ namespace Kudupix.Core
         private static string Get(string name, string fallback)
         {
             if (InMemory != null) return InMemory.TryGetValue(name, out var v) ? v : fallback;
-            try
-            {
-                using (var key = Registry.CurrentUser.OpenSubKey(KeyPath))
-                    return key?.GetValue(name) as string ?? fallback;
-            }
-            catch
-            {
-                return fallback;
-            }
+            return SettingsStore.Get(KeyPath, name) ?? fallback; // the registry, or next to a portable copy
         }
 
         /// <summary>Keeps a setting (quietly does nothing when the registry can't be written).</summary>
@@ -91,15 +79,7 @@ namespace Kudupix.Core
                 InMemory[name] = value ?? string.Empty;
                 return;
             }
-            try
-            {
-                using (var key = Registry.CurrentUser.CreateSubKey(KeyPath))
-                    key?.SetValue(name, value ?? string.Empty);
-            }
-            catch
-            {
-                // Settings are best-effort.
-            }
+            SettingsStore.Set(KeyPath, name, value);
         }
 
         /// <summary>A yes/no setting (kept as "1" or "0").</summary>

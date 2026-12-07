@@ -38,7 +38,7 @@
 **[Download the installer](https://github.com/azeembukhariprivate/kudupix/releases/latest/download/KUDUPIX-setup.exe)** (`KUDUPIX-setup.exe`, always the latest version), or get any of these from the [Releases page](https://github.com/azeembukhariprivate/kudupix/releases/latest):
 
 - `KUDUPIX-x.y.z-setup.exe` installs KUDUPIX for your Windows account (no administrator rights needed to install).
-- `KUDUPIX-x.y.z-portable.zip` runs without installing: unzip it anywhere and open `KUDUPIX.exe`.
+- `KUDUPIX-x.y.z-portable.zip` runs without installing: unzip it anywhere (a USB stick, say) and open `KUDUPIX.exe`. It keeps its settings and everything it saves in a `Data` folder next to it, so nothing is left on the PC. The first time, it brings along the settings and files KUDUPIX already has on that PC. (Delete `KUDUPIX.portable` to have it use Windows' usual places instead.)
 
 Requires 64-bit Windows 10 or 11.
 

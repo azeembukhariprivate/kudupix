@@ -29,8 +29,11 @@ Part of the KUDU family of free, open-source (MIT) Windows apps by Azeem Bukhari
 - `KUDUPIX.exe --self-test --samples <samples-cache>` drives the real app on Windows with its own data folder and
   settings (GitHub Actions runs it after the tests, keeping screenshots as a build download). Add a self-test step for
   new screens and features.
-- Settings live in `HKEY_CURRENT_USER\Software\KUDUPIX`. The Inno Setup installer (`installer/KUDUPIX.iss`) installs per
-  user, without administrator rights.
+- Settings live in `HKEY_CURRENT_USER\Software\KUDUPIX`; a portable copy (1.6: `KUDUPIX.portable` next to the exe, put
+  in the portable zip by the workflow) keeps them in `Data\settings.txt` and its files in `Data\` (shared
+  `Core/Portable.cs`: `SettingsStore`, `Portable.Place`; its first start brings this PC's settings and files, leaving
+  out `AppInfo.PortableLeaveOut`: the small pictures and map pictures, which are made again). The Inno Setup installer
+  (`installer/KUDUPIX.iss`) installs per user, without administrator rights.
 
 ```
 dotnet run --project tests/KUDUPIX.Tests -c Release

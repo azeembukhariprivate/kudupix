@@ -551,6 +551,29 @@ namespace Kudupix.Views
                 w.Close();
                 return Task.CompletedTask;
             });
+            await Step("Portable mode: settings kept next to the app, and brought from this PC by a new portable copy", () =>
+            {
+                // (The self-test's own settings are kept in memory, so this uses a key of its own.)
+                var key = @"Software\" + AppInfo.Name + @"\SelfTestPortable";
+                SettingsStore.Set(key, "Theme", "Dark");
+                try
+                {
+                    var copy = Path.Combine(_temp, "Portable copy");
+                    Portable.BringIn(Path.Combine(_temp, "no files"), copy, key);
+                    var brought = File.Exists(Path.Combine(copy, "settings.txt")) ? File.ReadAllText(Path.Combine(copy, "settings.txt")) : string.Empty;
+                    Expect(brought.Contains(key + "\tTheme\tDark"), "the settings came along: " + brought.Replace("\n", " | "));
+                    Portable.UseForTests(Path.Combine(_temp, "Portable data"));
+                    try
+                    {
+                        SettingsStore.Set(key, "Theme", "Light");
+                        Expect(SettingsStore.Get(key, "Theme") == "Light" && File.ReadAllText(Portable.SettingsFile).Contains("\tTheme\tLight"), "kept in the Data folder");
+                    }
+                    finally { Portable.UseForTests(null); }
+                    Expect(SettingsStore.Get(key, "Theme") == "Dark", "the registry's own setting untouched");
+                }
+                finally { SettingsStore.DeleteKey(key); }
+                return Task.CompletedTask;
+            });
             await Step("About window", () => { ShowAndClose(About.Build(main)); return Task.CompletedTask; });
             foreach (var (code, heading) in new[] { ("ml", "ക്രമീകരണങ്ങൾ"), ("hi", "सेटिंग्स"), ("ar", "الإعدادات"), ("ta", "அமைப்புகள்") })
                 await Step("In another language: " + code, () =>
