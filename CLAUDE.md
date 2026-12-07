@@ -71,6 +71,17 @@ out\KUDUPIX\KUDUPIX.exe --self-test --samples tests\KUDUPIX.Tests\samples-cache 
   turning it off removes `MapTiles\`), OpenStreetMap's pictures only while the map is open, two at a time, a User-Agent
   naming only the app, the credit shown; the self-test sets `MapView.TileSource` so it never goes online.
 
+- Command line for scripts (1.5): `Core/Commands.cs` (`--list` with `--csv`; `--export --to` with `--size`, `--quality`,
+  `--keep-place`; `--albums`, `--tags`, `--people`; which ones: `--album`, `--tag`, `--person` (named faces and those
+  `FaceGroups.Work` is sure of), `--stars`, `--search` (`Search.Matches`), `--after`/`--before`, `--photos`/`--videos`,
+  `--folder`). `Load` reads library.bin, userdata.json (and people.json, faces.bin when needed) and brings the library up
+  to date with the folders in memory only (`Library.Scan`, moved files followed): nothing KUDUPIX keeps is written.
+  Copies are made by `ExportWindow.SaveCopy` (shared with the Export window) through `Commands.SaveCopy`, set by
+  `Program.Main`; the tests use a stand-in and `FoldersOverride`. Exit 0 some fit/all saved, 1 none/some not, 2 wrong
+  command line, 3 couldn't. Built on the shared `ScriptArgs`/`ScriptOutput` (kudu-common's `Core/Scripting.cs`);
+  `Program.Main` runs it first (no window, not stopped by an open KUDUPIX). `cli/` is kudu-common's console helper, built
+  in the workflow as `KUDUPIX.com` and tried from PowerShell and a batch file. Output stays in English.
+
 - Other languages (1.2): the shared `Lang`/`LangUi` (kudu-common) put each window into the chosen language as it's shown.
   Texts are in `src/KUDUPIX/Lang/<code>.txt`, made and checked with kudu-common's `tools/lang.py`; texts put together
   from pieces call `Lang.T` on each piece. When adding or changing a text, add it to every language file

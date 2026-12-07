@@ -28,6 +28,7 @@
 - **Duplicates**: finds copies of the same photo or video, including photos saved smaller or sent through messaging apps. The best copy of each is ticked to keep (you can change it); the others go to the Recycle Bin, so they can be brought back.
 - **Export**: copies to share, made smaller if you like, with your fixes, and without where the photos were taken (you choose). Videos are copied as they are.
 - **Slideshow and printing**: full-screen slideshows that fade from one photo to the next (F5), and printing a photo per page.
+- **For scripts**: `kudupix --list` and `kudupix --export` find photos by stars, tags, albums, people or dates and save copies of them from a batch file or PowerShell, without opening a window (see below).
 - **In your language**: English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUPIX starts in the same language as Windows when it has it; choose another in Settings.
 - **Never changes your files** unless you ask: everything KUDUPIX adds is kept in its own folder.
 - Light and dark themes, following Windows.
@@ -54,6 +55,30 @@ Requires 64-bit Windows 10 or 11.
 | Ctrl+F | Search |
 | F5 | Slideshow |
 | Esc | Back to the photos |
+
+## Command line, for scripts
+
+`KUDUPIX.com`, next to `KUDUPIX.exe`, runs commands without opening a window, prints what it finds and ends with an exit
+code, so it works in batch files, PowerShell scripts and scheduled tasks. In a console, typing `kudupix` in its folder
+finds it first (installed: `"%LOCALAPPDATA%\Programs\KUDUPIX\kudupix"`). It looks through the folders KUDUPIX shows
+and uses your stars, tags, albums, people and fixes, but never changes them, nor your photos and videos.
+
+```
+kudupix --list --stars 4                                      every photo and video with 4 or 5 stars
+kudupix --list --album "Goa 2025" --csv D:\goa.csv            an album, and the list saved for Excel
+kudupix --list --person Mum --after 2025-01-01                photos of Mum taken since January
+kudupix --export --tag beach --to D:\Share --size 1600        smaller copies with their fixes, to share
+kudupix --export --album Wedding --to E:\Backup --keep-place  full-size copies that keep where they were taken
+kudupix --albums                                              the albums (also --tags and --people), with how many each has
+kudupix --help                                                every option
+```
+
+Which photos and videos: `--album`, `--tag`, `--person`, `--stars` (at least), `--search` (like the search box),
+`--after` and `--before` (days written like 2025-06-30), `--photos` or `--videos`, and `--folder`; each one narrows it
+down. `--export` copies videos as they are and never replaces a file already there; `--size` is full (the usual), 2048,
+1600, 1024 or 640 pixels and `--quality` 60 to 100. The exit code is 0 when some fit (and all were saved), 1 when none
+fit or some couldn't be saved, 2 when the command line was wrong and 3 when it couldn't be done. What it prints is in
+English, whatever language KUDUPIX is in, so scripts can read it.
 
 ## Privacy
 

@@ -453,6 +453,34 @@ namespace Kudupix.Views
                 main.CloseViewer();
             });
 
+            await Step("Commands for scripts (kudupix --list, --export, --people)", () =>
+            {
+                catalog.SaveNow();
+                (int Code, string Output) Script(params string[] args)
+                {
+                    var output = new StringWriter();
+                    ScriptOutput.Capture = output;
+                    Commands.SaveCopy = (item, edit, folder, size, quality, place) =>
+                        ExportWindow.SaveCopy(item, edit, new ExportWindow.ExportOptions { Folder = folder, MaxSide = size, Quality = quality, KeepPlace = place });
+                    try { return (Commands.Run(args), output.ToString()); }
+                    finally { ScriptOutput.Capture = null; Commands.SaveCopy = null; }
+                }
+                var album = Script("--list", "--album", "Best of 2008");
+                Note(album.Output.Trim());
+                Expect(album.Code == 0 && album.Output.Contains("2 photos and 1 video"), "the album's photos and video");
+                var her = main.People.PhotoCount(catalog.People.People().First(p => p.Name == "Lena"));
+                var lena = Script("--list", "--person", "Lena");
+                Expect(lena.Code == 0 && lena.Output.Contains($"{her} photos and 0 videos"), $"Lena's {her} photos, as on the People page, got " + lena.Output);
+                Expect(Script("--people").Output.Contains($"{her}  Lena"), "--people counts her photos");
+                var folder = Path.Combine(_temp, "Script export");
+                var export = Script("--export", "--tag", "Italy", "--to", folder, "--size", "640");
+                Note(export.Output.Trim());
+                Expect(export.Code == 0, "--export: exit code 0, got " + export.Code);
+                var copy = PhotoInfo.Read(Path.Combine(folder, "DSCN0010.jpg"));
+                Expect(Math.Max(copy.Width, copy.Height) <= 640 && !copy.Latitude.HasValue, "a smaller copy without the place");
+                return Task.CompletedTask;
+            });
+
             await Step("Map: asked before going online", async () =>
             {
                 // Map pictures made here, so the self-test never goes online.

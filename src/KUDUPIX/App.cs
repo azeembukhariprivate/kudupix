@@ -13,11 +13,20 @@ namespace Kudupix
     {
         /// <summary>
         /// KUDUPIX.exe                                   open
+        /// KUDUPIX.exe --list | --export ... --to x     commands for scripts, no window (--help lists them)
         /// KUDUPIX.exe --self-test --samples folder      automated checks for the build (with the test photos and video)
         /// </summary>
         [STAThread]
         public static int Main(string[] args)
         {
+            // Commands for scripts: no window, and not stopped by an open KUDUPIX (Core/Commands.cs; --help lists them).
+            if (Commands.IsScript(args))
+            {
+                Commands.SaveCopy = (item, edit, folder, maxSide, quality, keepPlace) =>
+                    ExportWindow.SaveCopy(item, edit, new ExportWindow.ExportOptions { Folder = folder, MaxSide = maxSide, Quality = quality, KeepPlace = keepPlace });
+                return Commands.Run(args);
+            }
+
             var app = new App();
             if (args.Any(a => string.Equals(a, "--self-test", StringComparison.OrdinalIgnoreCase)))
             {

@@ -422,6 +422,28 @@ namespace Kudupix.Views
             public bool KeepPlace { get; set; }
         }
 
+        /// <summary>
+        /// Saves one copy into the folder with its fixes, smaller when asked, and returns the file made (also used by the
+        /// commands for scripts). Never replaces a file that's there; videos and untouched photos are copied as they are.
+        /// </summary>
+        public static string SaveCopy(MediaItem item, EditRecipe edit, ExportOptions options)
+        {
+            string target;
+            if (item.IsVideo || ((edit == null || edit.IsEmpty) && options.MaxSide == 0 && options.KeepPlace))
+            {
+                target = Names.Unique(Path.Combine(options.Folder, item.Name));
+                File.Copy(item.Path, target, false);
+                return target;
+            }
+            var ext = MediaTypes.CanWrite(item.Path) && Path.GetExtension(item.Path).ToLowerInvariant() != ".gif" ? Path.GetExtension(item.Path) : ".jpg";
+            target = Names.Unique(Path.Combine(options.Folder, Path.GetFileNameWithoutExtension(item.Name) + ext));
+            var pixels = Imaging.ToPixels(Imaging.Decode(item.Path, item.Orientation, edit == null || edit.IsEmpty ? options.MaxSide : 0, item.Width, item.Height));
+            if (edit != null && !edit.IsEmpty) pixels = edit.Apply(pixels);
+            pixels = ImageOps.Shrink(pixels, options.MaxSide);
+            Imaging.Save(pixels, item.Path, target, options.Quality, options.KeepPlace);
+            return target;
+        }
+
         /// <summary>Makes the copies (also used by the self-test). Never replaces a file that's there.</summary>
         public async Task<ExportResult> Run(ExportOptions options)
         {
@@ -444,31 +466,7 @@ namespace Kudupix.Views
                         Dispatcher.BeginInvoke(new Action(() => _progress.Text = $"Saving {number:N0} of {items.Count:N0}: {item.Name}"));
                         try
                         {
-                            string target;
-                            if (item.IsVideo)
-                            {
-                                target = Names.Unique(Path.Combine(options.Folder, item.Name));
-                                File.Copy(item.Path, target, false);
-                            }
-                            else
-                            {
-                                var edit = edits[item];
-                                var unchanged = (edit == null || edit.IsEmpty) && options.MaxSide == 0 && options.KeepPlace;
-                                if (unchanged)
-                                {
-                                    target = Names.Unique(Path.Combine(options.Folder, item.Name));
-                                    File.Copy(item.Path, target, false);
-                                }
-                                else
-                                {
-                                    var ext = MediaTypes.CanWrite(item.Path) && Path.GetExtension(item.Path).ToLowerInvariant() != ".gif" ? Path.GetExtension(item.Path) : ".jpg";
-                                    target = Names.Unique(Path.Combine(options.Folder, Path.GetFileNameWithoutExtension(item.Name) + ext));
-                                    var pixels = Imaging.ToPixels(Imaging.Decode(item.Path, item.Orientation, edit == null || edit.IsEmpty ? options.MaxSide : 0, item.Width, item.Height));
-                                    if (edit != null && !edit.IsEmpty) pixels = edit.Apply(pixels);
-                                    pixels = ImageOps.Shrink(pixels, options.MaxSide);
-                                    Imaging.Save(pixels, item.Path, target, options.Quality, options.KeepPlace);
-                                }
-                            }
+                            var target = SaveCopy(item, edits[item], options);
                             result.Saved++;
                             result.Files.Add(target);
                         }
