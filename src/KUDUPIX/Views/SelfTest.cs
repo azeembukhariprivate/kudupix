@@ -476,7 +476,9 @@ namespace Kudupix.Views
                 var export = Script("--export", "--tag", "Italy", "--to", folder, "--size", "640");
                 Note(export.Output.Trim());
                 Expect(export.Code == 0, "--export: exit code 0, got " + export.Code);
-                var copy = PhotoInfo.Read(Path.Combine(folder, "DSCN0010.jpg"));
+                var saved = Directory.GetFiles(folder, "*.jpg");
+                Expect(saved.Length == 1, "one copy saved, got " + saved.Length);
+                var copy = PhotoInfo.Read(saved[0]);
                 Expect(Math.Max(copy.Width, copy.Height) <= 640 && !copy.Latitude.HasValue, "a smaller copy without the place");
                 return Task.CompletedTask;
             });
