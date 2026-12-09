@@ -113,3 +113,5 @@ says which version. Change them there, not here.
 ## License
 
 [MIT](LICENSE) © 2026 Azeem Bukhari. Made by Azeem, with Claude and ♥.
+
+The names and logos aren't part of the licence: a changed copy needs a name and logo of its own. See [TRADEMARKS.md](TRADEMARKS.md).
